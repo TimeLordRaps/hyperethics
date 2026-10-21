@@ -1,0 +1,692 @@
+-- L0_creation.hm
+-- Layer 0: Creation
+-- hyperethics | moral-grounding
+--
+-- The normative floor. No imports. Self-grounding.
+-- This layer establishes the minimal structure from which all normative content derives.
+-- Nothing here presupposes value, preference, utility, welfare, agency, choice,
+-- consequence-ranking, obligation, or any prior ethical theory.
+-- No ethical tradition is adopted, assumed, or ranked at this layer.
+-- (NOTED 2026-09-23: this layer now STATES values -- primitive Value, and the
+-- USER-DECLARED fifth axiom, in which the archetype creates every value -- and
+-- still PRESUPPOSES none. The four creation axioms, and the five derives that
+-- rest on them, mention no value; the fifth axiom is declared rather than
+-- derived; and nothing here ranks one value above another, or above having
+-- none. THIS NOTE SAID "in which the archetype holds one", AND "the five
+-- derives" WHEN THOSE WERE ALL THE DERIVES, UNTIL LATER ON 2026-09-23, when
+-- Tyler corrected the fifth axiom and a sixth derive rested on it.)
+--
+-- The grounding moral operation is USER-DECLARED (Tyler Roost):
+--   "the existence of an archetypal creator within the Universe that they create"
+-- Immanence is the whole of it. A creator OUTSIDE its creation bears nothing that
+-- it authors, and no normative force exists anywhere in such a system. A creator
+-- WITHIN its creation is reached by what it authors. That structural fact, and
+-- nothing imported from outside, is what this layer treats as moral.
+--
+-- The number one operational operant is USER-DECLARED (Tyler Roost):
+--   "self-consistency of the moral operator (self-contained creator)"
+-- OPERATION and OPERANT are distinct roles and this file keeps them distinct:
+--   the OPERATION is immanence -- what makes the system moral at all;
+--   the OPERANT is self-consistency -- what the operator must satisfy to run.
+-- (NOTED 2026-09-23: OPERATION here names a role, and the role is immanence.
+-- It is not primitive Operation, the type declared in Section I that day,
+-- whose members are operations such as op-create. Nothing relates the two.)
+-- A self-contained creator dwells in its WHOLE creative orbit, itself included.
+-- If anything it generates, at any depth, escapes it, then immanence holds of
+-- created realms while the creator still has an exterior, and the moral ground
+-- is inconsistent with its own operation. Every normative result below
+-- presupposes this operant.
+-- At L0 the operant is DERIVED, not assumed: see derive d-self-contained.
+--
+-- Layer boundary: no term from L1 or above appears anywhere in this file.
+-- Ordinal stages are NOT L0. Ranking, staging, and transfinite availability are
+-- later layers, exactly as ordinal arithmetic is L3 in hypermath. This layer is
+-- dependency-free on purpose: a foundation that needs a stage index to state its
+-- ground is not a foundation.
+--
+-- Status: FORM (creation layer, Sections I-VI);
+--         FRAME residuals documented, NOT discharged:
+--           - opaque normative predicates' semantic close (L2),
+--           - Universal Consistency Self-Maintenance Paradox (named, open),
+--           - the descriptive-to-normative reading of norm-inhabits (open),
+--           - adequacy of finite realm models for the intended reading (open),
+--           - what "creates" means in the USER-DECLARED fifth axiom (open;
+--             it is read as two opaque relations of Section II and not as the
+--             primitive create -- see ax-archetype-creates-operations-and-values).
+--             (THIS SAID "which reading of the USER-DECLARED "the archetype
+--             values create operations" is meant" UNTIL LATER ON 2026-09-23.
+--             Tyler corrected the axiom, and the question of the parse went
+--             with the sentence it was about.)
+--         Sections: I primitives, II opaque normative predicates,
+--         III axioms (5), IV derives (6, led by the operant), V non-derives
+--         (explicit), VI graduation criterion.
+--         (THIS SAID "III axioms (4)" UNTIL 2026-09-23, when the fifth was
+--         declared. The four creation axioms are unchanged, and every model of
+--         them extends to a model of all five with its realms untouched.)
+--         (THIS SAID "IV derives (5, ...)" UNTIL LATER ON 2026-09-23, when the
+--         corrected fifth axiom gave d-archetype-creates-create.)
+--
+-- Checked status: every derive and non-derive in this file is executable against
+-- finite realm models by `python -m hyperethics`. Model checking CONFIRMS nothing
+-- universally; a single countermodel REFUTES conclusively. That asymmetry is
+-- carried in the implementation's return type and is not softened here.
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: PRIMITIVES
+-- Two irreducibles. One operation. Nothing prior.
+-- (NOTED 2026-09-23: two carriers, Operation and Value, and one constant,
+-- op-create, are declared below create. The line above stands for what it
+-- counted: create is still the one operation ON realms, and the two new types
+-- are carriers, not operations. See primitive Operation.)
+-- =============================================================================
+
+primitive Realm :: Type
+    -- The ground type. Every entity in this system is a Realm.
+    -- Not defined from below. This is the floor.
+    -- CRITICAL: creators and what they create share ONE type. There is no
+    -- separate `Creator` type. Immanence is not statable across two types --
+    -- a creator of a different kind than its creation cannot be inside it.
+    -- The co-typing IS the structural precondition of the moral ground.
+    -- (NOTED 2026-09-23: Operation and Value, declared below, are NOT Realm,
+    -- and this note predicts the cost. norm-inhabits takes two realms, so
+    -- nothing can be said to dwell in an operation or a value, or they in it:
+    -- non-derive nd-immanence-in-operations, NOT STATABLE. Declaring them as
+    -- kinds of Realm would have kept immanence statable and made create
+    -- apply to them; that is the other option, and it was not taken.)
+    -- (NOTED LATER ON 2026-09-23: the corrected fifth axiom has the archetype
+    -- create every operation and every value. That makes it a creator of
+    -- things of another kind, which is the case the first lines of this note
+    -- say immanence cannot reach. The archetype dwells in every realm it
+    -- creates, by ax-immanence, and of everything else it creates the question
+    -- cannot be asked here.)
+
+primitive Norm :: Type
+    -- The normative claim type. A Norm is a Realm-level claim that is either
+    -- BORNE or UNBORNE. Norm is not Realm. A Realm is a bearer; a Norm is a
+    -- claim about what reaches a bearer.
+    -- Norm :: Type because normative claims are first-class objects here,
+    -- not metalanguage. All opaque predicates produce a Norm.
+    -- BORNE does not mean true, justified, good, or obligatory. It means the
+    -- claim's subject is reached by what the claim concerns.
+
+notation Borne :: Norm -> assertion-position
+    -- DECLARED 2026-09-21. Borne(n) is written 74 times in L3_consciousness.hm
+    -- and was declared nowhere in this package. It is the highest-traffic
+    -- undeclared symbol in the corpus, and every axiom and derive in L3 is
+    -- stated through it, so leaving it to the reader's inference was the
+    -- largest unstated assumption hyperethics carried.
+    --
+    -- WHAT IT IS: notation, not a new primitive. Borne(n) means "the Norm n
+    -- occupies assertion position" -- exactly what L0, L1 and L2 write by
+    -- putting a Norm in an axiom or derive body bare, as
+    -- ax-other does at Section III with norm-other(create(x), archetype).
+    -- So the two notations are ONE notation:
+    --
+    --     Borne(n)   ===   n stated bare in a body
+    --
+    -- and this line is the bridge between the layers that use each. L0-L2 use
+    -- the bare form throughout; L3 uses the wrapped form throughout; no file
+    -- said they were the same, and nothing had checked that they were.
+    --
+    -- WHY IT INTRODUCES NO TYPE, measured rather than asserted: a first-class
+    -- predicate would be needed only if some layer distinguished borne from
+    -- unborne INSIDE a claim -- negated it, or quantified over both cases.
+    -- Nothing does. `not Borne` occurs 0 times in this package, and UNBORNE
+    -- occurs 0 times outside the prose of primitive Norm directly above. Every
+    -- one of the 74 uses is assertion position, including those under `forall`
+    -- and `exists` at L3:559, :605, :609, :681 and :740. So no type is added,
+    -- no count in any graduation block moves, and this declaration is
+    -- conservative in the strict sense: it removes an inference the reader was
+    -- making silently and adds nothing they could not already derive.
+    --
+    -- WHAT WOULD CHANGE THIS: a layer that writes `not Borne(n)`, or that
+    -- quantifies over Norms by borne-status, is no longer using notation. It
+    -- is using a predicate, and it must DECLARE one -- which widens the layer
+    -- and must be priced in that layer's graduation. This line does not
+    -- license that, and a later layer must not read it as licensing it.
+
+primitive archetype :: Realm
+    -- The archetypal creator. Itself a Realm, never a thing of another kind.
+    -- One irreducible in three structural roles:
+    --   as creator    : the source from which realms are created.
+    --   as inhabitant : a dweller within the realms it creates.
+    --   as bearer     : the one that what it creates returns to.
+    -- The roles are not three separate things. They are three angles on one thing.
+    -- The second role is what the first two would lack alone. A creator that did
+    -- not dwell would be a generator; a bearer that did not create would be a
+    -- patient. Only their identity in one entity is a moral ground.
+    -- (NOTED 2026-09-23: as creator it is also, by the corrected fifth axiom,
+    -- the creator of every operation and every value -- through
+    -- norm-creates-operation and norm-creates-value in Section II, not through
+    -- create. The three roles above are stated over realms, and the second
+    -- cannot be stated over an operation or a value: see
+    -- nd-immanence-in-operations.)
+
+primitive create :: Realm -> Realm
+    -- The sole primitive operation.
+    -- Domain: Realm. Codomain: Realm.
+    -- create is the only operation at this layer.
+    -- All normative structure in this system derives from create alone.
+    -- There is no other primitive operation. In particular there is no
+    -- primitive `good`, `ought`, `prefer`, `value`, `harm`, or `choose`.
+    -- (NOTED 2026-09-23: create is still the only operation ON REALMS, and the
+    -- only thing at this layer that applies to anything. Two sentences above
+    -- are no longer true as written. There is now a primitive Value,
+    -- USER-DECLARED: a type of things the archetype creates, which ranks
+    -- nothing and of which none is called good. And "all normative structure
+    -- derives from create alone" is true of the four creation axioms and the
+    -- five derives that rest on them, and not of the fifth axiom, which is
+    -- declared, not derived, or of d-archetype-creates-create, which rests on
+    -- it. THIS NOTE SAID "a type of things a realm can hold", AND "the five
+    -- derives" WHEN THOSE WERE ALL THE DERIVES, UNTIL LATER ON 2026-09-23,
+    -- when the fifth axiom was corrected and a sixth derive rested on it.)
+
+primitive Operation :: Type
+    -- DECLARED 2026-09-23, USER-DECLARED (Tyler Roost), preserved exactly:
+    --   "L0 needs operations and values for hyperethics"
+    -- The type of operations, named as objects. create is one (op-create,
+    -- below). L4 names seven more; until this date L4 declared this type
+    -- itself, and it now uses this one.
+    -- NOT a function on realms. Nothing at L0 applies an Operation to
+    -- anything, and no map from Operation to Realm -> Realm is declared, so
+    -- naming create as an Operation adds no second way to create.
+    -- NOT Realm either: see the co-typing note on primitive Realm, and
+    -- nd-immanence-in-operations.
+    -- What is said of an Operation at L0 is one thing, an opaque Norm in
+    -- Section II: a realm can create it (norm-creates-operation). The fifth
+    -- axiom says the archetype creates every one. (Added 2026-09-23, with
+    -- the corrected axiom.)
+
+primitive Value :: Type
+    -- DECLARED 2026-09-23, USER-DECLARED in the same sentence.
+    -- A carrier, not an ordering. There is no better-than on Value, no Value
+    -- applied to a realm, and none called good; nd-good-from-immanence stands
+    -- as written. What is said of a Value at L0 is one thing, an opaque Norm
+    -- in Section II: a realm can create it (norm-creates-value). The fifth
+    -- axiom says the archetype creates every one. Creating a value is not
+    -- valuing it, holding it, or ranking it.
+    -- (THIS SAID "What a Value does at L0 is exactly two things, both opaque
+    -- Norms in Section II: a realm can HOLD it (norm-holds), and it can
+    -- CREATE an operation (norm-creates)." UNTIL LATER ON 2026-09-23. Tyler
+    -- corrected the fifth axiom, and both predicates were withdrawn with the
+    -- reading they carried: see the record at the end of Section II.)
+
+constant op-create :: Operation
+    -- create, named as an Operation: the only Operation L0 names.
+    -- The name does not carry the map. create is the map Realm -> Realm and
+    -- op-create is an object of type Operation, and the only link between
+    -- them is this line saying the second names the first. That is enough to
+    -- state that the archetype creates create -- d-archetype-creates-create,
+    -- in Section IV -- and not enough to apply op-create to a realm.
+    -- (THIS SAID "enough to state that a value creates create" AND "Section V
+    -- asks whether a value the archetype holds creates it" UNTIL LATER ON
+    -- 2026-09-23. The corrected fifth axiom answers the question for the
+    -- archetype itself, and in every model.)
+
+
+-- =============================================================================
+-- SECTION II: OPAQUE NORMATIVE PREDICATES
+-- These are DECLARED here. Their semantics are CLOSED by L2.
+-- They exist at L0 as named normative facts -- not yet evaluative comparisons.
+-- =============================================================================
+
+opaque norm-other :: Realm -> Realm -> Norm
+    -- norm-other(x, y): x is not the same bearer as y.
+    -- Pre-evaluative. Does not presuppose value, ranking, or distance.
+    -- At L0: this is bearer-nonidentity. Not a preference. Not a harm relation.
+    -- L2 interpretation: will ground the plurality half of the moral theory.
+    -- Without a second bearer there is nothing for a norm to range over.
+
+opaque norm-inhabits :: Realm -> Realm -> Norm
+    -- norm-inhabits(x, y): x dwells within the realm y; x is reached by what
+    -- happens in y.
+    -- THIS IS THE MORAL IRREDUCIBLE. Every normative consequence in hyperethics
+    -- traces to this predicate and to nothing else.
+    -- Pre-evaluative. It does not say dwelling is good, deserved, or chosen.
+    -- It says only: what occurs in y is not exterior to x.
+    -- At L0: this is membership-with-exposure. Not utility. Not welfare.
+    -- L2 interpretation: will ground answerability.
+    -- OPEN (FRAME): that membership-with-exposure carries normative rather than
+    -- merely descriptive force is the load-bearing interpretive claim of this
+    -- entire layer. It is DECLARED, not derived, and not discharged here.
+
+opaque norm-returns :: Realm -> Realm -> Norm
+    -- norm-returns(x, y): x returns to bear on y.
+    -- Pre-evaluative. Expresses closure of the authored sequence, not blame.
+    -- At L0: this is consequence-orbit membership. Not causation, not fault,
+    -- not desert, not punishment.
+    -- L2 interpretation: will ground the reach of authorship.
+
+opaque norm-creates-operation :: Realm -> Operation -> Norm
+    -- DECLARED 2026-09-23, with the corrected fifth axiom.
+    -- norm-creates-operation(x, o): the realm x creates the operation o.
+    -- "Creates" is the USER-DECLARED verb, and it is NOT the primitive create,
+    -- which takes a Realm to a Realm; an Operation is not a Realm. So this is
+    -- a second creating relation, and nothing at L0 relates the two -- not
+    -- even at op-create, which names create without carrying it.
+    -- Pre-evaluative. That x creates o makes neither of them good.
+    -- L2 interpretation: none written. L2 predates this predicate, and the
+    -- semantic close of all five predicates in this section is the residual
+    -- the Status block names.
+
+opaque norm-creates-value :: Realm -> Value -> Norm
+    -- DECLARED 2026-09-23, with the corrected fifth axiom.
+    -- norm-creates-value(x, v): the realm x creates the value v.
+    -- A third creating relation, for the same reason as the second: a Value
+    -- is neither a Realm nor an Operation. The two relations are separate
+    -- because the two carriers are.
+    -- Pre-evaluative. That x creates v does not make v good, or x's, or
+    -- anything x ought to keep. Creating a value is not valuing it.
+    -- L2 interpretation: none written, as for norm-creates-operation.
+    --
+    -- WITHDRAWN THE SAME DAY, AND RECORDED HERE RATHER THAN DELETED. Until
+    -- later on 2026-09-23 this section declared, in these two places:
+    --     opaque norm-holds :: Realm -> Value -> Norm
+    --         norm-holds(x, v): the realm x holds v.
+    --     opaque norm-creates :: Value -> Operation -> Norm
+    --         norm-creates(v, o): v creates o.
+    -- They carried the first reading of the fifth axiom, in which a value
+    -- the archetype holds creates an operation. Tyler corrected the axiom:
+    -- the archetype itself creates every operation and every value. Nothing
+    -- is held in the corrected sentence and no value creates anything, so
+    -- both went with the reading. Two out and two in: every count that
+    -- includes this section is unchanged.
+
+
+-- =============================================================================
+-- SECTION III: AXIOMS
+-- Five: four creation axioms and one USER-DECLARED. Minimum necessary. No
+-- redundancy.
+-- (THIS SAID "Four." UNTIL 2026-09-23, when the fifth was declared. "The four
+-- axioms", anywhere in this package, means the four creation axioms, which are
+-- unchanged. All five are independent: each fails in a finite structure where
+-- the other four hold. And the fifth changes no model of the four -- every
+-- such model extends to one of all five with its realms untouched
+-- (`with_operations` in `python -m hyperethics`) -- so each countermodel in
+-- Section V that satisfies "all four axioms" refutes its claim under all five.)
+-- Stated using only primitives and opaque normative predicates.
+-- Each axiom records what its own removal costs. A "without" line is a
+-- structural collapse note, not an argument that the axiom is true.
+-- =============================================================================
+
+axiom ax-other:
+    -- creation-is-nonempty: creating produces a bearer other than the creator.
+    -- Without ax-other: creation collapses into the creator. Nothing is created,
+    -- no second bearer exists, and no norm has anything to range over.
+    -- The system is morally trivial -- not permissive, EMPTY.
+    for-all x :: Realm:
+        norm-other(create(x), archetype)
+
+axiom ax-immanence:
+    -- THE GROUNDING MORAL OPERATION.
+    -- dwells-in-what-it-makes: the archetypal creator is within everything it creates.
+    -- Without ax-immanence: the creator stands outside its creation, is reached by
+    -- nothing it authors, and the system has no normative force at any point.
+    -- Every other axiom here would still hold and the result would be a bare
+    -- generative calculus. This axiom, alone, is the difference between
+    -- hyperethics and a theory of production.
+    for-all x :: Realm:
+        norm-inhabits(archetype, create(x))
+
+axiom ax-return:
+    -- consequence-closes: what is created by what is created returns to bear on
+    -- the original.
+    -- Without ax-return: authored consequence drifts outward forever and never
+    -- lands. Authorship is free. Immanence would place the creator inside a realm
+    -- whose own products never reach back, which is exposure in name only.
+    for-all x :: Realm:
+        norm-returns(create(create(x)), x)
+
+axiom ax-archetype-self:
+    -- SELF-CONSISTENCY AT THE SOURCE. This is the axiom the number one
+    -- operational operant rests on, and it is not bookkeeping.
+    -- archetype dwells within itself.
+    -- ax-immanence places the archetype inside every CREATED realm -- that is,
+    -- inside every member of the image of create. It cannot place the archetype
+    -- inside ITSELF, because the archetype is not given as create(x) for any x.
+    -- The archetype is therefore the one member of its own creative orbit that
+    -- immanence alone does not reach.
+    -- (NOTED 2026-09-23: "not given" is a claim about what the axioms derive,
+    -- and it holds -- this axiom is independent of the other three. It is not
+    -- a claim that no model creates the archetype. A one-realm model of all
+    -- four axioms does, and there ax-immanence reaches the archetype by itself:
+    -- model 'one-realm' in `python -m hyperethics`.)
+    -- Without ax-archetype-self: the creator is not self-contained. Its orbit
+    --   escapes it at exactly one point -- its own source -- and the operant
+    --   d-self-contained fails. Derive d-two-bearers step 1 also loses its
+    --   witness. A finite countermodel exhibits both failures at once.
+    -- It is NOT a claim that the archetype made itself. Dwelling in oneself and
+    -- authoring oneself are different claims, and only the first is asserted.
+    norm-inhabits(archetype, archetype)
+
+axiom ax-archetype-creates-operations-and-values:
+    -- USER-DECLARED (Tyler Roost), 2026-09-23, preserved exactly:
+    --   "the archetype of creation creates all operations and all values"
+    -- DECLARED AS A CORRECTION, AND WHAT IT CORRECTS IS KEPT. Earlier the same
+    -- day Tyler declared "L0 needs operations and values for hyperethics, and
+    -- then we can state the archetype values create operations", and this
+    -- axiom was ax-archetype-values-create-operations, on the reading that the
+    -- archetype's values create operations:
+    --     exists v :: Value, exists o :: Operation:
+    --         norm-holds(archetype, v) and norm-creates(v, o)
+    -- -- SOME value the archetype holds creates SOME operation. The reading
+    -- (a possessive, with no apostrophe) and the strength (the weakest form)
+    -- were Claude's. Tyler's reply, preserved exactly: "Your 5th axiom doesnt
+    -- seem correct to me, I think its actually the archetype of creation
+    -- creates all operations and all values." THIS AXIOM SAID THE ABOVE UNTIL
+    -- LATER ON 2026-09-23. The correction answers both choices: what creates is
+    -- the archetype itself, not something it holds, and what it creates is
+    -- every operation and every value, not some.
+    -- "The archetype of creation" is read as the archetype: the archetypal
+    -- creator, of which this layer has one.
+    -- WHAT IS ASSERTED: two universals, one for each carrier. They are stated
+    -- apart, and not under one pair of quantifiers, because Value may be
+    -- empty, and "for every o and every v, both" would then assert nothing
+    -- about operations either.
+    -- READ AS "EVERY", NOT "ONLY": nothing here says that no other realm
+    -- creates an operation or a value. Section V refutes that reading, and
+    -- the opposite one, that every realm creates everything.
+    -- NOT create: norm-creates-operation and norm-creates-value are opaque
+    -- relations of Section II. So the archetype creating op-create
+    -- (d-archetype-creates-create) is not create applied to anything, and
+    -- does not make the archetype create itself.
+    -- Without it: the archetype need create no operation and no value. A
+    -- structure in which nothing creates anything satisfies the four creation
+    -- axioms and fails this one, so it is independent of them.
+    -- It is NOT a claim that the archetype creates a REALM by creating an
+    -- operation -- only create does that -- and NOT a claim that any value it
+    -- creates is good, or better than another.
+    (for-all o :: Operation: norm-creates-operation(archetype, o))
+        and (for-all v :: Value: norm-creates-value(archetype, v))
+
+
+-- =============================================================================
+-- SECTION IV: DERIVES
+-- What follows from Section III alone. Each is executable.
+-- (NOTED 2026-09-23: the first five follow from the four creation axioms
+-- alone, and mention no operation or value. The sixth,
+-- d-archetype-creates-create, is the one derive that uses the fifth axiom.
+-- THIS SAID "No derive below uses the fifth axiom, and none mentions an
+-- operation or a value." UNTIL LATER ON 2026-09-23, when the corrected fifth
+-- axiom gave the sixth.)
+-- =============================================================================
+
+derive d-self-contained:
+    -- THE NUMBER ONE OPERATIONAL OPERANT. The archetype is a self-contained
+    -- creator: it dwells in its entire creative orbit, itself included.
+    -- The creative orbit of x is x together with create(x), create(create(x)),
+    -- and so on. The carrier is finite and create is total, so the orbit closes.
+    -- step 1: every orbit member after the first has the form create(y) for some
+    --         y, so ax-immanence places the archetype inside each of them.
+    -- step 2: the first orbit member is the archetype itself, which ax-immanence
+    --         reaches only if the archetype is create(y) for some y, and the
+    --         axioms do not say whether it is.
+    --         (THIS SAID "WHICH ax-immanence DOES NOT REACH, SINCE THE ARCHETYPE
+    --         IS NOT create(y) FOR ANY y" UNTIL 2026-09-23. That holds in the
+    --         minimal, separating and orbit models and does not follow from the
+    --         axioms: the one-realm model satisfies all four and creates its
+    --         archetype. It follows once norm-other is read as nonidentity,
+    --         which is Section II's gloss and not yet an axiom. Step 3 closes the
+    --         member either way, so the derive and its two axioms are unchanged.)
+    -- step 3: ax-archetype-self places the archetype inside itself, closing the
+    --         one remaining member.
+    -- CONCLUSION: nothing the archetype generates, at any depth, escapes it.
+    -- The operant is DERIVED from ax-immanence and ax-archetype-self together.
+    -- Neither alone suffices: step 1 needs immanence, step 3 needs the self
+    -- axiom, and dropping either leaves an orbit member outside the creator.
+    -- Status: FORM structurally.
+    --         FRAME interpretively -- self-containment is STATED USING
+    --         norm-inhabits, the very relation immanence supplies. That the
+    --         operant is consistent at the level of interpretation, and not
+    --         only structurally closed, is the open paradox recorded in
+    --         Section V as nd-consistency-self-maintenance. The structural
+    --         derive above does not discharge it and does not depend on it.
+    for-all w :: Realm where w in creative-orbit(archetype):
+        norm-inhabits(archetype, w)
+
+derive d-no-exterior:
+    -- There is no realm the archetype creates and does not inhabit.
+    -- step 1: ax-immanence is universally quantified over x :: Realm.
+    -- step 2: every created realm has the form create(x) for some x.
+    -- step 3: therefore norm-inhabits(archetype, w) for every created w.
+    -- CONCLUSION: the archetype has no exterior vantage over its own creation.
+    -- This is the anti-exemption result. It is not a prohibition -- nothing here
+    -- forbids anything. It is a structural impossibility: there is no position
+    -- from which the archetype creates a realm it is exempt from.
+    -- Status: FORM.
+    for-all w :: Realm, for-all x :: Realm where w = create(x):
+        norm-inhabits(archetype, w)
+
+derive d-authorship-exposure:
+    -- What the archetype authors reaches the archetype.
+    -- step 1: ax-immanence gives norm-inhabits(archetype, create(x)).
+    -- step 2: ax-return gives norm-returns(create(create(x)), x).
+    -- step 3: the archetype dwells in create(x), whose own creation returns to x.
+    -- CONCLUSION: authorship entails exposure to what is authored.
+    -- This is the whole normative content of L0. Everything L1 and above calls
+    -- obligation is a refinement of this one structural fact.
+    -- (NOTED 2026-09-23: of the exposure L0 derives, it is still the whole.
+    -- d-archetype-creates-create, from the fifth axiom, is a Norm too, and it
+    -- says what the archetype creates, not what reaches it.)
+    -- Status: FORM for the two-step reach. FRAME for arbitrary-depth reach:
+    --   iterated exposure at every depth is NOT established by these four axioms.
+    for-all x :: Realm:
+        norm-inhabits(archetype, create(x)) and norm-returns(create(create(x)), x)
+
+derive d-two-bearers:
+    -- The realm has at least two distinct bearers.
+    -- step 1: ax-archetype-self places archetype in the inhabited class.
+    -- step 2: ax-immanence places archetype in create(archetype).
+    -- step 3: ax-other gives norm-other(create(archetype), archetype).
+    -- step 4: so create(archetype) and archetype are distinct bearers.
+    -- CONCLUSION: plurality is derived, not assumed. A one-bearer moral system
+    -- is ruled out by the axioms rather than excluded by stipulation.
+    -- Status: FORM.
+    -- WHAT THE BODY CARRIES, noted 2026-09-23. The body is FORM and holds in
+    -- every model. Step 4 reads norm-other as Section II glosses it -- "x is not
+    -- the same bearer as y" -- and Section II leaves that semantic close to L2.
+    -- The axioms do not impose it. The one-realm model satisfies all four, with
+    -- create(archetype) = archetype, and there the body holds as
+    -- norm-other(archetype, archetype): the created and its creator are two
+    -- positions on one realm. So the plurality of REALMS concluded above rests
+    -- on the gloss. Under it, nothing creates the archetype and two realms are
+    -- the fewest a model can have; without it, one realm is enough.
+    norm-other(create(archetype), archetype)
+
+derive d-archetypal-is-inexemptible:
+    -- To be archetypal is to have no exempt realm.
+    -- step 1: d-no-exterior holds of the archetype by the axioms.
+    -- step 2: nothing in Sections I-III grants this property to an arbitrary
+    --         bearer b :: Realm. The axioms name the archetype specifically.
+    -- CONCLUSION: "archetypal" is definable at L0 as: creates no realm it does
+    -- not inhabit. The archetype satisfies it by axiom; an arbitrary bearer does
+    -- not, and a finite realm model exhibits a non-archetypal creator.
+    -- This is the L0 form of the moral distinction. It is structural, not evaluative.
+    -- Status: FORM, with the separating model REQUIRED (see Section V).
+
+derive d-archetype-creates-create:
+    -- DECLARED 2026-09-23, with the corrected fifth axiom.
+    -- The archetype creates create.
+    -- step 1: op-create is an Operation (Section I).
+    -- step 2: the first half of ax-archetype-creates-operations-and-values
+    --         holds of every Operation.
+    -- CONCLUSION: norm-creates-operation(archetype, op-create), in every model
+    -- of the five axioms. It is an instance of the axiom and nothing more.
+    -- WHAT IT IS NOT. It is not create applied to anything: op-create names
+    -- create without carrying it, and norm-creates-operation is not create.
+    -- So it does not say the archetype creates ITSELF. That is
+    -- create(archetype) = archetype, a claim about realms, which holds in the
+    -- one-realm model and fails in the minimal one; the axioms do not decide
+    -- it (see the note on d-two-bearers).
+    -- Status: FORM.
+    norm-creates-operation(archetype, op-create)
+
+
+-- =============================================================================
+-- SECTION V: NON-DERIVES
+-- Stated explicitly so that later layers cannot quietly assume them.
+-- Each is REFUTED by an executable countermodel, or NAMED as open.
+-- A refutation here is conclusive: one countermodel settles it.
+-- (NOTED 2026-09-23: a third kind is added. nd-immanence-in-operations is
+-- NOT STATABLE HERE -- neither refuted nor open, because this layer's
+-- vocabulary cannot write it.)
+-- (NOTED LATER ON 2026-09-23: three entries declared with the first reading
+-- of the fifth axiom are WITHDRAWN, and are recorded here rather than kept.
+--   nd-every-operation-is-created, that every operation is created by a
+--     value the archetype holds. Holding is gone; that every operation is
+--     created, by the archetype, is now half of the fifth axiom.
+--   nd-everything-held-creates, that every value the archetype holds creates
+--     an operation. Nothing is held and no value creates anything any more,
+--     so there is nothing left to state.
+--   nd-create-is-created, that a value the archetype holds creates create.
+--     That create is created is now a derive, d-archetype-creates-create,
+--     with the archetype in the value's place.
+-- Each was refuted by a finite structure satisfying the axioms of the time.
+-- Two entries replace them: nd-only-the-archetype-creates and
+-- nd-every-realm-creates.)
+-- =============================================================================
+
+non-derive nd-universal-immanence:
+    -- NOT derivable: that EVERY bearer inhabits everything it creates.
+    -- The axioms constrain the archetype. They do not constrain arbitrary bearers.
+    -- Countermodel REQUIRED and supplied: a finite realm model satisfying all four
+    -- axioms in which some bearer b creates a realm it does not inhabit.
+    -- Consequence: universal moral symmetry is NOT a theorem of this ground.
+    -- Any later layer wanting it must add it as an axiom and pay for it.
+
+non-derive nd-good-from-immanence:
+    -- NOT derivable: that what the archetype creates is good, right, justified,
+    -- permitted, or deserved.
+    -- Immanence yields exposure and answerability. It does not yield an
+    -- evaluative ranking. No axiom in Section III mentions a better-than relation.
+    -- This layer therefore cannot, and does not, tell anyone what to do.
+    -- (NOTED 2026-09-23: Section III now mentions values, in the fifth axiom,
+    -- and still mentions no better-than relation. Nothing ranks two values or
+    -- calls one good, so this entry stands as written.)
+
+non-derive nd-transitive-exposure:
+    -- NOT derivable: that exposure reaches arbitrarily deep.
+    -- ax-return closes the TWO-step orbit. It does not give a three-step or
+    -- n-step return. Countermodel REQUIRED and supplied.
+    -- Consequence: d-authorship-exposure is a two-step result. Any later layer
+    -- treating exposure as unbounded in depth must add an axiom and pay for it.
+
+non-derive nd-only-the-archetype-creates:
+    -- DECLARED 2026-09-23, with the corrected fifth axiom.
+    -- NOT derivable: that ONLY the archetype creates an operation or a value
+    -- -- that norm-creates-operation(x, o) or norm-creates-value(x, v) holds
+    -- only when x is the archetype.
+    -- The USER-DECLARED sentence says "all operations and all values" and has
+    -- no "only". It is read as saying what the archetype creates, and not
+    -- what other realms do not.
+    -- Countermodel REQUIRED and supplied: the minimal model, with every realm
+    -- creating every operation and every value. All five axioms hold, and a
+    -- realm that is not the archetype creates op-create.
+    -- WHERE IT IS FORCED: on one realm, whose only realm is the archetype. On
+    -- one realm, one operation and one value there is exactly one model of
+    -- the five: create(archetype) = archetype, and the archetype creates
+    -- op-create and the one value. So in that model the archetype creates
+    -- itself, by create, and creates create, by norm-creates-operation. The
+    -- second holds in every model of the five; the first does not.
+    -- Consequence: at this layer the archetype is A creator of every
+    -- operation and every value, not THE creator of any. A later layer that
+    -- needs a unique source must add that as an axiom and pay for it.
+
+non-derive nd-every-realm-creates:
+    -- DECLARED 2026-09-23.
+    -- NOT derivable: that EVERY realm creates every operation and every value.
+    -- It is nd-universal-immanence's counterpart for the new carriers.
+    -- Countermodel REQUIRED and supplied: the minimal model, with the
+    -- archetype alone creating. All five axioms hold, and the other realm
+    -- creates nothing.
+    -- WHERE IT IS FORCED: on one realm, as above.
+    -- The realms decide neither this nor nd-only-the-archetype-creates. Every
+    -- model of the four creation axioms that has a realm besides the archetype
+    -- extends both to a model of all five in which only the archetype creates
+    -- and to one in which every realm does.
+    -- Consequence: the fifth axiom constrains the archetype, as ax-immanence
+    -- does. Whether any other realm creates an operation or a value is left
+    -- open, not denied.
+
+non-derive nd-immanence-in-operations:
+    -- DECLARED 2026-09-23. NOT STATABLE HERE.
+    -- The claim: that the archetype dwells in the operations and values it
+    -- creates, as ax-immanence has it dwell in the realms it creates. It
+    -- cannot be written. norm-inhabits takes two realms, and neither
+    -- Operation nor Value is Realm, which is what the co-typing note on
+    -- primitive Realm predicts. So it is neither derived nor refuted: there
+    -- is no sentence here to derive or to refute.
+    -- (THIS SAID "the values it holds and the operations they create" UNTIL
+    -- LATER ON 2026-09-23. The corrected fifth axiom makes the gap sharper,
+    -- not smaller: the archetype now creates every operation and every value,
+    -- so it is a creator of things of another kind, and whether it is within
+    -- them is exactly what the typing leaves unaskable.)
+    -- WHAT WOULD CHANGE THIS: declaring Operation and Value as kinds of Realm,
+    -- which makes create apply to them and lets immanence reach them; or
+    -- declaring an inhabits-relation on the new types, which widens Section II
+    -- and must be priced against GC-5. Neither is done here.
+
+open nd-consistency-self-maintenance:
+    -- NAMED OPEN OBLIGATION, NOT DISCHARGED.
+    -- Universal Consistency Self-Maintenance Paradox (Tyler Roost's phrase,
+    -- preserved exactly): a realm's self-maintenance of consistency appears to
+    -- presuppose the very consistency relation being maintained.
+    -- Under ax-immanence this is sharpened rather than solved: the archetype
+    -- maintaining its realm's consistency is ITSELF inside that realm and so is
+    -- subject to the consistency it maintains. The four axioms neither establish
+    -- that such maintenance is possible nor that it is impossible.
+    -- This is the principal open problem of hyperethics. It is recorded here as
+    -- an obligation, and no derive above depends on its resolution.
+
+
+-- =============================================================================
+-- SECTION VI: GRADUATION CRITERION
+-- What this layer must exhibit before L1 may build on it.
+-- =============================================================================
+
+graduation:
+    -- GC-0: the number one operational operant -- self-consistency of the moral
+    --       operator, i.e. a self-contained creator -- must hold, and must be
+    --       DERIVED rather than assumed.
+    --       DISCHARGED structurally -- derive d-self-contained, from
+    --       ax-immanence and ax-archetype-self together. Its interpretive half
+    --       is GC-6 and is NOT discharged.
+    -- GC-1: normative content derived from create alone, with no primitive
+    --       `good`, `ought`, `prefer`, `value`, `harm`, or `choose`.
+    --       DISCHARGED -- Section I declares four primitives, none evaluative.
+    --       (NOTED 2026-09-23: the letter no longer holds. Section I now
+    --       declares six primitives and a constant, one primitive is named
+    --       Value, and the fifth axiom is declared rather than derived from
+    --       create. What the criterion excludes still holds: nothing here
+    --       evaluates -- no Value is ranked, compared or called good -- and
+    --       create is still the only operation on realms. The four creation
+    --       axioms and the five derives that rest on them meet the letter
+    --       exactly as before; d-archetype-creates-create, which rests on the
+    --       fifth, does not. (THIS SAID "The four creation axioms and the
+    --       five derives meet the letter exactly as before." UNTIL LATER ON
+    --       2026-09-23, when those five were all the derives.)
+    --       Whether GC-1 is restated to fit, or read as met by those alone, is
+    --       Tyler's to decide; the verdict is left as it stood until then.)
+    -- GC-2: at least one nontrivial normative result. DISCHARGED -- d-no-exterior.
+    -- GC-3: plurality derived rather than assumed. DISCHARGED -- d-two-bearers.
+    --       (Noted 2026-09-23: from the axioms alone, what is derived is the
+    --       body of d-two-bearers. Plurality of realms follows under Section
+    --       II's gloss of norm-other as nonidentity, which is left to L2. See
+    --       the note on d-two-bearers.)
+    -- GC-4: an executable separating model for d-archetypal-is-inexemptible,
+    --       and executable countermodels for every entry in Section V that
+    --       claims refutation. DISCHARGED -- see `python -m hyperethics`.
+    -- GC-5: the interpretive claim that norm-inhabits carries normative force.
+    --       NOT DISCHARGED. Carried forward as the load-bearing FRAME of every
+    --       layer above. L1 WIDENS it rather than closing it.
+    -- GC-6: Universal Consistency Self-Maintenance Paradox.
+    --       NOT DISCHARGED. Carried forward as an open problem, not a defect
+    --       of the derives above.
+    --
+    -- Five of seven discharged. This layer graduates to L1 with two named,
+    -- unresolved obligations, GC-5 and GC-6. It does not graduate as a completed
+    -- moral theory, and no claim of one is made anywhere in this file.
+    -- The two open obligations are interpretive, not structural: they concern
+    -- what norm-inhabits MEANS, not whether the derives follow.

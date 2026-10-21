@@ -1,0 +1,222 @@
+{
+  "classification": "FRAME proposed rules; FORM finite Boolean consequences only",
+  "assignments_checked": 512,
+  "fields": [
+    "harm",
+    "contribution",
+    "negative_intent",
+    "adverse_formation_contribution",
+    "comfortable_formation",
+    "participation_capacity",
+    "repair_feasible",
+    "repair_authorized",
+    "repair_proportionate"
+  ],
+  "intent_invariance_violations": [],
+  "repair_prerequisite_violations": [],
+  "examples": {
+    "nonmalicious_contributor": {
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": true,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": true,
+        "contribution_repair_route": true,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    "uninvolved_observer": {
+      "inputs": {
+        "harm": true,
+        "contribution": false,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": false,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": false,
+        "contribution_repair_route": false,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    "adversity_shaped_contributor": {
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": true,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": false,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": true,
+        "contribution_repair_route": true,
+        "formation_review_required": true,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    "comfortable_noncontributor": {
+      "inputs": {
+        "harm": true,
+        "contribution": false,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": true,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": false,
+      "comfort_implies_answerability": true,
+      "proposed": {
+        "answerability_route": false,
+        "contribution_repair_route": false,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    "unable_to_participate": {
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": false,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": false,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": false,
+        "contribution_repair_route": true,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    }
+  },
+  "repair_gate_counterexamples": [
+    {
+      "missing_gate": "repair_feasible",
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": false,
+        "repair_authorized": true,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": true,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": true,
+        "contribution_repair_route": false,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    {
+      "missing_gate": "repair_authorized",
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": false,
+        "repair_proportionate": true
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": true,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": true,
+        "contribution_repair_route": false,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    },
+    {
+      "missing_gate": "repair_proportionate",
+      "inputs": {
+        "harm": true,
+        "contribution": true,
+        "negative_intent": false,
+        "adverse_formation_contribution": false,
+        "comfortable_formation": false,
+        "participation_capacity": true,
+        "repair_feasible": true,
+        "repair_authorized": true,
+        "repair_proportionate": false
+      },
+      "harm_only_answerability": true,
+      "malice_only_answerability": false,
+      "adversity_erases_answerability": true,
+      "comfort_implies_answerability": false,
+      "proposed": {
+        "answerability_route": true,
+        "contribution_repair_route": false,
+        "formation_review_required": false,
+        "culpability": "UNDETERMINED",
+        "standing_conferred": false
+      }
+    }
+  ],
+  "limits": [
+    "No validation of normative truth, real causation, evidence or legal obligation.",
+    "False route means this sufficient proposal did not apply, not no responsibility.",
+    "Unknown/conflicted evidence is outside this complete Boolean experiment.",
+    "No external action, contact, sanction or authority standing is authorized."
+  ]
+}

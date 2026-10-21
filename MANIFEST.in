@@ -1,0 +1,40 @@
+include LICENSE
+include README.md
+include DESIGN.md
+include VALIDATION.md
+include *.hm
+include MIGRATION.md
+include TECHNICAL_DEBT.md
+include docs/archetype_architect.md
+include docs/innocence_and_formation.md
+include docs/normative_narrative.md
+include docs/foundations_guide.md
+include docs/family/index.html
+include docs/family/family.css
+include docs/family/family.js
+include docs/family/family-graph.json
+include docs/formation_requirement_map.md
+include docs/net_formation_contract.md
+include docs/responsibility_principles.md
+include docs/measurement_supply.md
+include docs/native_space_bridge_contract.md
+include docs/protective_native_boundary.md
+include lean4/README.md
+include lean4/*.lean
+include lean4/*.py
+include lean4/lakefile.toml
+include lean4/lake-manifest.json
+include lean4/lean-toolchain
+recursive-include lean4/Hyperethics *.lean
+include scripts/*.py
+include validation/source-manifest.json
+include validation/formation-example.json
+include validation/paired-formation-example.json
+include validation/positive-and-adverse-example.json
+include validation/net-comparison-example.json
+include validation/net-formation-countermodels.json
+include validation/net-set-countermodels.json
+include validation/effect-identity-countermodels.json
+include validation/responsibility-countermodels.json
+recursive-include examples *.json
+recursive-include docs/governance-profile *.md *.hm

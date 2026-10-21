@@ -1,0 +1,17 @@
+name = "Hyperethics"
+version = "0.1.0"
+description = "A self-grounded moral foundation derived from create under immanence."
+
+defaultTargets = ["Hyperethics"]
+
+[[lean_lib]]
+name = "Hyperethics"
+
+# No requires. This translation has no library dependency, not even Mathlib.
+#
+# The package it translates states a design commitment: a foundation that needs
+# a stage index, an ordinal notation, or a proof assistant to state its ground
+# is not a foundation. The Lean track is an ADDITIONAL check on a ground that is
+# already stated without it, so it earns nothing by importing a library and
+# would lose the reproducibility of a dependency-free build. Everything below is
+# Lean 4 core.

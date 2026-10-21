@@ -1,0 +1,60 @@
+{
+  "name": "ring-of-four",
+  "parties": [
+    {"name": "A", "price": 3, "member": true},
+    {"name": "B", "price": 3, "member": true},
+    {"name": "C", "price": 3, "member": true},
+    {"name": "D", "price": 3, "member": true}
+  ],
+  "powers": [
+    {
+      "name": "w0",
+      "holder": "A",
+      "reach": ["A", "B", "C", "D"],
+      "inhabited": ["A", "B", "C", "D"],
+      "vetoes": ["w3", "w2"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "w1",
+      "holder": "B",
+      "reach": ["A", "B", "C", "D"],
+      "inhabited": ["A", "B", "C", "D"],
+      "vetoes": ["w0", "w3"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "w2",
+      "holder": "C",
+      "reach": ["A", "B", "C", "D"],
+      "inhabited": ["A", "B", "C", "D"],
+      "vetoes": ["w1", "w0"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "w3",
+      "holder": "D",
+      "reach": ["A", "B", "C", "D"],
+      "inhabited": ["A", "B", "C", "D"],
+      "vetoes": ["w2", "w1"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    }
+  ],
+  "controls": [],
+  "declared": null,
+  "collusion_bound": 2,
+  "max_term": null,
+  "amendment": "w0"
+}

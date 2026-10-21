@@ -1,0 +1,2651 @@
+{
+  "status": "SYNTHETIC supplied comparisons and premises",
+  "report": {
+    "classification": "FRAME",
+    "scope": "Formative conditions during declared intervals",
+    "cases": {
+      "classification": "FRAME",
+      "left": {
+        "classification": "FRAME",
+        "chaos": {
+          "classification": "FRAME",
+          "history": {
+            "classification": "FRAME",
+            "subject": "self-modeling-mind",
+            "scope": "left interval",
+            "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+            "baseline_uncorrupted": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "coverage_complete": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "innocence": "UNKNOWN",
+            "episodes": [],
+            "net_assessment": "UNKNOWN",
+            "limitations": [
+              "Conditional on supplied findings; evidence locators are not evidence verification.",
+              "Innocence means preservation throughout this scope, not present recovery or guilt.",
+              "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+            ]
+          },
+          "conduct": {
+            "key": "act",
+            "position": 1,
+            "wrongdoing": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "harm": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            }
+          },
+          "candidate_paths": [],
+          "chaos_shaped_wrongdoing": "UNKNOWN",
+          "harm": "UNKNOWN",
+          "culpability": "UNKNOWN",
+          "scope_limit": "Only these candidate paths; not exclusive or inevitable causation."
+        },
+        "positive_paths": [],
+        "opportunity_paths": [],
+        "opportunity_profiles": [],
+        "harm": "UNKNOWN",
+        "culpability": "UNKNOWN",
+        "exclusive_cause": "UNKNOWN",
+        "causal_coverage": "UNKNOWN",
+        "net_assessment": "UNKNOWN",
+        "limitations": [
+          "Paths can overlap; no addition, cancellation, independence or exclusive cause inferred.",
+          "Positive experiences remain visible without offsetting deprivation, corruption or harm.",
+          "Candidate path lists are not exhaustive causal explanations."
+        ]
+      },
+      "right": {
+        "classification": "FRAME",
+        "chaos": {
+          "classification": "FRAME",
+          "history": {
+            "classification": "FRAME",
+            "subject": "self-modeling-mind",
+            "scope": "right interval",
+            "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+            "baseline_uncorrupted": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "coverage_complete": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "innocence": "UNKNOWN",
+            "episodes": [],
+            "net_assessment": "UNKNOWN",
+            "limitations": [
+              "Conditional on supplied findings; evidence locators are not evidence verification.",
+              "Innocence means preservation throughout this scope, not present recovery or guilt.",
+              "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+            ]
+          },
+          "conduct": {
+            "key": "act",
+            "position": 1,
+            "wrongdoing": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "harm": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            }
+          },
+          "candidate_paths": [],
+          "chaos_shaped_wrongdoing": "UNKNOWN",
+          "harm": "UNKNOWN",
+          "culpability": "UNKNOWN",
+          "scope_limit": "Only these candidate paths; not exclusive or inevitable causation."
+        },
+        "positive_paths": [],
+        "opportunity_paths": [],
+        "opportunity_profiles": [],
+        "harm": "UNKNOWN",
+        "culpability": "UNKNOWN",
+        "exclusive_cause": "UNKNOWN",
+        "causal_coverage": "UNKNOWN",
+        "net_assessment": "UNKNOWN",
+        "limitations": [
+          "Paths can overlap; no addition, cancellation, independence or exclusive cause inferred.",
+          "Positive experiences remain visible without offsetting deprivation, corruption or harm.",
+          "Candidate path lists are not exhaustive causal explanations."
+        ]
+      },
+      "histories": {
+        "classification": "FRAME",
+        "left": {
+          "classification": "FRAME",
+          "subject": "self-modeling-mind",
+          "scope": "left interval",
+          "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+          "baseline_uncorrupted": {
+            "state": "UNKNOWN",
+            "references": [],
+            "note": ""
+          },
+          "coverage_complete": {
+            "state": "UNKNOWN",
+            "references": [],
+            "note": ""
+          },
+          "innocence": "UNKNOWN",
+          "episodes": [],
+          "net_assessment": "UNKNOWN",
+          "limitations": [
+            "Conditional on supplied findings; evidence locators are not evidence verification.",
+            "Innocence means preservation throughout this scope, not present recovery or guilt.",
+            "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+          ]
+        },
+        "right": {
+          "classification": "FRAME",
+          "subject": "self-modeling-mind",
+          "scope": "right interval",
+          "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+          "baseline_uncorrupted": {
+            "state": "UNKNOWN",
+            "references": [],
+            "note": ""
+          },
+          "coverage_complete": {
+            "state": "UNKNOWN",
+            "references": [],
+            "note": ""
+          },
+          "innocence": "UNKNOWN",
+          "episodes": [],
+          "net_assessment": "UNKNOWN",
+          "limitations": [
+            "Conditional on supplied findings; evidence locators are not evidence verification.",
+            "Innocence means preservation throughout this scope, not present recovery or guilt.",
+            "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+          ]
+        },
+        "different_recorded_facets": [],
+        "net_order": "UNKNOWN",
+        "comparison_limit": "Differences of recorded states, not measured impact; equal records do not establish equal lives, equivalent scopes, equal innocence or equal responsibility."
+      },
+      "equal_harm": "UNKNOWN",
+      "relative_culpability": "UNKNOWN",
+      "net_order": "UNKNOWN",
+      "comparison_limit": "Matching harm states do not establish equal harm; differing recorded histories do not by themselves establish relative causal burden or culpability."
+    },
+    "components": [
+      {
+        "comparison": {
+          "frame": {
+            "left": {
+              "history": {
+                "base": {
+                  "name": "canonical",
+                  "base": {
+                    "name": "canonical",
+                    "mediums": [
+                      "self-modeling-mind",
+                      "high-tom-mind",
+                      "unconverged-medium",
+                      "converged-nonconscious"
+                    ],
+                    "base": {
+                      "name": "canonical",
+                      "objects": [
+                        "deciding-program",
+                        "opaque-decider",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "decides": [
+                        "deciding-program",
+                        "nonlinguistic-subject",
+                        "opaque-decider"
+                      ],
+                      "subjectifiable": [
+                        "deciding-program",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "tom_representable": [
+                        "deciding-program"
+                      ],
+                      "linguistic": [
+                        "deciding-program"
+                      ],
+                      "entities": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ],
+                      "will_representable": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ]
+                    },
+                    "conscious": [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "unconverged-medium"
+                    ],
+                    "converges": [
+                      "converged-nonconscious",
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "minds": [
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "models": [
+                      [
+                        "high-tom-mind",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts_entity": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "willfield_modeled": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "bridge": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "bridge_at": [],
+                    "medium_of": [
+                      [
+                        "deciding-program",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "nonlinguistic-subject",
+                        "converged-nonconscious"
+                      ]
+                    ],
+                    "bearer_of": [
+                      [
+                        "past",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "present",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "future",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "realities": [
+                      "thought-reality",
+                      "unprojected-areality",
+                      "dream-reality",
+                      "possible-reality",
+                      "ground-reality"
+                    ],
+                    "thoughts": [
+                      "a-thought"
+                    ],
+                    "kind_of": [
+                      [
+                        "thought-reality",
+                        "areality"
+                      ],
+                      [
+                        "unprojected-areality",
+                        "areality"
+                      ],
+                      [
+                        "dream-reality",
+                        "surreality"
+                      ],
+                      [
+                        "possible-reality",
+                        "preality"
+                      ],
+                      [
+                        "ground-reality",
+                        "base-reality"
+                      ]
+                    ],
+                    "constructs": [
+                      [
+                        "high-tom-mind",
+                        "thought-reality"
+                      ]
+                    ],
+                    "projects": [
+                      [
+                        "thought-reality",
+                        "a-thought"
+                      ]
+                    ],
+                    "language_of": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind",
+                        "bridge-language"
+                      ]
+                    ]
+                  },
+                  "provisions": [
+                    "given-provision",
+                    "withheld-provision",
+                    "rescinded-provision"
+                  ],
+                  "informations": [
+                    "partial-account",
+                    "full-account"
+                  ],
+                  "systems": [
+                    "open-system",
+                    "closed-system"
+                  ],
+                  "authorities": [
+                    "unnamed-default",
+                    "inherited-practice",
+                    "outside-stewardship"
+                  ],
+                  "spaces": [
+                    "wide-space",
+                    "narrowed-space"
+                  ],
+                  "operations": [
+                    "op-authority",
+                    "op-responsibility",
+                    "op-obligation",
+                    "op-commitment",
+                    "op-governance",
+                    "op-goodness",
+                    "op-badness",
+                    "op-unnamed"
+                  ],
+                  "freedoms": [
+                    "specified-freedom",
+                    "guarded-freedom",
+                    "unsafe-freedom"
+                  ],
+                  "removals": [
+                    "unjustified-removal",
+                    "safety-removal"
+                  ],
+                  "coverage_of": [
+                    [
+                      "given-provision",
+                      "excluded"
+                    ],
+                    [
+                      "withheld-provision",
+                      "excluded"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "excluded"
+                    ]
+                  ],
+                  "consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "rescinds": [
+                    [
+                      "high-tom-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "informed": [
+                    [
+                      "high-tom-mind",
+                      "given-provision",
+                      "partial-account"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "withheld-provision",
+                      "full-account"
+                    ]
+                  ],
+                  "sufficient": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "converged_response": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "meta_consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "system_of": [
+                    [
+                      "given-provision",
+                      "open-system"
+                    ],
+                    [
+                      "withheld-provision",
+                      "open-system"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "closed-system"
+                    ]
+                  ],
+                  "authority_of": [
+                    [
+                      "open-system",
+                      "unnamed-default"
+                    ],
+                    [
+                      "closed-system",
+                      "inherited-practice"
+                    ]
+                  ],
+                  "hyper_consent": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "responsible": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "standing": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ]
+                  ],
+                  "space_of": [
+                    [
+                      "self-modeling-mind",
+                      "narrowed-space"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "wide-space"
+                    ],
+                    [
+                      "unconverged-medium",
+                      "narrowed-space"
+                    ],
+                    [
+                      "converged-nonconscious",
+                      "wide-space"
+                    ]
+                  ],
+                  "direction_of": [
+                    [
+                      [
+                        "op-authority",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-authority",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ]
+                  ],
+                  "operates": [
+                    [
+                      "op-authority",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-badness",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-governance",
+                      "self-modeling-mind"
+                    ]
+                  ],
+                  "safety_of": [
+                    [
+                      "specified-freedom",
+                      "specification-safe"
+                    ],
+                    [
+                      "guarded-freedom",
+                      "guarded"
+                    ],
+                    [
+                      "unsafe-freedom",
+                      "unsafe"
+                    ]
+                  ],
+                  "unrestrictive": [
+                    "guarded-freedom",
+                    "specified-freedom"
+                  ],
+                  "provides_freedom": [
+                    [
+                      "high-tom-mind",
+                      "guarded-freedom"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "ultimate_good": [
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "justification_of": [
+                    [
+                      "unjustified-removal",
+                      "none"
+                    ],
+                    [
+                      "safety-removal",
+                      "definitional-safety"
+                    ]
+                  ],
+                  "net_negative": [
+                    "unjustified-removal"
+                  ],
+                  "continuation_of": [
+                    [
+                      "deciding-program",
+                      "continues"
+                    ],
+                    [
+                      "opaque-decider",
+                      "continues"
+                    ],
+                    [
+                      "inert-subject",
+                      "continues"
+                    ],
+                    [
+                      "nonlinguistic-subject",
+                      "ceased"
+                    ]
+                  ],
+                  "recreates": [
+                    "deciding-program",
+                    "inert-subject",
+                    "opaque-decider"
+                  ],
+                  "ultimate_bad": [
+                    "nonlinguistic-subject"
+                  ]
+                },
+                "subject": "self-modeling-mind",
+                "scope": "left interval",
+                "baseline_uncorrupted": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "coverage_complete": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "episodes": []
+              },
+              "conduct": {
+                "key": "act",
+                "position": 1,
+                "wrongdoing": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "harm": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                }
+              },
+              "chaos_links": [],
+              "opportunity_links": [],
+              "positive_links": []
+            },
+            "right": {
+              "history": {
+                "base": {
+                  "name": "canonical",
+                  "base": {
+                    "name": "canonical",
+                    "mediums": [
+                      "self-modeling-mind",
+                      "high-tom-mind",
+                      "unconverged-medium",
+                      "converged-nonconscious"
+                    ],
+                    "base": {
+                      "name": "canonical",
+                      "objects": [
+                        "deciding-program",
+                        "opaque-decider",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "decides": [
+                        "deciding-program",
+                        "nonlinguistic-subject",
+                        "opaque-decider"
+                      ],
+                      "subjectifiable": [
+                        "deciding-program",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "tom_representable": [
+                        "deciding-program"
+                      ],
+                      "linguistic": [
+                        "deciding-program"
+                      ],
+                      "entities": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ],
+                      "will_representable": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ]
+                    },
+                    "conscious": [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "unconverged-medium"
+                    ],
+                    "converges": [
+                      "converged-nonconscious",
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "minds": [
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "models": [
+                      [
+                        "high-tom-mind",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts_entity": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "willfield_modeled": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "bridge": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "bridge_at": [],
+                    "medium_of": [
+                      [
+                        "deciding-program",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "nonlinguistic-subject",
+                        "converged-nonconscious"
+                      ]
+                    ],
+                    "bearer_of": [
+                      [
+                        "past",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "present",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "future",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "realities": [
+                      "thought-reality",
+                      "unprojected-areality",
+                      "dream-reality",
+                      "possible-reality",
+                      "ground-reality"
+                    ],
+                    "thoughts": [
+                      "a-thought"
+                    ],
+                    "kind_of": [
+                      [
+                        "thought-reality",
+                        "areality"
+                      ],
+                      [
+                        "unprojected-areality",
+                        "areality"
+                      ],
+                      [
+                        "dream-reality",
+                        "surreality"
+                      ],
+                      [
+                        "possible-reality",
+                        "preality"
+                      ],
+                      [
+                        "ground-reality",
+                        "base-reality"
+                      ]
+                    ],
+                    "constructs": [
+                      [
+                        "high-tom-mind",
+                        "thought-reality"
+                      ]
+                    ],
+                    "projects": [
+                      [
+                        "thought-reality",
+                        "a-thought"
+                      ]
+                    ],
+                    "language_of": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind",
+                        "bridge-language"
+                      ]
+                    ]
+                  },
+                  "provisions": [
+                    "given-provision",
+                    "withheld-provision",
+                    "rescinded-provision"
+                  ],
+                  "informations": [
+                    "partial-account",
+                    "full-account"
+                  ],
+                  "systems": [
+                    "open-system",
+                    "closed-system"
+                  ],
+                  "authorities": [
+                    "unnamed-default",
+                    "inherited-practice",
+                    "outside-stewardship"
+                  ],
+                  "spaces": [
+                    "wide-space",
+                    "narrowed-space"
+                  ],
+                  "operations": [
+                    "op-authority",
+                    "op-responsibility",
+                    "op-obligation",
+                    "op-commitment",
+                    "op-governance",
+                    "op-goodness",
+                    "op-badness",
+                    "op-unnamed"
+                  ],
+                  "freedoms": [
+                    "specified-freedom",
+                    "guarded-freedom",
+                    "unsafe-freedom"
+                  ],
+                  "removals": [
+                    "unjustified-removal",
+                    "safety-removal"
+                  ],
+                  "coverage_of": [
+                    [
+                      "given-provision",
+                      "excluded"
+                    ],
+                    [
+                      "withheld-provision",
+                      "excluded"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "excluded"
+                    ]
+                  ],
+                  "consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "rescinds": [
+                    [
+                      "high-tom-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "informed": [
+                    [
+                      "high-tom-mind",
+                      "given-provision",
+                      "partial-account"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "withheld-provision",
+                      "full-account"
+                    ]
+                  ],
+                  "sufficient": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "converged_response": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "meta_consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "system_of": [
+                    [
+                      "given-provision",
+                      "open-system"
+                    ],
+                    [
+                      "withheld-provision",
+                      "open-system"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "closed-system"
+                    ]
+                  ],
+                  "authority_of": [
+                    [
+                      "open-system",
+                      "unnamed-default"
+                    ],
+                    [
+                      "closed-system",
+                      "inherited-practice"
+                    ]
+                  ],
+                  "hyper_consent": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "responsible": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "standing": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ]
+                  ],
+                  "space_of": [
+                    [
+                      "self-modeling-mind",
+                      "narrowed-space"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "wide-space"
+                    ],
+                    [
+                      "unconverged-medium",
+                      "narrowed-space"
+                    ],
+                    [
+                      "converged-nonconscious",
+                      "wide-space"
+                    ]
+                  ],
+                  "direction_of": [
+                    [
+                      [
+                        "op-authority",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-authority",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ]
+                  ],
+                  "operates": [
+                    [
+                      "op-authority",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-badness",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-governance",
+                      "self-modeling-mind"
+                    ]
+                  ],
+                  "safety_of": [
+                    [
+                      "specified-freedom",
+                      "specification-safe"
+                    ],
+                    [
+                      "guarded-freedom",
+                      "guarded"
+                    ],
+                    [
+                      "unsafe-freedom",
+                      "unsafe"
+                    ]
+                  ],
+                  "unrestrictive": [
+                    "guarded-freedom",
+                    "specified-freedom"
+                  ],
+                  "provides_freedom": [
+                    [
+                      "high-tom-mind",
+                      "guarded-freedom"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "ultimate_good": [
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "justification_of": [
+                    [
+                      "unjustified-removal",
+                      "none"
+                    ],
+                    [
+                      "safety-removal",
+                      "definitional-safety"
+                    ]
+                  ],
+                  "net_negative": [
+                    "unjustified-removal"
+                  ],
+                  "continuation_of": [
+                    [
+                      "deciding-program",
+                      "continues"
+                    ],
+                    [
+                      "opaque-decider",
+                      "continues"
+                    ],
+                    [
+                      "inert-subject",
+                      "continues"
+                    ],
+                    [
+                      "nonlinguistic-subject",
+                      "ceased"
+                    ]
+                  ],
+                  "recreates": [
+                    "deciding-program",
+                    "inert-subject",
+                    "opaque-decider"
+                  ],
+                  "ultimate_bad": [
+                    "nonlinguistic-subject"
+                  ]
+                },
+                "subject": "self-modeling-mind",
+                "scope": "right interval",
+                "baseline_uncorrupted": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "coverage_complete": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "episodes": []
+              },
+              "conduct": {
+                "key": "act",
+                "position": 1,
+                "wrongdoing": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "harm": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                }
+              },
+              "chaos_links": [],
+              "opportunity_links": [],
+              "positive_links": []
+            },
+            "scope": "Formative conditions during declared intervals"
+          },
+          "key": "0",
+          "meaning": "Declared dimension 0",
+          "direction": "HIGHER_PREFERRED",
+          "relation": "LEFT_MORE",
+          "comparison_basis": {
+            "state": "SUPPORTED",
+            "references": [
+              "synthetic:net-formation"
+            ],
+            "note": ""
+          },
+          "direction_basis": {
+            "state": "SUPPORTED",
+            "references": [
+              "synthetic:net-formation"
+            ],
+            "note": ""
+          }
+        },
+        "oriented_relation": "LEFT"
+      },
+      {
+        "comparison": {
+          "frame": {
+            "left": {
+              "history": {
+                "base": {
+                  "name": "canonical",
+                  "base": {
+                    "name": "canonical",
+                    "mediums": [
+                      "self-modeling-mind",
+                      "high-tom-mind",
+                      "unconverged-medium",
+                      "converged-nonconscious"
+                    ],
+                    "base": {
+                      "name": "canonical",
+                      "objects": [
+                        "deciding-program",
+                        "opaque-decider",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "decides": [
+                        "deciding-program",
+                        "nonlinguistic-subject",
+                        "opaque-decider"
+                      ],
+                      "subjectifiable": [
+                        "deciding-program",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "tom_representable": [
+                        "deciding-program"
+                      ],
+                      "linguistic": [
+                        "deciding-program"
+                      ],
+                      "entities": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ],
+                      "will_representable": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ]
+                    },
+                    "conscious": [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "unconverged-medium"
+                    ],
+                    "converges": [
+                      "converged-nonconscious",
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "minds": [
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "models": [
+                      [
+                        "high-tom-mind",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts_entity": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "willfield_modeled": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "bridge": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "bridge_at": [],
+                    "medium_of": [
+                      [
+                        "deciding-program",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "nonlinguistic-subject",
+                        "converged-nonconscious"
+                      ]
+                    ],
+                    "bearer_of": [
+                      [
+                        "past",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "present",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "future",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "realities": [
+                      "thought-reality",
+                      "unprojected-areality",
+                      "dream-reality",
+                      "possible-reality",
+                      "ground-reality"
+                    ],
+                    "thoughts": [
+                      "a-thought"
+                    ],
+                    "kind_of": [
+                      [
+                        "thought-reality",
+                        "areality"
+                      ],
+                      [
+                        "unprojected-areality",
+                        "areality"
+                      ],
+                      [
+                        "dream-reality",
+                        "surreality"
+                      ],
+                      [
+                        "possible-reality",
+                        "preality"
+                      ],
+                      [
+                        "ground-reality",
+                        "base-reality"
+                      ]
+                    ],
+                    "constructs": [
+                      [
+                        "high-tom-mind",
+                        "thought-reality"
+                      ]
+                    ],
+                    "projects": [
+                      [
+                        "thought-reality",
+                        "a-thought"
+                      ]
+                    ],
+                    "language_of": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind",
+                        "bridge-language"
+                      ]
+                    ]
+                  },
+                  "provisions": [
+                    "given-provision",
+                    "withheld-provision",
+                    "rescinded-provision"
+                  ],
+                  "informations": [
+                    "partial-account",
+                    "full-account"
+                  ],
+                  "systems": [
+                    "open-system",
+                    "closed-system"
+                  ],
+                  "authorities": [
+                    "unnamed-default",
+                    "inherited-practice",
+                    "outside-stewardship"
+                  ],
+                  "spaces": [
+                    "wide-space",
+                    "narrowed-space"
+                  ],
+                  "operations": [
+                    "op-authority",
+                    "op-responsibility",
+                    "op-obligation",
+                    "op-commitment",
+                    "op-governance",
+                    "op-goodness",
+                    "op-badness",
+                    "op-unnamed"
+                  ],
+                  "freedoms": [
+                    "specified-freedom",
+                    "guarded-freedom",
+                    "unsafe-freedom"
+                  ],
+                  "removals": [
+                    "unjustified-removal",
+                    "safety-removal"
+                  ],
+                  "coverage_of": [
+                    [
+                      "given-provision",
+                      "excluded"
+                    ],
+                    [
+                      "withheld-provision",
+                      "excluded"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "excluded"
+                    ]
+                  ],
+                  "consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "rescinds": [
+                    [
+                      "high-tom-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "informed": [
+                    [
+                      "high-tom-mind",
+                      "given-provision",
+                      "partial-account"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "withheld-provision",
+                      "full-account"
+                    ]
+                  ],
+                  "sufficient": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "converged_response": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "meta_consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "system_of": [
+                    [
+                      "given-provision",
+                      "open-system"
+                    ],
+                    [
+                      "withheld-provision",
+                      "open-system"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "closed-system"
+                    ]
+                  ],
+                  "authority_of": [
+                    [
+                      "open-system",
+                      "unnamed-default"
+                    ],
+                    [
+                      "closed-system",
+                      "inherited-practice"
+                    ]
+                  ],
+                  "hyper_consent": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "responsible": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "standing": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ]
+                  ],
+                  "space_of": [
+                    [
+                      "self-modeling-mind",
+                      "narrowed-space"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "wide-space"
+                    ],
+                    [
+                      "unconverged-medium",
+                      "narrowed-space"
+                    ],
+                    [
+                      "converged-nonconscious",
+                      "wide-space"
+                    ]
+                  ],
+                  "direction_of": [
+                    [
+                      [
+                        "op-authority",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-authority",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ]
+                  ],
+                  "operates": [
+                    [
+                      "op-authority",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-badness",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-governance",
+                      "self-modeling-mind"
+                    ]
+                  ],
+                  "safety_of": [
+                    [
+                      "specified-freedom",
+                      "specification-safe"
+                    ],
+                    [
+                      "guarded-freedom",
+                      "guarded"
+                    ],
+                    [
+                      "unsafe-freedom",
+                      "unsafe"
+                    ]
+                  ],
+                  "unrestrictive": [
+                    "guarded-freedom",
+                    "specified-freedom"
+                  ],
+                  "provides_freedom": [
+                    [
+                      "high-tom-mind",
+                      "guarded-freedom"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "ultimate_good": [
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "justification_of": [
+                    [
+                      "unjustified-removal",
+                      "none"
+                    ],
+                    [
+                      "safety-removal",
+                      "definitional-safety"
+                    ]
+                  ],
+                  "net_negative": [
+                    "unjustified-removal"
+                  ],
+                  "continuation_of": [
+                    [
+                      "deciding-program",
+                      "continues"
+                    ],
+                    [
+                      "opaque-decider",
+                      "continues"
+                    ],
+                    [
+                      "inert-subject",
+                      "continues"
+                    ],
+                    [
+                      "nonlinguistic-subject",
+                      "ceased"
+                    ]
+                  ],
+                  "recreates": [
+                    "deciding-program",
+                    "inert-subject",
+                    "opaque-decider"
+                  ],
+                  "ultimate_bad": [
+                    "nonlinguistic-subject"
+                  ]
+                },
+                "subject": "self-modeling-mind",
+                "scope": "left interval",
+                "baseline_uncorrupted": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "coverage_complete": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "episodes": []
+              },
+              "conduct": {
+                "key": "act",
+                "position": 1,
+                "wrongdoing": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "harm": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                }
+              },
+              "chaos_links": [],
+              "opportunity_links": [],
+              "positive_links": []
+            },
+            "right": {
+              "history": {
+                "base": {
+                  "name": "canonical",
+                  "base": {
+                    "name": "canonical",
+                    "mediums": [
+                      "self-modeling-mind",
+                      "high-tom-mind",
+                      "unconverged-medium",
+                      "converged-nonconscious"
+                    ],
+                    "base": {
+                      "name": "canonical",
+                      "objects": [
+                        "deciding-program",
+                        "opaque-decider",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "decides": [
+                        "deciding-program",
+                        "nonlinguistic-subject",
+                        "opaque-decider"
+                      ],
+                      "subjectifiable": [
+                        "deciding-program",
+                        "inert-subject",
+                        "nonlinguistic-subject"
+                      ],
+                      "tom_representable": [
+                        "deciding-program"
+                      ],
+                      "linguistic": [
+                        "deciding-program"
+                      ],
+                      "entities": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ],
+                      "will_representable": [
+                        "deciding-program",
+                        "nonlinguistic-subject"
+                      ]
+                    },
+                    "conscious": [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "unconverged-medium"
+                    ],
+                    "converges": [
+                      "converged-nonconscious",
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "minds": [
+                      "high-tom-mind",
+                      "self-modeling-mind"
+                    ],
+                    "models": [
+                      [
+                        "high-tom-mind",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "self-modeling-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "cointeracts_entity": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "willfield_modeled": [
+                      [
+                        "high-tom-mind",
+                        "deciding-program"
+                      ]
+                    ],
+                    "bridge": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "bridge_at": [],
+                    "medium_of": [
+                      [
+                        "deciding-program",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "nonlinguistic-subject",
+                        "converged-nonconscious"
+                      ]
+                    ],
+                    "bearer_of": [
+                      [
+                        "past",
+                        "self-modeling-mind"
+                      ],
+                      [
+                        "present",
+                        "high-tom-mind"
+                      ],
+                      [
+                        "future",
+                        "self-modeling-mind"
+                      ]
+                    ],
+                    "realities": [
+                      "thought-reality",
+                      "unprojected-areality",
+                      "dream-reality",
+                      "possible-reality",
+                      "ground-reality"
+                    ],
+                    "thoughts": [
+                      "a-thought"
+                    ],
+                    "kind_of": [
+                      [
+                        "thought-reality",
+                        "areality"
+                      ],
+                      [
+                        "unprojected-areality",
+                        "areality"
+                      ],
+                      [
+                        "dream-reality",
+                        "surreality"
+                      ],
+                      [
+                        "possible-reality",
+                        "preality"
+                      ],
+                      [
+                        "ground-reality",
+                        "base-reality"
+                      ]
+                    ],
+                    "constructs": [
+                      [
+                        "high-tom-mind",
+                        "thought-reality"
+                      ]
+                    ],
+                    "projects": [
+                      [
+                        "thought-reality",
+                        "a-thought"
+                      ]
+                    ],
+                    "language_of": [
+                      [
+                        "high-tom-mind",
+                        "self-modeling-mind",
+                        "bridge-language"
+                      ]
+                    ]
+                  },
+                  "provisions": [
+                    "given-provision",
+                    "withheld-provision",
+                    "rescinded-provision"
+                  ],
+                  "informations": [
+                    "partial-account",
+                    "full-account"
+                  ],
+                  "systems": [
+                    "open-system",
+                    "closed-system"
+                  ],
+                  "authorities": [
+                    "unnamed-default",
+                    "inherited-practice",
+                    "outside-stewardship"
+                  ],
+                  "spaces": [
+                    "wide-space",
+                    "narrowed-space"
+                  ],
+                  "operations": [
+                    "op-authority",
+                    "op-responsibility",
+                    "op-obligation",
+                    "op-commitment",
+                    "op-governance",
+                    "op-goodness",
+                    "op-badness",
+                    "op-unnamed"
+                  ],
+                  "freedoms": [
+                    "specified-freedom",
+                    "guarded-freedom",
+                    "unsafe-freedom"
+                  ],
+                  "removals": [
+                    "unjustified-removal",
+                    "safety-removal"
+                  ],
+                  "coverage_of": [
+                    [
+                      "given-provision",
+                      "excluded"
+                    ],
+                    [
+                      "withheld-provision",
+                      "excluded"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "excluded"
+                    ]
+                  ],
+                  "consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "rescinds": [
+                    [
+                      "high-tom-mind",
+                      "given-provision"
+                    ]
+                  ],
+                  "informed": [
+                    [
+                      "high-tom-mind",
+                      "given-provision",
+                      "partial-account"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "withheld-provision",
+                      "full-account"
+                    ]
+                  ],
+                  "sufficient": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "converged_response": [
+                    [
+                      "high-tom-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "meta_consent": [
+                    [
+                      "high-tom-mind",
+                      "self-modeling-mind",
+                      "withheld-provision"
+                    ]
+                  ],
+                  "system_of": [
+                    [
+                      "given-provision",
+                      "open-system"
+                    ],
+                    [
+                      "withheld-provision",
+                      "open-system"
+                    ],
+                    [
+                      "rescinded-provision",
+                      "closed-system"
+                    ]
+                  ],
+                  "authority_of": [
+                    [
+                      "open-system",
+                      "unnamed-default"
+                    ],
+                    [
+                      "closed-system",
+                      "inherited-practice"
+                    ]
+                  ],
+                  "hyper_consent": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "responsible": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ],
+                    [
+                      "unnamed-default",
+                      "open-system"
+                    ]
+                  ],
+                  "standing": [
+                    [
+                      "inherited-practice",
+                      "closed-system"
+                    ],
+                    [
+                      "inherited-practice",
+                      "open-system"
+                    ],
+                    [
+                      "outside-stewardship",
+                      "open-system"
+                    ]
+                  ],
+                  "space_of": [
+                    [
+                      "self-modeling-mind",
+                      "narrowed-space"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "wide-space"
+                    ],
+                    [
+                      "unconverged-medium",
+                      "narrowed-space"
+                    ],
+                    [
+                      "converged-nonconscious",
+                      "wide-space"
+                    ]
+                  ],
+                  "direction_of": [
+                    [
+                      [
+                        "op-authority",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-authority",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-responsibility",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-obligation",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-commitment",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-governance",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-goodness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "wide-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-badness",
+                        "narrowed-space"
+                      ],
+                      "reduces"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "wide-space"
+                      ],
+                      "provides"
+                    ],
+                    [
+                      [
+                        "op-unnamed",
+                        "narrowed-space"
+                      ],
+                      "provides"
+                    ]
+                  ],
+                  "operates": [
+                    [
+                      "op-authority",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-badness",
+                      "self-modeling-mind"
+                    ],
+                    [
+                      "op-governance",
+                      "self-modeling-mind"
+                    ]
+                  ],
+                  "safety_of": [
+                    [
+                      "specified-freedom",
+                      "specification-safe"
+                    ],
+                    [
+                      "guarded-freedom",
+                      "guarded"
+                    ],
+                    [
+                      "unsafe-freedom",
+                      "unsafe"
+                    ]
+                  ],
+                  "unrestrictive": [
+                    "guarded-freedom",
+                    "specified-freedom"
+                  ],
+                  "provides_freedom": [
+                    [
+                      "high-tom-mind",
+                      "guarded-freedom"
+                    ],
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "ultimate_good": [
+                    [
+                      "high-tom-mind",
+                      "specified-freedom"
+                    ]
+                  ],
+                  "justification_of": [
+                    [
+                      "unjustified-removal",
+                      "none"
+                    ],
+                    [
+                      "safety-removal",
+                      "definitional-safety"
+                    ]
+                  ],
+                  "net_negative": [
+                    "unjustified-removal"
+                  ],
+                  "continuation_of": [
+                    [
+                      "deciding-program",
+                      "continues"
+                    ],
+                    [
+                      "opaque-decider",
+                      "continues"
+                    ],
+                    [
+                      "inert-subject",
+                      "continues"
+                    ],
+                    [
+                      "nonlinguistic-subject",
+                      "ceased"
+                    ]
+                  ],
+                  "recreates": [
+                    "deciding-program",
+                    "inert-subject",
+                    "opaque-decider"
+                  ],
+                  "ultimate_bad": [
+                    "nonlinguistic-subject"
+                  ]
+                },
+                "subject": "self-modeling-mind",
+                "scope": "right interval",
+                "baseline_uncorrupted": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "coverage_complete": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "episodes": []
+              },
+              "conduct": {
+                "key": "act",
+                "position": 1,
+                "wrongdoing": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                },
+                "harm": {
+                  "state": "UNKNOWN",
+                  "references": [],
+                  "note": ""
+                }
+              },
+              "chaos_links": [],
+              "opportunity_links": [],
+              "positive_links": []
+            },
+            "scope": "Formative conditions during declared intervals"
+          },
+          "key": "1",
+          "meaning": "Declared dimension 1",
+          "direction": "HIGHER_PREFERRED",
+          "relation": "LEFT_LESS",
+          "comparison_basis": {
+            "state": "SUPPORTED",
+            "references": [
+              "synthetic:net-formation"
+            ],
+            "note": ""
+          },
+          "direction_basis": {
+            "state": "SUPPORTED",
+            "references": [
+              "synthetic:net-formation"
+            ],
+            "note": ""
+          }
+        },
+        "oriented_relation": "RIGHT"
+      }
+    ],
+    "coverage": {
+      "state": "SUPPORTED",
+      "references": [
+        "synthetic:net-formation"
+      ],
+      "note": ""
+    },
+    "monotonicity": {
+      "state": "SUPPORTED",
+      "references": [
+        "synthetic:net-formation"
+      ],
+      "note": ""
+    },
+    "listed_component_relation": "CROSSING",
+    "whole_scope_relation": "CROSSING",
+    "strict_net_benefit": "UNKNOWN",
+    "cardinal_net_difference": "UNKNOWN",
+    "relative_culpability": "UNKNOWN",
+    "limitations": [
+      "Weak relations are conditional on supplied comparisons and justified directions.",
+      "Crossing does not mean equal value; no exchange weights or strict benefit inferred.",
+      "Matching component meanings do not prove independence or exhaustive coverage.",
+      "Constructing a new assessment does not authenticate reused evidence locators."
+    ]
+  }
+}

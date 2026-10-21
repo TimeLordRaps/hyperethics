@@ -1,0 +1,24 @@
+{
+  "status": "local increment validated; broad goal ACTIVE",
+  "checkpoint": 10,
+  "source_sha256": {
+    "src/hyperethics/formation_order.py": "0449a0b0f090624042f15e27ace934b340b77c8e9c02ef4c792040f75ceef9bb",
+    "tests/test_formation_order.py": "ed18be283a5d35f580d594f8e158f75a43d67a9906a6d8beccfa887f5888666c",
+    "tests/test_formation_proof_audit.py": "f0e95c1f77e0b1dffaecf6884d74e5e17cbfc2bd68cb2e08f73a4f090722c3ce",
+    "lean4/Hyperethics/FormationOrder.lean": "d182cabc6ca8f9030ef9ed931c6195f9f9f636ec3606e5be08d13a4119acea0d",
+    "lean4/audit.py": "80d12c6dac32e75fbf95225f723b266e6d25ddd1d864235b2d06b19626de65be",
+    "docs/innocence_and_formation.md": "7c7f2d9e3e2d2a08b03090f00166f84cbd7f40d549d339beeb05203571fb3369"
+  },
+  "extracted_source_tests": 457,
+  "skips": 0,
+  "installed_wheel_examples": 2,
+  "proof_scope": "nine elementary structural results; no proof of empirical ethical interpretation",
+  "audit_interval_draw": 4,
+  "next_audit_checkpoint": 14,
+  "logs": ".benchmarks/formation-order-20260927/",
+  "remaining": [
+    "experienced versus accessible opportunity comparison",
+    "causal bridge from formative conditions to conduct",
+    "shielding and restoration criteria"
+  ]
+}

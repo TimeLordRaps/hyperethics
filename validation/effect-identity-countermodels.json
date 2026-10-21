@@ -1,0 +1,83 @@
+{
+  "classification": "FRAME synthetic target-identity countermodels",
+  "models": [
+    "one_target_two_labels",
+    "two_dependent_targets"
+  ],
+  "stipulated_targets": {
+    "one_target_two_labels": [
+      "course_access"
+    ],
+    "two_dependent_targets": [
+      "course_access",
+      "retained_ability"
+    ]
+  },
+  "natural_reports": {
+    "false": {
+      "one_target_two_labels": {
+        "access_label": false,
+        "ability_label": false
+      },
+      "two_dependent_targets": {
+        "access_label": false,
+        "ability_label": false
+      }
+    },
+    "true": {
+      "one_target_two_labels": {
+        "access_label": true,
+        "ability_label": true
+      },
+      "two_dependent_targets": {
+        "access_label": true,
+        "ability_label": true
+      }
+    }
+  },
+  "natural_reports_identical": true,
+  "access_target_probe": {
+    "one_target_two_labels": {
+      "access_label": false,
+      "ability_label": false
+    },
+    "two_dependent_targets": {
+      "access_label": false,
+      "ability_label": false
+    }
+  },
+  "access_target_probe_identical": true,
+  "report_only_probe": {
+    "one_target_two_labels": {
+      "access_label": true,
+      "ability_label": false
+    },
+    "two_dependent_targets": {
+      "access_label": true,
+      "ability_label": false
+    }
+  },
+  "report_only_probe_identical": true,
+  "independent_ability_target_defined": {
+    "one_target_two_labels": false,
+    "two_dependent_targets": true
+  },
+  "dependent_model_ability_target_probe": {
+    "access_label": true,
+    "ability_label": false
+  },
+  "actual_effect_identity": "UNKNOWN",
+  "actual_effect_count": "UNKNOWN",
+  "ethical_net": "UNKNOWN",
+  "relative_culpability": "UNKNOWN",
+  "authorizes_external_action": false,
+  "limitations": [
+    "The stipulated target list is a model assumption, not an inference from two labels.",
+    "Natural records and an access-target probe agree across the two mechanisms.",
+    "Changing an ability report without changing its target does not establish another outcome.",
+    "Only the distinct-target model defines the independent ability-target operation.",
+    "A real target operation requires validated meaning, feasibility, exclusion and measurement; none is supplied here.",
+    "Dependent distinct outcomes do not require causal independence, and two labels do not justify double counting.",
+    "No real effect identity, outcome count, moral net or culpability is established."
+  ]
+}

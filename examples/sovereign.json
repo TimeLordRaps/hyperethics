@@ -1,0 +1,25 @@
+{
+  "name": "sovereign",
+  "parties": [
+    {"name": "King", "price": 10, "member": true},
+    {"name": "Subject", "price": 1, "member": true}
+  ],
+  "powers": [
+    {
+      "name": "decree",
+      "holder": "King",
+      "reach": ["King", "Subject"],
+      "inhabited": ["King"],
+      "vetoes": [],
+      "ex_ante": false,
+      "stake": 5,
+      "irreversible": false,
+      "term": null
+    }
+  ],
+  "controls": [],
+  "declared": null,
+  "collusion_bound": 1,
+  "max_term": null,
+  "amendment": "decree"
+}

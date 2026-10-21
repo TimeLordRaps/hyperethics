@@ -1,0 +1,539 @@
+-- L1_entity.hm
+-- Layer 1: Entity
+-- hyperethics | subjectifiability
+--
+-- Imports: L0_creation.hm (Realm, Norm), L2_will.hm (Section I, the Will TYPE
+--          alone -- NOT the seam and NOT the discriminator, neither of which a
+--          layer below the will layer may name). The Lean translation makes the
+--          distinction physical: Hyperethics.WillCarrier is the type and is
+--          imported here; Hyperethics.Seam is the map and imports THIS file.
+-- Cites:   nothing. This layer states what an ENTITY is. A layer that had to cite
+--          another field to say which objects can be seen from the inside would
+--          be borrowing its own subject matter.
+--
+-- USER-DECLARED (Tyler Roost), the whole starting point of this layer, preserved
+-- exactly:
+--   "I think hyperethics needs an entity class, an entity is any decision making
+--    object which can be seen from first perspective from. If a program makes
+--    decisions but the thinking behind that program is theory of mind
+--    representable, has to be because language, once we break free from
+--    language, if we do thats a separate problem, but for entities they are
+--    objects that can be subjectified"
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-21, a clarification of the same class and
+-- not a new one, preserved exactly:
+--   "entities are objects that can be represented as having wills, while still
+--    being exactly how I originally described them"
+--
+-- THE SECOND DECLARATION IS A COEXTENSION CLAIM, NOT A REDEFINITION. The guard
+-- clause -- "while still being exactly how I originally described them" -- is
+-- read as binding: ax-entity-class is UNCHANGED, both of its conjuncts remain
+-- load-bearing, and the two countermodels separating them are untouched. What is
+-- added is a second characterisation of the SAME class, stated as its own axiom
+-- so that it can be removed and watched to fail.
+--   Stated on the CLASS (norm-entity), not on the second conjunct. Reading it as
+--   norm-subjectifiable <-> norm-will-representable would rewrite a limb of the
+--   definition and make entity-hood "decides and will-representable", which is
+--   not the definition the guard clause preserves. That alternative is a
+--   one-axiom change and is recorded here so the choice is visible.
+--
+-- Five commitments are read out of the two declarations, and each is placed
+-- below rather than summarised:
+--   1. An entity is a DECISION-MAKING OBJECT.               -> norm-decides
+--   2. An entity CAN BE SEEN FROM A FIRST PERSPECTIVE.      -> norm-subjectifiable
+--   3. A deciding program qualifies WHEN THE THINKING BEHIND IT is theory-of-mind
+--      representable, and that representability RUNS THROUGH LANGUAGE.
+--                                                           -> ax-subjectify-via-tom
+--                                                              ax-tom-via-language
+--   4. Breaking free of language is A SEPARATE PROBLEM.     -> nd-nonlinguistic-
+--                                                              subjectification,
+--                                                              named and NOT solved
+--   5. Entities are exactly the objects REPRESENTABLE AS HAVING WILLS.
+--                                                           -> norm-will-representable
+--                                                              will-representation-of
+--                                                              ax-entity-is-will-
+--                                                              representable
+--
+-- THE NUMBER ON THIS FILE CHANGED ON 2026-09-21, and the reason is worth more
+-- than the number. This layer was written third and was called L2. It is not
+-- third in the order of explanation: the will layer already used the word
+-- "entity" as an undefined term -- "Any entity in the simulated universe may
+-- self represent as the universe's creator" -- and this layer supplies the term
+-- that layer was already leaning on. That makes it a REPAIR of a gap as much as
+-- an extension, and the earlier version of this paragraph said so while DECLINING
+-- to renumber, on the ground that renumbering would erase the evidence the gap
+-- had existed.
+--   Tyler then declared the order directly: L0 creation, L1 entity, L2 will, L3
+--   consciousness. The renumbering was made, and the objection it had to answer
+--   was answered rather than dropped: THE EVIDENCE IS NOT ERASED. MIGRATION.md
+--   carries the full record -- what the old ordering was, what it prevented, what
+--   the new one licenses, and what it cost -- and this paragraph, the header of
+--   L3_consciousness.hm and Hyperethics.Seam each carry their part of it.
+--   WHAT THE NEW ORDER LICENSES, exactly one thing: the will seam is narrowed to
+--   entities. IT DISCHARGES NOTHING, because norm-entity is opaque, so the
+--   narrowed map relocates the assumption rather than retiring it.
+--   WHAT IT COST: under the old order this layer sat ABOVE the will layer, so it
+--   could see will-of and used it nowhere, and that was a real check. Entity now
+--   sits below will, so will-of is not reachable from here and unused-here is
+--   cheap. The check is re-established at L3, which imports the seam and names
+--   neither will-of nor will-representation-of.
+--
+-- WHAT THIS LAYER DOES NOT DO. It does not make entities matter. Nothing below
+-- says an entity is owed anything, is good, or ought to be treated in any way.
+-- L0's non-derive nd-good-from-immanence refuses to read an evaluative
+-- conclusion off a structural relation, and adding a first perspective does not
+-- create one: subjectifiability is a fact about what can be occupied, not about
+-- what is deserved. nd-entity-is-evaluative states the refusal at this layer,
+-- and the audit enforces it on declaration names.
+--
+-- Status: FORM (class definition, the language mediation, two conclusive
+--         separations);
+--         FRAME residuals documented, NOT discharged:
+--           - non-linguistic subjectification (Tyler's own separate problem),
+--           - that theory-of-mind representability is the RIGHT sufficiency
+--             condition and not merely A sufficiency condition,
+--           - that a will-REPRESENTATION is a will-POSSESSION, which is the
+--             sharpened form of L2's GC-3 and the same gap as the as-if problem
+--             above, reached from a second direction,
+--           - GC-5 and GC-6, inherited unresolved from L0 and now extended over
+--             six further opaque predicates.
+--             (COUNT CORRECTED 2026-09-21: read "four". This layer declares
+--             seven opaques, six of them Norm-valued -- which is what GC-5 and
+--             GC-6 extend over -- plus the partial map will-representation-of.
+--             The body of this file said "six" in two places already, at the
+--             GC-3 note and at GC-6; only this header was stale.)
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: OPAQUE PREDICATES AND ONE PARTIAL MAP
+-- (HEADING CORRECTED 2026-09-21: read "SECTION I: PRIMITIVES". This section
+-- declares no primitive -- measured, zero `primitive` lines in this file -- and
+-- its own subtitle always said so. The heading was inherited from L0's section
+-- layout, where it was accurate.)
+-- Six opaque predicates and one partial map. No new TYPE is introduced: an
+-- entity is a REALM under a condition, not a new kind of thing. The map's
+-- codomain is L2's Will, which this layer uses and does not redefine.
+-- =============================================================================
+
+opaque norm-decides :: Realm -> Norm
+    -- norm-decides(x): x makes decisions.
+    -- PRE-EVALUATIVE AND DELIBERATELY SO. This is not choosing well, choosing
+    -- badly, or choosing at all in any sense that ranks the options. There is no
+    -- better-than relation anywhere in this package and no axiom below
+    -- introduces one. A thermostat decides. So does a sorting routine. The
+    -- cheapness is the point: it is what makes nd-decision-is-subjectification a
+    -- result rather than a definition.
+
+opaque norm-subjectifiable :: Realm -> Norm
+    -- norm-subjectifiable(x): x can be seen from a first perspective.
+    -- USER-DECLARED: "objects that can be subjectified".
+    -- Note the modality. The claim is that a first perspective CAN be taken on
+    -- x, not that one IS taken, and not that x takes one on itself. An entity
+    -- nobody has ever regarded from the inside is still an entity. This is why
+    -- the predicate is about x and not about a relation between x and an
+    -- observer: an observer-relative reading would make entity-hood depend on
+    -- who happens to be looking, which is not what was declared.
+
+opaque norm-tom-representable :: Realm -> Norm
+    -- norm-tom-representable(x): the thinking behind x is theory-of-mind
+    -- representable -- there is a way of describing x as having beliefs,
+    -- intentions and a point of view, and the description tracks x.
+    -- USER-DECLARED: "the thinking behind that program is theory of mind
+    -- representable". The phrase "the thinking behind" is preserved rather than
+    -- flattened to "x thinks": what is representable may be the design, the
+    -- training, or the process that produced x's decisions, and the declaration
+    -- does not settle which.
+
+opaque norm-linguistic :: Realm -> Norm
+    -- norm-linguistic(x): x's theory-of-mind representability is carried by
+    -- language.
+    -- USER-DECLARED: "has to be because language". This predicate exists so that
+    -- the dependence on language is a NAMED assumption that can be removed and
+    -- watched to fail, rather than an unstated background condition. See
+    -- nd-nonlinguistic-subjectification.
+
+opaque norm-entity :: Realm -> Norm
+    -- norm-entity(x): x is an entity.
+    -- The class predicate. Opaque, and this matters for the seam: see
+    -- nd-entity-closes-the-seam. Defining the class does not make its members
+    -- identifiable.
+
+opaque norm-will-representable :: Realm -> Norm
+    -- norm-will-representable(x): x can be represented as bearing a Will.
+    -- USER-DECLARED: "objects that can be represented as having wills".
+    -- NOTE THE MODALITY, which is the same modality as every other predicate in
+    -- this layer. The claim is that a will-representation CAN be constructed for
+    -- x, not that x HAS a will, and not that x takes itself to have one. The
+    -- gap between the two is nd-will-representation-is-will-possession and it is
+    -- the load-bearing gap of this layer.
+    -- WHY THIS IS NOT A SECOND NOTION OF WILL. The Will named here is L2's, and
+    -- nothing below re-derives, re-decomposes or re-roles it. A layer that
+    -- introduced its own will while L2 already had one would be the duplication
+    -- L2_will.hm's own vocabulary checks exist to prevent.
+
+opaque will-representation-of :: (x :: Realm) -> norm-will-representable(x) -> Will
+    -- The representation itself: given that x can be represented as bearing a
+    -- will, this is the Will that represents it.
+    -- PARTIAL BY CONSTRUCTION, and that is the entire point. Since the
+    -- 2026-09-21 narrowing L2's seam is will-of :: (x :: Realm) ->
+    -- norm-entity(x) -> Will, so the two maps have COEXTENSIVE DOMAINS -- by
+    -- ax-entity-is-will-representable, the class and the representable objects
+    -- are the same objects -- and the domains are earned in opposite ways.
+    -- This map's is earned: the second declaration says a representation
+    -- EXISTS there, so totality on the domain follows. will-of's is merely
+    -- STIPULATED: nothing says a will is borne there, only that the map is
+    -- not offered anywhere else.
+    -- IT IS NOT will-of AND DOES NOT REPLACE IT. It yields the will that
+    -- REPRESENTS x. Whether that is x's own will is exactly what is not
+    -- settled; see nd-will-representation-is-will-possession. SAME DOMAIN AND
+    -- SAME CODOMAIN IS NOT THE SAME MAP, and no axiom in this package relates
+    -- the two.
+
+
+-- =============================================================================
+-- SECTION II: AXIOMS
+-- Four. Two are the first declaration split at its natural joint, the first is
+-- the class definition itself, and the fourth is the second declaration.
+-- =============================================================================
+
+axiom ax-entity-class:
+    -- THE CLASS DEFINITION.
+    -- for-all x :: Realm:
+    --     norm-entity(x) iff (norm-decides(x) and norm-subjectifiable(x))
+    -- USER-DECLARED: "an entity is any decision making object which can be seen
+    -- from first perspective from".
+    -- Both conjuncts are load-bearing and neither is redundant: the two
+    -- non-derives below exhibit, in each direction, an object satisfying one and
+    -- failing the other. A definition whose conjuncts could not come apart would
+    -- be a definition with a spare part.
+
+axiom ax-subjectify-via-tom:
+    -- for-all x :: Realm:
+    --     (norm-decides(x) and norm-tom-representable(x))
+    --         implies norm-subjectifiable(x)
+    -- USER-DECLARED: "If a program makes decisions but the thinking behind that
+    -- program is theory of mind representable" -- the case is offered as one
+    -- that QUALIFIES, so representability is stated as SUFFICIENT for
+    -- subjectifiability given decision-making.
+    -- SUFFICIENT, NOT NECESSARY, and the asymmetry is deliberate. The converse
+    -- would say that anything subjectifiable must be theory-of-mind
+    -- representable, which would close nd-nonlinguistic-subjectification by
+    -- fiat: through ax-tom-via-language it would make every first perspective
+    -- linguistic, and the separate problem Tyler names would stop being a
+    -- problem because the axiom had asserted its answer. GC-5 records that
+    -- stating only the sufficient direction is a decision and not a derivation.
+
+axiom ax-tom-via-language:
+    -- for-all x :: Realm:
+    --     norm-tom-representable(x) implies norm-linguistic(x)
+    -- USER-DECLARED: "has to be because language".
+    -- This is the layer's substantive assumption, and it is the one most worth
+    -- attacking. It says theory-of-mind representability is not free-standing:
+    -- attributing beliefs and intentions is done in a language, and what can be
+    -- attributed is bounded by what can be said. The countermodels do not defend
+    -- it. They show what depends on it, which is the only service a
+    -- mechanization can perform for an assumption.
+
+
+axiom ax-entity-is-will-representable:
+    -- norm-entity(x) iff norm-will-representable(x)
+    -- USER-DECLARED: "entities are objects that can be represented as having
+    -- wills, while still being exactly how I originally described them".
+    -- A COEXTENSION, STATED AS AN AXIOM. It asserts that two independently
+    -- stated classes have the same members. It does not define either one in
+    -- terms of the other, and with ax-entity-class it yields the derived
+    -- equivalence norm-will-representable(x) iff (norm-decides(x) and
+    -- norm-subjectifiable(x)) -- which is a DERIVE and not a further assumption.
+    -- WHY BOTH DIRECTIONS. Only one would have made this a half-claim: entity
+    -- implies will-representable would leave will-representable non-deciders
+    -- outside the class for no stated reason, and the converse alone would leave
+    -- entities with no representation. The declaration reads as an identity of
+    -- classes and is stated as one.
+    -- WHAT IT COSTS, AND THE COST IS THE REASON IT IS SEPARATE. It is removable.
+    -- A reader who rejects it keeps every result of the first declaration --
+    -- the class, the two separations, the theory-of-mind route and its language
+    -- binding -- and loses only the connection to L2. The dependency report is
+    -- where that is checked rather than asserted.
+    -- IT DOES NOT SAY ENTITIES HAVE WILLS. See nd-will-representation-is-will-
+    -- possession, which is where this layer stops.
+
+
+-- =============================================================================
+-- SECTION III: DERIVES
+-- =============================================================================
+
+derive d-entity-decides:
+    -- step 1: ax-entity-class gives norm-entity(x) iff both conjuncts.
+    -- CONCLUSION: every entity makes decisions.
+    -- Status: FORM. Immediate, and stated because a claim nobody states is a
+    -- claim nobody checks. The kernel is asked which axiom it uses, and the
+    -- answer -- ax-entity-class alone -- is the check.
+
+derive d-entity-subjectifiable:
+    -- step 1: ax-entity-class, other conjunct.
+    -- CONCLUSION: every entity can be seen from a first perspective.
+    -- Status: FORM.
+
+derive d-tom-decider-is-entity:
+    -- THE QUALIFYING CASE, DERIVED.
+    -- step 1: x makes decisions, and the thinking behind x is theory-of-mind
+    --         representable.
+    -- step 2: ax-subjectify-via-tom makes x subjectifiable.
+    -- step 3: ax-entity-class then makes x an entity.
+    -- CONCLUSION: a deciding program whose thinking is theory-of-mind
+    -- representable IS an entity.
+    -- Status: FORM. This is Tyler's program case, and the derivation is what
+    -- makes it a consequence of the class rather than an exception carved out
+    -- beside it. Nothing here asks whether the program is conscious, and nothing
+    -- here asks whether it is made of anything in particular.
+
+derive d-entity-via-tom-is-linguistic:
+    -- THE CENTRAL RESULT OF THIS LAYER.
+    -- step 1: suppose x is an entity BY THE ROUTE d-tom-decider-is-entity takes
+    --         -- x decides, and the thinking behind x is representable.
+    -- step 2: ax-tom-via-language makes that representability linguistic.
+    -- CONCLUSION: entity-hood reached through theory of mind is LANGUAGE-BOUND.
+    -- Every entity admitted by that route is admitted by something language can
+    -- carry.
+    -- Status: FORM. CONSEQUENTIAL RATHER THAN DECORATIVE -- it is what makes
+    -- nd-nonlinguistic-subjectification a real gap. If this route were the only
+    -- route, the class would be exactly as wide as language is, and the question
+    -- of what lies outside language would be the question of what lies outside
+    -- the class. The route is NOT claimed to be the only one, precisely because
+    -- ax-subjectify-via-tom is stated one-way.
+
+
+derive d-will-representable-decides:
+    -- norm-will-representable(x) -> norm-decides(x)
+    -- From ax-entity-is-will-representable and ax-entity-class. Anything that
+    -- can be represented as bearing a will makes decisions -- under the
+    -- coextension, and not as a fact about wills in general. A reader who drops
+    -- the coextension drops this.
+
+derive d-will-representable-is-subjectifiable:
+    -- norm-will-representable(x) -> norm-subjectifiable(x)
+    -- Same two axioms. With the derive above, the two conjuncts of the class are
+    -- recovered from will-representability alone, which is what makes the
+    -- coextension a claim with content rather than a relabelling.
+
+derive d-entity-has-a-will-representation:
+    -- norm-entity(x) -> Will
+    -- THE FIRST RESULT IN THIS PACKAGE THAT CROSSES FROM L1 INTO L2. Every
+    -- entity can be represented as bearing a will, so will-representation-of
+    -- applies and yields one.
+    -- WHAT IT IS NOT. It is not will-of, it does not use will-of, and it does
+    -- not establish that x bears the will it yields. The seam is untouched and
+    -- the audit checks that mechanically: will-of must appear in the
+    -- dependencies of nothing.
+    -- THE CHECK NO LONGER LIVES HERE. Entity sits below will since 2026-09-21,
+    -- so will-of is not reachable from this layer at all and unused-here costs
+    -- nothing to say. It is re-established at L3, which imports the seam, names
+    -- neither will-of nor will-representation-of, and is audited on both the
+    -- dependency and the import line.
+
+derive d-tom-decider-has-a-will-representation:
+    -- norm-decides(x) and norm-tom-representable(x) -> Will
+    -- Tyler's program case, carried all the way across. A deciding object whose
+    -- thinking is theory-of-mind representable is an entity
+    -- (d-tom-decider-is-entity) and therefore has a will-representation.
+    -- THREE AXIOMS, AND THE COMBINATION IS THE CONTENT: ax-entity-class,
+    -- ax-subjectify-via-tom, ax-entity-is-will-representable. It does NOT use
+    -- ax-tom-via-language. The program gets a will-representation whether or not
+    -- its representability runs through language, so the language binding is a
+    -- fact about the route into the class and never about what membership
+    -- yields.
+
+
+-- =============================================================================
+-- SECTION IV: WHAT THIS LAYER DOES NOT ESTABLISH
+-- =============================================================================
+
+non-derive nd-decision-is-subjectification:
+    -- THE CHEAPNESS RESULT, and the reason the class has two conjuncts.
+    -- NOT derivable: that making decisions entails being subjectifiable.
+    -- WITNESS SUPPLIED: 'opaque-decider' -- an object that decides, whose
+    -- thinking is not theory-of-mind representable, and which is not
+    -- subjectifiable. It satisfies norm-decides and fails norm-entity.
+    -- CONCLUSIVE -- one countermodel settles a universal claim.
+    -- THE FAMILY RESEMBLANCE, stated because it is the shape of this package:
+    --   L0: creation is cheap      -- 'rival' creates a realm it does not inhabit.
+    --   L2: self-ascription is cheap -- 'default-functional-entity' represents as
+    --       creator with an invariant will sourced from outside.
+    --   L1: DECIDING IS CHEAP      -- 'opaque-decider' decides and cannot be
+    --       occupied from the inside.
+    -- Each layer's discriminator survives because the obvious candidate is
+    -- available to things that do not qualify. That is not three coincidences;
+    -- it is the same move, and each layer had to make it independently.
+
+non-derive nd-subjectifiable-decides:
+    -- NOT derivable, in the other direction: that being subjectifiable entails
+    -- making decisions.
+    -- WITNESS SUPPLIED: 'inert-subject' -- an object that can be regarded from a
+    -- first perspective and makes no decisions. It satisfies norm-subjectifiable
+    -- and fails norm-entity.
+    -- CONSEQUENCE: subjectifiability is not a sufficient condition either, so
+    -- ax-entity-class is not a conjunction with a redundant limb. Together with
+    -- nd-decision-is-subjectification, both conjuncts are shown independent, and
+    -- the class is properly narrower than each.
+
+non-derive nd-entity-is-moral-operator:
+    -- NOT derivable: that being an entity makes one the true moral operator.
+    -- reason: L2's discriminator reads the SOURCE of the invariant will and
+    --         nothing else. Entity-hood reads decision-making and
+    --         subjectifiability. Nothing connects them, and this layer adds no
+    --         axiom that would.
+    -- WITNESS ALREADY ON RECORD: L2's 'default-functional-entity' is named an
+    -- entity throughout that layer and is not a true moral operator.
+    -- WHY THIS IS STATED AT ALL: the word "entity" is doing two jobs in this
+    -- package -- L2 uses it informally for whatever bears a will, and L1 makes
+    -- it a defined class -- and a reader who noticed only the second could take
+    -- the class to be the qualification L2 spent a layer denying.
+    -- ENTITY-HOOD IS CHEAP THE WAY SELF-ASCRIPTION IS CHEAP. The class is a
+    -- domain, not a credential.
+
+non-derive nd-entity-is-evaluative:
+    -- NOT derivable: that being an entity confers any evaluative status --
+    -- standing, desert, or a claim on anyone.
+    -- reason: the same one L0's nd-good-from-immanence gives. No primitive in
+    --         this package ranks anything, the four axioms above introduce no
+    --         ranking, and a structural condition does not become an evaluative
+    --         one by being about a first perspective.
+    -- This is the refusal most likely to be wanted otherwise. An ethics that
+    -- defines entities and then quietly grants them moral status has smuggled in
+    -- its conclusion at the point where it was least likely to be read closely.
+    -- The audit enforces the vocabulary half of this mechanically: no
+    -- declaration name in the package may contain good, ought, prefer, value,
+    -- harm or choose.
+
+non-derive nd-entity-closes-the-seam:
+    -- NOT derivable: that defining the class closes L2's GC-3.
+    -- WHAT THE CLASS DOES DO. Before 2026-09-21 L2's seam was opaque will-of
+    -- :: Realm -> Will, total on realms: every realm bore a will, including
+    -- those that decide nothing. With a class in hand the honest signature is
+    -- narrower --
+    --     will-of :: (x :: Realm) -> norm-entity(x) -> Will
+    -- -- and the narrowing is real. A will attaches to a decision-making object
+    -- that can be occupied from the inside, not to any realm whatever.
+    -- IT IS NOW APPLIED, AND IT IS THE WHOLE OF WHAT THE RENUMBERING BOUGHT.
+    -- This paragraph used to record the narrowing and withhold it, on the
+    -- ground that narrowing a lower layer's signature from above would make
+    -- that layer's own graduation accounting describe a layer that no longer
+    -- exists. Entity sits BELOW will now, so the narrow domain is the one the
+    -- ordering supplies rather than a reach downward, and L2_will.hm carries
+    -- it. The withheld version is not erased: MIGRATION.md section 4 records
+    -- what was withheld, why, and what voided the reason.
+    -- WHY APPLYING IT IS STILL NOT A DISCHARGE. norm-entity is opaque.
+    -- Restricting an assumed map to a class whose own membership is unsettled
+    -- RELOCATES the assumption and does not retire it, so the narrowed map
+    -- says less without assuming less.
+    -- WHY IT IS STILL NOT A DISCHARGE, AFTER THE SECOND DECLARATION. The
+    -- coextension improves the narrowing and does not complete it. Before it,
+    -- the domain norm-entity was an opaque class and restricting an assumed map
+    -- to it merely relocated the assumption. After it, the domain is exactly
+    -- where a will-representation exists, so will-representation-of is total on
+    -- its domain BY THE COEXTENSION rather than by assumption -- the domain is
+    -- earned. What is still assumed is the last step and only the last step:
+    -- that the will representing x is the will BORNE by x. See
+    -- nd-will-representation-is-will-possession.
+    -- SO GC-3 IS SHARPENED, NOT CLOSED, and sharpening is not closing. The two
+    -- maps now share a domain and are related by nothing, and this layer CLOSED
+    -- no opaque predicate while ADDING six.
+
+non-derive nd-will-representation-is-will-possession:
+    -- NOT derivable: that an object representable as bearing a will BEARS one.
+    -- THE LOAD-BEARING GAP OF THIS LAYER, and the place where it stops.
+    -- will-representation-of yields the Will that REPRESENTS x. Nothing in
+    -- Section II says that will is x's. The second declaration is careful on
+    -- exactly this point -- "can be represented as having wills" -- and the
+    -- modality is preserved rather than quietly dropped, because dropping it is
+    -- how a representation becomes a possession without anyone deciding that it
+    -- should.
+    -- IT IS THE AS-IF PROBLEM AGAIN. GC-5 already asks whether a deciding,
+    -- theory-of-mind representable object is subjectifiable rather than merely
+    -- describable AS IF it were. Representation-versus-possession is that same
+    -- question reached from the other side, and recognising two obligations as
+    -- one is not progress on either. It is recorded as a unification, not as a
+    -- discharge: the count of open obligations goes UP with this layer and not
+    -- down.
+    -- WHY IT CANNOT BE CLOSED HERE. Closing it needs a criterion distinguishing
+    -- a faithful will-representation from an accurate as-if description, and
+    -- this package has no such criterion at any layer. Asserting one would be
+    -- assuming the conclusion at the point least likely to be read closely.
+
+non-derive nd-nonlinguistic-subjectification:
+    -- OPEN, AND NAMED BY THE DECLARATION ITSELF.
+    -- USER-DECLARED: "once we break free from language, if we do thats a
+    -- separate problem".
+    -- The question: is there a first perspective that language does not carry --
+    -- an object subjectifiable without being theory-of-mind representable?
+    -- NOT derivable here, NOT refuted here, and the two-sidedness is the whole
+    -- content. ax-subjectify-via-tom is stated one-way precisely so that this
+    -- stays open: the converse would close it by assertion.
+    -- WHAT THE LAYER CAN SAY: if such an object exists, it is subjectifiable by
+    -- a route d-entity-via-tom-is-linguistic does not describe, and it may still
+    -- be an entity under ax-entity-class. The class does not exclude it. The
+    -- MECHANIZATION does not reach it, and no countermodel here exhibits one,
+    -- because exhibiting one would require saying what it is -- in language.
+    -- That difficulty is noted and is not treated as an argument that no such
+    -- object exists. "If we do" is Tyler's own hedge and it is preserved.
+
+
+-- =============================================================================
+-- SECTION V: GRADUATION CRITERION
+-- =============================================================================
+
+graduation:
+    -- GC-1: a class definition that does not collapse into either conjunct.
+    --       DISCHARGED -- nd-decision-is-subjectification and
+    --       nd-subjectifiable-decides separate the two directions, each with a
+    --       countermodel. Both limbs of ax-entity-class are load-bearing.
+    -- GC-2: the dependence on language stated rather than assumed.
+    --       DISCHARGED -- ax-tom-via-language is a named axiom and
+    --       d-entity-via-tom-is-linguistic is what depends on it. Removing the
+    --       axiom removes the result, visibly.
+    -- GC-3: that entity-hood is not evaluative. DISCHARGED --
+    --       nd-entity-is-evaluative, with the vocabulary half enforced
+    --       mechanically by the audit and the substantive half carried by there
+    --       being no ranking primitive in the package to derive from.
+    -- GC-4: non-linguistic subjectification. NOT DISCHARGED. Tyler names it as a
+    --       separate problem and it is left as one. Nothing here establishes
+    --       that language is the only carrier of a first perspective, and
+    --       nothing here establishes that it is not.
+    -- GC-5: that theory-of-mind representability is the RIGHT sufficiency
+    --       condition. NOT DISCHARGED. ax-subjectify-via-tom is declared. No
+    --       argument is offered that a deciding, representable object must be
+    --       subjectifiable rather than merely describable as if it were, and the
+    --       as-if reading is exactly what a sceptic would press.
+    -- GC-7: that entities are exactly the will-representable objects, stated
+    --       rather than assumed. DISCHARGED AS A STATEMENT ONLY --
+    --       ax-entity-is-will-representable is a named, removable axiom and
+    --       d-entity-has-a-will-representation is what depends on it. Removing
+    --       the axiom removes the crossing into L2 and leaves the first
+    --       declaration's results standing, visibly. Nothing here argues that
+    --       the coextension is TRUE.
+    -- GC-8: that a will-representation is a will-possession. NOT DISCHARGED, and
+    --       this is where the layer stops. It is the sharpened form of L2's GC-3
+    --       and the same gap as GC-5 above, reached from the other side. No
+    --       criterion in this package distinguishes a faithful representation
+    --       from an accurate as-if description.
+    -- GC-6: L0's GC-5 and GC-6 -- the normative force of the opaque predicates,
+    --       and the Universal Consistency Self-Maintenance Paradox.
+    --       INHERITED, STILL OPEN, AND WIDENED. This layer adds six opaque
+    --       predicates typed into Norm, so GC-5's question -- whether these
+    --       carry normative rather than merely descriptive force -- now has six
+    --       more places to be asked. norm-decides is the sharpest case: "x makes
+    --       decisions" reads as plainly descriptive, and typing it as a Norm is
+    --       a commitment this layer makes without arguing for it. The layer does
+    --       not add a new interpretive problem; it extends the existing one, and
+    --       extending a problem is not progress on it.
+    --
+    -- Four of eight discharged. The second declaration added two criteria and
+    -- met one of them, which is the expected shape: a clarification that
+    -- connected two layers also exposed what the connection still assumes.
+    --
+    -- This layer does not graduate as a theory of mind, of agency, or of moral
+    -- standing, and no claim of one is made anywhere in this file. It defines a
+    -- domain, shows the definition has working parts, and connects that domain
+    -- to L2's Will by a representation whose faithfulness it does not
+    -- establish.

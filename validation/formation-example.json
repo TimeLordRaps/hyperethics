@@ -1,0 +1,475 @@
+{
+  "source": "SYNTHETIC: no real person is assessed",
+  "histories": {
+    "classification": "FRAME",
+    "left": {
+      "classification": "FRAME",
+      "subject": "self-modeling-mind",
+      "scope": "synthetic example, not an assessment of a real person",
+      "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+      "baseline_uncorrupted": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "coverage_complete": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "innocence": "REFUTED",
+      "episodes": [
+        {
+          "key": "changing-expectations",
+          "position": 1,
+          "authority": "inherited-practice",
+          "system": "open-system",
+          "findings": {
+            "chaos": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "unnecessary": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "authority_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "corruption": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "chaos_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "negative_intent": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "pleasure_of_order": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "comfort_of_opportunity": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "available_opportunity": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            }
+          },
+          "authority_corruption": "SUPPORTED",
+          "effect_with_negative_intent": "REFUTED"
+        }
+      ],
+      "net_assessment": "UNKNOWN",
+      "limitations": [
+        "Conditional on supplied findings; evidence locators are not evidence verification.",
+        "Innocence means preservation throughout this scope, not present recovery or guilt.",
+        "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+      ]
+    },
+    "right": {
+      "classification": "FRAME",
+      "subject": "high-tom-mind",
+      "scope": "synthetic example, not an assessment of a real person",
+      "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+      "baseline_uncorrupted": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "coverage_complete": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "innocence": "SUPPORTED",
+      "episodes": [
+        {
+          "key": "changing-expectations",
+          "position": 1,
+          "authority": "inherited-practice",
+          "system": "open-system",
+          "findings": {
+            "chaos": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "unnecessary": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "authority_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "corruption": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "chaos_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "negative_intent": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "pleasure_of_order": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "comfort_of_opportunity": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "available_opportunity": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            }
+          },
+          "authority_corruption": "REFUTED",
+          "effect_with_negative_intent": "REFUTED"
+        }
+      ],
+      "net_assessment": "UNKNOWN",
+      "limitations": [
+        "Conditional on supplied findings; evidence locators are not evidence verification.",
+        "Innocence means preservation throughout this scope, not present recovery or guilt.",
+        "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+      ]
+    },
+    "different_recorded_facets": [
+      "chaos",
+      "corruption",
+      "pleasure_of_order",
+      "comfort_of_opportunity",
+      "available_opportunity"
+    ],
+    "net_order": "UNKNOWN",
+    "comparison_limit": "Differences of recorded states, not measured impact; equal records do not establish equal lives, equivalent scopes, equal innocence or equal responsibility."
+  },
+  "chaos_history_conduct": {
+    "classification": "FRAME",
+    "history": {
+      "classification": "FRAME",
+      "subject": "self-modeling-mind",
+      "scope": "synthetic example, not an assessment of a real person",
+      "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+      "baseline_uncorrupted": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "coverage_complete": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "innocence": "REFUTED",
+      "episodes": [
+        {
+          "key": "changing-expectations",
+          "position": 1,
+          "authority": "inherited-practice",
+          "system": "open-system",
+          "findings": {
+            "chaos": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "unnecessary": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "authority_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "corruption": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "chaos_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "negative_intent": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "pleasure_of_order": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "comfort_of_opportunity": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            },
+            "available_opportunity": {
+              "state": "UNKNOWN",
+              "references": [],
+              "note": ""
+            }
+          },
+          "authority_corruption": "SUPPORTED",
+          "effect_with_negative_intent": "REFUTED"
+        }
+      ],
+      "net_assessment": "UNKNOWN",
+      "limitations": [
+        "Conditional on supplied findings; evidence locators are not evidence verification.",
+        "Innocence means preservation throughout this scope, not present recovery or guilt.",
+        "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+      ]
+    },
+    "conduct": {
+      "key": "same-described-act",
+      "position": 2,
+      "wrongdoing": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "harm": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      }
+    },
+    "candidate_paths": [
+      {
+        "episode_key": "changing-expectations",
+        "contribution": {
+          "state": "SUPPORTED",
+          "references": [
+            "synthetic:declared-example"
+          ],
+          "note": ""
+        },
+        "chaos_shaped_wrongdoing": "SUPPORTED"
+      }
+    ],
+    "chaos_shaped_wrongdoing": "SUPPORTED",
+    "harm": "SUPPORTED",
+    "culpability": "UNKNOWN",
+    "scope_limit": "Only these candidate paths; not exclusive or inevitable causation."
+  },
+  "order_history_conduct": {
+    "classification": "FRAME",
+    "history": {
+      "classification": "FRAME",
+      "subject": "high-tom-mind",
+      "scope": "synthetic example, not an assessment of a real person",
+      "base_sha256": "ffadf4811ec55c7087587ea0152c49a24a81c84cd5c5f528ce74347a1353cf74",
+      "baseline_uncorrupted": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "coverage_complete": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "innocence": "SUPPORTED",
+      "episodes": [
+        {
+          "key": "changing-expectations",
+          "position": 1,
+          "authority": "inherited-practice",
+          "system": "open-system",
+          "findings": {
+            "chaos": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "unnecessary": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "authority_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "corruption": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "chaos_contribution": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "negative_intent": {
+              "state": "REFUTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "pleasure_of_order": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "comfort_of_opportunity": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            },
+            "available_opportunity": {
+              "state": "SUPPORTED",
+              "references": [
+                "synthetic:declared-example"
+              ],
+              "note": ""
+            }
+          },
+          "authority_corruption": "REFUTED",
+          "effect_with_negative_intent": "REFUTED"
+        }
+      ],
+      "net_assessment": "UNKNOWN",
+      "limitations": [
+        "Conditional on supplied findings; evidence locators are not evidence verification.",
+        "Innocence means preservation throughout this scope, not present recovery or guilt.",
+        "No measure, cross-person ranking, causal discovery, or culpability rule supplied."
+      ]
+    },
+    "conduct": {
+      "key": "same-described-act",
+      "position": 2,
+      "wrongdoing": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      },
+      "harm": {
+        "state": "SUPPORTED",
+        "references": [
+          "synthetic:declared-example"
+        ],
+        "note": ""
+      }
+    },
+    "candidate_paths": [],
+    "chaos_shaped_wrongdoing": "UNKNOWN",
+    "harm": "SUPPORTED",
+    "culpability": "UNKNOWN",
+    "scope_limit": "Only these candidate paths; not exclusive or inevitable causation."
+  }
+}

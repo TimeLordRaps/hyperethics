@@ -1,0 +1,490 @@
+# Lean 4 translation
+
+A Mathlib-free Lean 4 translation of `L0_creation.hm`, `L1_entity.hm`,
+`L2_will.hm`, `L3_consciousness.hm` and `L4_consent.hm`, together with an audit
+that publishes its own open obligations.
+
+## Start here
+
+| To understand... | Read or run... | Boundary to keep in view |
+|---|---|---|
+| What each layer claims | The [layer map](../README.md#start-here), then the five `.hm` declarations above | The source declarations are the author's claims; the Lean files are translations of them. |
+| What the translation contains | The [layout](#layout) and the corresponding `Hyperethics/*.lean` files | An import or theorem name alone does not establish faithfulness to the source. |
+| What the machine checks | [Run the audit](#running-it), then read [what exit zero does not mean](#what-exit-zero-does-not-mean) | A successful run checks for proof admissions and declared axiom dependencies, not the truth or consistency of the axioms. |
+| What remains unsettled | [`OpenObligations.lean`](Hyperethics/OpenObligations.lean) and the [open-obligations explanation](#what-exit-zero-does-not-mean) | Forty recorded obligations are still open; a passing audit does not discharge them. |
+
+For the proposed ethical interpretation built above these layers, return to
+[innocence and formation](../docs/innocence_and_formation.md) and
+[normative narrative](../docs/normative_narrative.md). Both are marked
+**[FRAME]**; neither is a theorem supplied by this translation.
+
+The point of the translation is not that hyperethics is now proved. It is that
+what hyperethics **assumes** can be counted by a machine instead of asserted in
+prose. `#print axioms` reports what a theorem actually rests on, and that report
+is checked against a table of what each source file *claims* the theorem rests
+on. A translation that quietly leaned on an extra axiom fails the audit rather
+than reading plausibly.
+
+Checkpoint 100 adds `ConsentModels.lean`: one finite structure checks all
+thirteen Layer 4 conditions over the carried Layer 3/Layer 1 model. Its
+kernel-checked witness has responsibility without standing, while another
+authority has both, so the one-way standing rule is exercised. Checkpoint 101
+adds a second structure differing only in standing: it satisfies the other
+twelve conditions and refutes the standing axiom. The other eighteen conclusive
+Python non-derives and eleven other Python axiom-independence witnesses remain
+unproved in Lean. Checkpoint 102 adds a third structure identifying two named
+operations while preserving the other twelve conditions. It proves
+operations-distinct independent in the finite Lean interpretation. Checkpoint
+103 gives Python structures a separate tuple of named-operation denotations;
+its new one-field witness identifies the same two values while keeping the
+carrier and other twelve axioms intact. The role labels remain fixed strings.
+These finite structures do not establish a
+joint model of the separate Layer 0 and Layer 2 axiom modules.
+
+Checkpoint 109 adds `AlternativeNecessity.lean`. Its four kernel-checked results
+use no axioms: a supplied viable alternative refutes necessity relative to its
+frame; a limited search can miss a viable candidate; full burden coverage
+lifts scoped non-worsening; and a finite counterexample hides an added burden
+outside the assessed scope. They neither identify an actual alternative nor
+derive the Python episode's `unnecessary` field, ethical net or culpability.
+Checkpoint 111 adds `AlternativeEvidence.lean`. Four axiom-free results show
+that translating eleven supplied candidate statuses into Supported-gate
+propositions yields a witness exactly when the aggregate is Supported; finite
+examples retain distinct non-Supported states. Python tests check all eleven
+gates in all four states and the three-input precedence table. The theorem
+does not authenticate evidence or establish a complete Python/Lean refinement.
+
+## Running it
+
+```bash
+python -u audit.py
+```
+
+Exit codes:
+
+| code | meaning |
+| ---- | ------- |
+| `0` | built, nothing admitted, every dependency matched its declared source |
+| `1` | a check failed — a dependency mismatch, an unrecognized axiom, a banned name |
+| `2` | an admitted proof was found (`sorry`, `admit`, or `native_decide`) |
+| `124` | a subprocess exceeded the timeout |
+
+Useful flags: `--inventory-only` skips Lean entirely and just counts what is
+declared, `--details` lists every declared name, `--timeout N` bounds each
+subprocess, `--lake PATH` points at a specific Lake.
+
+The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.14.0`,
+matching hypermath's. There are **no dependencies, not even Mathlib**: the
+package this translates commits to being dependency-free, and a translation that
+pulled in a library to state a foundation would not be translating that
+commitment.
+
+## What exit zero does NOT mean
+
+It does not mean the axioms are consistent, or true, or that the translation is
+faithful to the `.hm` sources. Faithfulness is a judgement about a reading, and
+no exit code carries one. `GC-5` and `GC-6` — the normative force of the opaque
+predicates, and the Universal Consistency Self-Maintenance Paradox — are open,
+and nothing here touches them.
+
+It also does not mean the obligation list got shorter. The audit prints all
+forty open obligations on every successful run, because a green check that
+hides what is unfinished is worse than a red one. The list has never got shorter:
+L1 took it from seventeen to nineteen, L3 from nineteen to twenty-four, the
+second L3 declaration from twenty-four to twenty-seven, the reflection
+section from twenty-seven to thirty, L4 from thirty to thirty-seven, L4's
+Section V from thirty-seven to thirty-eight, and L0's operations and values
+from thirty-eight to forty. (This paragraph stopped at thirty until 2026-09-22,
+and at thirty-eight until 2026-09-23.) **One entry got bigger
+without the count moving**: `GC-6` went from `notStatableHere` to
+`assumedNotDerived`, and an assumption is a larger commitment than a gap.
+
+**The two newest entries are L0's, and both come from one declaration.**
+`archetype-creates-reading` records that the fifth L0 axiom,
+`axArchetypeCreatesOperationsAndValues`, rests on three readings of the sentence
+it states, taken and not derived: "the archetype of creation" as the archetype,
+"creates" as two relations of its own and not `create`, and "all" as every and
+not only. `immanence-in-operations` records a claim the typing makes unstatable:
+`normInhabits` takes two realms, and neither `Operation` nor `Value` is `Realm`,
+so whether the archetype is within the operations and values it creates as it is
+within its realms cannot be asked. `opaque-close` now counts five L0 predicates
+without a close, where it counted three. (Until Tyler corrected the fifth axiom
+later on 2026-09-23, the first entry was `archetype-values-reading`, on
+`axArchetypeValuesCreateOperations`, and recorded which parse of "the archetype
+values create operations" was taken. The correction changed the entry and not
+the count.)
+
+**The newest entry shares its number with an older one.** (It was the newest
+until 2026-09-23.) L4's `GC-13`, what
+confers standing, is not L3's `GC-13`, whose parts are `GC-13a`, `GC-13b` and
+`GC-13c`. Section V says that whatever has standing over a system bears
+responsibility for it, and nothing more: no axiom puts standing anywhere. Among
+the declarations the audit reports, `normStanding` has one user,
+`dStandingHasOneSource`, and a reported result that reached standing some other
+way would join that set and fail the run.
+
+**Two of the three newest entries are about what the model checking does not
+reach.** (Noted 2026-09-23. "Newest" dates from the reflection section. L4's
+entries and L0's two have come since.) `MindModels` and `consciousness.py`
+DEFINE the three reflection
+predicates rather than requiring them of a structure, so the three reflection
+axioms hold there by construction — a constraint that cannot fail is not being
+checked — and `theAxiomsAreIndependent` still covers eleven axioms where the
+translation now states fifteen. Both are recorded as obligations
+(`reflection-class-adequacy`, `reflection-axiom-independence`) rather than left
+for a reader to notice.
+
+## Why there is no `sorry`
+
+`theorem foo : P := sorry` produces a usable `foo : P`. Downstream code can apply
+it, a later reader can miss the admission, and the gap propagates while looking
+like a result. Nothing here is stated that way, and the audit exits `2` if
+anything ever is.
+
+Open obligations are recorded in `Hyperethics/OpenObligations.lean` as **inert
+data** — an `Obligation` is a record with an id, a layer, a status and a reason.
+It proves nothing, it can be applied to nothing, and it is printed on every run.
+`native_decide` counts as an admission too: it adds `Lean.ofReduceBool` to the
+trust base, which is a larger change to what you are trusting than its
+convenience suggests.
+
+## Layout
+
+| file | what it is | imports |
+| ---- | ---------- | ------- |
+| `Hyperethics/FiniteModel.lean` | decidable finite realm structures, and their extension by values and operations | nothing |
+| `Hyperethics/L0Creation.lean` | the abstract L0 theory: 5 logical axioms, 8 derives | `FiniteModel` |
+| `Hyperethics/Independence.lean` | each L0 axiom priced by a structure dropping it | `FiniteModel` |
+| `Hyperethics/Countermodels.lean` | the conclusive L0 refutations | `FiniteModel` |
+| `Hyperethics/OneRealm.lean` | the one-realm model of L0, and what the axioms leave open at the archetype | `Independence`, `Countermodels` |
+| `Hyperethics/OperationModels.lean` | the one-element model of all five L0 axioms, the fifth axiom's independence, and the refuted readings of "all" | `OneRealm` |
+| `Hyperethics/WillCarrier.lean` | the `Will` carrier alone: 1 axiom, zero theorems | nothing |
+| `Hyperethics/L1Entity.lean` | the abstract L1 theory: 4 logical axioms, 8 derives | `L0Creation`, `WillCarrier` |
+| `Hyperethics/EntityModels.lean` | the L1 separations and independence | **nothing** |
+| `Hyperethics/L2Will.lean` | the will tensor, roles, and the discriminator | **nothing** |
+| `Hyperethics/Seam.lean` | the seam from an L1 entity to an L2 will: 1 axiom, zero theorems | `L1Entity` |
+| `Hyperethics/L3Consciousness.lean` | the abstract L3 theory: 15 logical axioms, 23 derives | `Seam` |
+| `Hyperethics/MindModels.lean` | the L3 separations and independence | `EntityModels` |
+| `Hyperethics/L4Consent.lean` | the abstract L4 theory: 13 logical axioms, 11 derives | `L3Consciousness` |
+| `Hyperethics/ConsentModels.lean` | finite L4 witness, standing-converse separation and two isolated axiom-independence countermodels | `MindModels` |
+| `Hyperethics/FormationOrder.lean` | structural partial-order, product-order and repeated-outcome results for the proposed formation application | core only |
+| `Hyperethics/FiniteMeasure.lean` | exact finite numerator algebra, without ethical calibration | core only |
+| `Hyperethics/SpaceTransition.lean` | proposed successor signature specialized to L4 and two axiom-free separation results | `L4Consent` |
+| `Hyperethics/CausalIdentification.lean` | nine finite, axiom-free Boolean causal-identification, mediation and outcome-separation results | core only |
+| `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
+| `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
+| `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
+| `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
+| `audit.py` | the driver that reads those reports and checks them | stdlib only |
+
+(The L3 row read 6 axioms and 10 derives, the obligations row 24 and the
+`Audit.lean` row 117 until 2026-09-22, and the L4 row was missing. Every figure
+in the table is now the one `audit.py` reports. Until checkpoint 100, L4's
+finite structures existed only in `src/hyperethics/consent.py`; the stable
+`consent-models-absent` obligation now tracks the remaining Lean coverage gap.
+The opening description also named only four sources until 2026-09-22, even
+though `L4Consent.lean` had translated the fifth since L4 landed.
+The `Audit.lean` row read 146 until 2026-09-23, when `OneRealm` added
+thirty-three declarations. Later that day L0 declared operations and values:
+the L0 row read 4 logical axioms, the obligations row 38 and the `Audit.lean`
+row 179 until then, and the `OperationModels` row was added. When Tyler
+corrected the fifth axiom later still, the L0 row read 7 derives, the
+`Audit.lean` row 194, and the `OperationModels` row ended "the refuted stronger
+readings". Later structural modules raised the report count to 230.)
+
+The checkpoint-68 audit reports 20 Lean source files, 274 theorem declarations,
+188 definitions/abbreviations, 144 assumptions, and 40 unchanged open
+obligations. The two `SpaceTransition` proofs depend on no axiom. Its generic
+empty and unrestricted successor assignments are logical extensions of a
+signature, not complete finite models of every L4 axiom or a native law.
+The checkpoint-75 audit reports 21 source files, 277 theorem declarations,
+192 definitions/abbreviations and the same 144 assumptions and 40 open
+obligations. All three `CausalIdentification` theorems depend on no axiom;
+their ethical and empirical interpretations remain outside the proof.
+The checkpoint-76 audit reports 21 source files, 278 theorem declarations,
+192 definitions/abbreviations and the same 144 assumptions and 40 open
+obligations. Its fourth causal theorem covers both natural trigger values;
+all four `CausalIdentification` results depend on no axiom. No human causal
+attribution follows from that finite Boolean result.
+
+The checkpoint-92 audit reports 21 source files, 281 theorem declarations,
+194 definitions/abbreviations, 144 assumptions and 40 open obligations.
+Three new `FormationOrder` results prove that repeating one outcome under the
+same weak direction is order-idempotent; repeating it with opposed directions
+requires both relation directions, and under antisymmetry forces equality.
+Their kernel dependency reports use no hyperethics axiom. They do not prove
+that two real components name the same outcome, that causal effects are
+independent, or that an ethical preference direction is justified.
+
+The checkpoint-93 audit reports 21 source files, 284 theorem declarations,
+197 definitions/abbreviations, 144 assumptions and 40 open obligations.
+Three further `CausalIdentification` results separate a controlled
+access-restoration response from both the natural trace and the total
+authority-action response, and show how a competing route can mask that
+response. Their kernel reports use no hyperethics axiom. The results concern
+the displayed Boolean mechanisms only; no empirical mediator effect,
+feasible intervention or ethical judgment follows.
+
+The checkpoint-95 audit reports 21 source files, 286 theorem declarations,
+199 definitions/abbreviations, 144 assumptions and 40 open obligations.
+Two new `CausalIdentification` results hold natural and total-action traces
+fixed while swapping whether access loss mediates the wrongdoing event or
+the specified capacity-constriction event. Their kernel dependencies contain
+no hyperethics axiom. Neither event is an empirical life measure, and the
+proofs do not transfer a conduct effect into a formative net component.
+
+The checkpoint-99 audit reports 21 source files, 289 theorem declarations,
+202 definitions/abbreviations, 144 assumptions and 40 open obligations.
+Three further `CausalIdentification` results show that a reported ability
+flag can track current access, earlier learning access or a shared background
+while every natural paired trace agrees. Two off-diagonal formal access
+settings separate those equations. The results have no hyperethics-axiom
+dependency; they establish no real person's ability, intervention feasibility,
+source validity, ethical net or effect count.
+
+**The import column is load-bearing.** `Independence`, `Countermodels`,
+`OneRealm`, `OperationModels`, `L2Will`, `EntityModels` and `MindModels`
+deliberately do not import the modules that declare hyperethics' axioms, so their results depend only on
+`propext` and `Quot.sound` — Lean's own logical axioms — and on nothing of
+hyperethics. An independence result proved *from* the axioms it separates would
+establish nothing, and the only way to make that unfalsifiable is to put the
+separations where the axioms cannot be reached. The audit verifies it rather
+than trusting the layout.
+
+`MindModels` imports `EntityModels` and nothing else, which is what lets an L3
+structure carry an L1 structure as a field. `IsMindModel` requires L1's axioms as
+well as L3's, so an L3 refutation cannot be an L1 failure leaking upward, and all
+six independence structures are proved to keep L1.
+
+**The 2026-09-21 reordering moved one module and cost one check.** `L1Entity` used
+to import `Seam`, which put `Seam.willOf` in scope wherever L1 was written while
+L1 used it nowhere — a real fact about restraint. Entity now sits *below* will, so
+`L1Entity` imports `L0Creation` and `WillCarrier`, and `Seam` imports `L1Entity`
+rather than the other way round. "Unused at L1" thereby became true by import
+structure instead of by restraint. The fact is re-established one layer up:
+`L3Consciousness` imports `Seam`, uses neither `willOf` nor
+`willRepresentationOf`, and the audit checks **the import line itself**, because
+if it were ever dropped the unused check would go quiet without any test failing.
+
+## The three things the audit is actually asking
+
+**1. Do the derives rest on what the source says they do?** `L0_creation.hm`
+claims in prose that the operant `d-self-contained` needs two axioms with neither
+alone sufficing. The kernel confirms the split: the first orbit member takes
+`axArchetypeSelf`, every later one takes `axImmanence`, and the operant takes
+both. That is a prose claim turned into a fact about dependencies.
+
+The fifth L0 axiom, `axArchetypeCreatesOperationsAndValues`, is USER-DECLARED,
+and exactly one derive rests on it: `dArchetypeCreatesCreate`, that the
+archetype creates `create`. `L0_creation.hm` says so, and the audit fails if the
+set of reported declarations depending on the axiom is anything but that one,
+so the sentence is checked rather than trusted. `theFourDoNotGiveTheDerive` is
+the finite half: the four creation axioms alone do not give it. (Until Tyler
+corrected the fifth axiom later on 2026-09-23, this paragraph named
+`axArchetypeValuesCreateOperations` and said it was priced at zero, with no
+derive resting on it.)
+
+The same question at L1 has a sharper answer. The four axioms are used in six
+different combinations, and only one result names the language assumption:
+
+```
+every entity decides                   [axEntityClass]
+every entity is subjectifiable         [axEntityClass]
+a representable decider is an entity   [axEntityClass, axSubjectifyViaTom]
+that route is language-bound           [axEntityClass, axSubjectifyViaTom, axTomViaLanguage]
+a will-representable object decides    [axEntityClass, axEntityIsWillRepresentable]
+...and is subjectifiable               [axEntityClass, axEntityIsWillRepresentable]
+every entity has a will-representation [axEntityIsWillRepresentable]
+so does a representable decider        [axEntityClass, axEntityIsWillRepresentable,
+                                        axSubjectifyViaTom]
+```
+
+`ax-tom-via-language` is the layer's substantive assumption and nothing here
+defends it. What the audit can do — and does — is price it: a reader who rejects
+it loses exactly one result and keeps seven.
+
+`ax-entity-is-will-representable` is priced the same way, with one extra check.
+It is named by four L1 results, and by one L3 result that reaches down for it, so
+rejecting it keeps the class, both separations, the theory-of-mind route and its
+language binding, and loses only the crossing into L2 and the L3 result built on
+it. The extra check is a negative one: **neither crossing
+may cost the language assumption.** The source says a will-representation is
+earned by class membership by whatever route membership was reached, so an audit
+that found `axTomViaLanguage` in either crossing would have found the translation
+smuggling the route into the class, and it fails rather than reporting it.
+
+**2. Are the finite results free of the axioms they are about?** Sixty-nine L0
+results, nineteen L1 results, eight L2 results and fifty L3 results. All report
+Lean's own logical axioms and no hyperethics axiom. (This said twenty L0
+structures, nineteen L1 structures and twenty-five L3 structures until
+2026-09-23. The audit counts results, not structures. Thirty-three of the L0
+results are `OneRealm`'s, added that day, and the L3 figure was stale before
+then: `VALIDATION.md` records thirty-seven L3 results at the fourth declaration
+and fifty since the fifth. Sixteen more L0 results are `OperationModels`',
+added later that day, and the L0 figure read fifty-three between the two. It
+read sixty-eight, fifteen of them `OperationModels`', until Tyler corrected the
+fifth axiom later still.)
+
+Lean 4.14's core has no `Decidable` instance for a `Fin` existential and no
+`List.finRange`, so the L3 models enumerate their carriers by hand — and then
+*prove* the enumeration complete (`every4IsComplete` and its siblings, by
+`decide`). "Every case was checked" is a theorem here rather than a comment.
+
+**3. Does anything depend on either seam?** There are two now, and they are
+checked differently.
+
+`Hyperethics.Seam.willOf` must appear in the dependencies of nothing. That an L0
+bearer has a will at all is `GC-3`, recorded undischarged, and an unused seam is
+what an undischarged one looks like from inside the kernel. A future layer that
+closes it will make the axiom appear, and the audit will say so rather than the
+reader having to notice. The check lives where the seam is in scope, which since
+the reordering is `L3Consciousness`.
+
+`Hyperethics.Mind.mediumOf`, `Hyperethics.Mind.bearerOf` and
+`Hyperethics.Mind.languageOf` are the second, fourth and third seams, and L3 must
+actually use them, so each is **priced** rather than forbidden. Of L3's eighteen
+results, exactly two name `mediumOf`, exactly two name `bearerOf`, and **none**
+names `languageOf` — and the audit fails if any of the three user sets differs by
+one name in either direction, because a seam reaching further than the source says
+is a change to what the layer claims.
+
+`languageOf`'s price of zero is not an omission. Its whole content is the typing —
+it is defined on a proof that two mediums are bridged, so a language exists exactly
+where a bridge does — and `dBridgeHasALanguage` is immediate from it, which the
+kernel reports as costing no axiom at all. A user would mean some result had started
+depending on *what* a language is, which is `grounded-hypercalculi`'s question.
+
+**None of the three is progress on the first seam.** `willOf`, `mediumOf`,
+`bearerOf` and `languageOf` are connected by no axiom. The layer carries four
+assumed maps and closes none of them.
+
+## What the translation found
+
+Six things worth recording, none of which is a defect the sources concealed.
+The fifth is a defect they stated openly. (This said four until 2026-09-23, and
+five until later that day.)
+
+**L2 and L0 share no axiom whatsoever.** `d-self-sourcing-is-immanence` — the
+correspondence on which `L2_will.hm` discharges its `GC-2` — is an argument about
+what two results *mean*, and the two modules share no vocabulary. It is recorded
+as `NOT_REPRODUCED_HERE`. This does not show the source's discharge is wrong; it
+shows the mechanization does not reach it.
+
+**The L1 class is wider than its language-bound route.** `d-entity-via-tom-is-linguistic`
+binds the theory-of-mind route to language, and `EntityModels.theClassIsNotLanguageBound`
+exhibits a model of all four axioms containing an entity that is not linguistic.
+So the axioms **admit** a non-linguistic entity — which is not the same as showing
+one exists. Whether anything real answers to that structure is the separate
+problem the source names and leaves open, and no finite structure can settle it.
+
+**The second declaration reaches L1's own open problem from the other side.**
+`willRepresentationOf x` is typed to return a `Seam.Will`, and its type says
+nothing about whose will that is. `dEntityHasAWillRepresentation` therefore
+produces the will that *represents* an entity, not the will the entity *bears*,
+and no term in the translation connects them. That is exactly `GC-5`'s question
+— whether a representable decider is subjectifiable or merely describable as if
+it were — arriving through the will rather than through the first perspective.
+Typing it made the gap visible in a way the prose did not: the two obligations
+unify, and neither gets smaller. It is recorded as `GC-8`.
+
+A `def` rather than a `theorem`, because a `Will` is data and not a proof. The
+kernel's dependency report treats the two identically, so the crossing is priced
+by the same machinery as everything else.
+
+**L3's results show L1's axioms inside them, and that is the whole payoff of the
+reordering.** `dCointeractedEntityDecides` reports `Entity.axEntityClass` and
+`dCointeractedEntityIsWillRepresentable` reports
+`Entity.axEntityIsWillRepresentable`. Under the ordering that held before
+2026-09-21 the entity class sat above the will layer and **no result anywhere
+consumed it** — a layer is only load-bearing if something rests on it, and
+nothing did. Exactly two of eighteen results rest on it now, the audit fails if
+that count changes, and a reader does not have to take the layering on trust.
+
+**L0 has a model on one realm, and in it the archetype creates itself.**
+`OneRealm.oneRealmIsTheOnlyOne` shows it is the only model of the four axioms on
+one realm, and `oneRealmArchetypeCreatesItself` that its archetype is `create`
+of itself. `L0_creation.hm` and the docstring of `orbitFirst`, among other
+places, had said the archetype is not `create y` for any `y`. That holds in
+`minimal`, `separating` and `orbit`, and it follows once `other` is read as
+nonidentity (`nonidentityKeepsTheArchetypeUncreated`), which is L2's close and
+not an L0 axiom. No proof used the sentence, so no dependency moved, and each
+place that said it carries a dated correction. The model also forces `other` to
+be reflexive (`oneRealmOtherIsNotNonidentity`), where
+`Countermodels.reflexiveOther` only chooses it, and it shows three questions at
+the archetype to be independent of the axioms: whether the archetype is created,
+whether it is `other` than itself, and one-step return (`createdIsUndecided`,
+`otherAtTheArchetypeIsUndecided`, `oneStepReturnIsUndecided`). (Noted
+2026-09-23. "The axioms" in this paragraph are the four creation axioms. L0
+declared a fifth later that day, and the next paragraph extends the result to
+all five.)
+
+**With operations and values, the one-element model is still the only one.**
+L0 now declares `Operation`, `Value`, the constant `opCreate`, the opaque
+predicates `normCreatesOperation` and `normCreatesValue`, and a fifth axiom:
+the archetype creates every operation, and it creates every value. Of the
+thirty-two structures on one realm, one value and one operation, exactly one
+satisfies all five axioms (`OperationModels.oneElementIsTheOnlyOne`). In it the
+archetype creates itself, by `create`, and creates `create`, by
+`createsOperation` (`everyOneElementModelCreatesItselfAndCreate`). The two
+halves have different sources (`theTwoHalvesComeApart`). The fifth axiom gives
+the second in every model of the five (`archetypeCreatesCreateInEveryModel`),
+and only the one realm gives the first: on `minimal` the archetype creates
+`create` and nothing creates the archetype. Neither "only the archetype
+creates" nor "every realm creates" follows, and the realms of a model of the
+four creation axioms with a second realm decide neither
+(`realmsDecideNeither`); on one realm both are forced (`oneRealmForcesBoth`).
+Every model of the four extends to one of all five with its realms unchanged
+(`withOperationsIsL0Model`), so no earlier result had to be restated
+(`transfer`). The five axioms are independent (`fiveAxiomsAreIndependent`), and
+so are the two halves of the fifth (`theHalvesOfTheFifthAreIndependent`), which
+are stated apart because under one pair of quantifiers they would say nothing
+where there is no value (`whyTheHalvesAreStatedApart`). (Until Tyler corrected
+the fifth axiom later on 2026-09-23, this paragraph described `normHolds`,
+`normCreates` and an axiom that some value the archetype holds creates some
+operation. The second half was then a value the archetype holds creating
+`create`, forced by one operation
+(`createIsCreatedWhenItIsTheOnlyOperation`) and undecided by the realms
+(`realmsDoNotDecide`); the archetype itself creating `create` could not be
+stated. Both theorems went with that reading.)
+
+## Vocabulary guards
+
+Two checks run over all 638 declaration names (583 before the later structural
+modules; 385 until 2026-09-23, a figure
+`VALIDATION.md` had already superseded with 508 and then 512; `OneRealm` added
+thirty-six names that day, the operations-and-values declaration thirty-two
+more, and the correction of the fifth axiom a net three more, where this said
+580),
+mirroring what `tests/test_will.py`, `tests/test_entity.py` and
+`tests/test_consciousness.py` apply to the Python package:
+
+- No evaluative primitive: `good`, `ought`, `prefer`, `value`, `harm`, `choose`.
+  `nd-good-from-immanence` refuses to read an evaluative conclusion off a
+  structural relation, `nd-entity-is-evaluative` refuses to read one off a first
+  perspective, and `nd-mind-is-evaluative` refuses to read one off a mind.
+  (Noted 2026-09-23. The check admits nine names that a source declares, each
+  by exact match. Five are L4's, admitted since L4 landed. Four are L0's
+  since that day: `Value`, `normCreatesValue`,
+  `axArchetypeCreatesOperationsAndValues`, and the same axiom in decidable
+  form. Each must match a declaration and appear in `L0_creation.hm` or
+  `L4_consent.hm` in kebab case, so a name this translation invents still
+  fails. What the check protects is stated about dependencies: one derive rests
+  on the fifth L0 axiom, that the archetype creates `create`, which evaluates
+  nothing, and no L4 evaluative result rests on any L0 axiom. This said eight
+  names, three of them L0's, with `axArchetypeValuesCreateOperations` among
+  them and no derive resting on the fifth axiom, until Tyler corrected it later
+  that day.)
+- No borrowed electrical term: `induct`, `ohm`, `henry`, `farad`, `volt`,
+  `capacit`, `resist`. The electrical reading of the will tensor lives in
+  `metamathethicology.will_electrophysics`, and a borrowing hides in names long
+  after it has been removed from imports.
+
+Both are blunt substring checks over names, comments stripped first so that prose
+*discussing* a banned word is not mistaken for code using it. Two theorems have
+been renamed for it: `theAxiomsDoNotChooseBetweenTheReadings` became
+`theAxiomsDoNotSettleTheReading`, and at L3
+`theAxiomsDoNotChooseWhereABridgeLands` became
+`theAxiomsDoNotSettleWhereABridgeLands`. Both times the rename was the right
+response; weakening the guard would not have been. The second is the more telling
+one: the banned word turned up in a name for a theorem whose whole content is
+that the axioms **decline** to rank two structures.

@@ -1,0 +1,111 @@
+{
+  "classification": "FORM finite model; ethical interpretation FRAME",
+  "profiles": 8,
+  "profile_order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "candidate_valuations": 256,
+  "monotone_valuations": 20,
+  "ordered_pairs_checked": 64,
+  "robust_order_mismatches": [],
+  "crossing_example": {
+    "left": [
+      1,
+      0,
+      0
+    ],
+    "right": [
+      0,
+      1,
+      0
+    ],
+    "equal_counts": true,
+    "left_preferred_witness": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "right_preferred_witness": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "universally_indifferent": false
+  },
+  "strictness_counterexample": {
+    "lower": [
+      0,
+      0,
+      0
+    ],
+    "upper": [
+      1,
+      0,
+      0
+    ],
+    "tie_witness": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "limits": [
+    "Exhaustive only on three binary components and binary monotone valuations.",
+    "No components, preferences, weights or cardinal moral values inferred from evidence.",
+    "No claim that real formative histories inhabit this finite model."
+  ]
+}

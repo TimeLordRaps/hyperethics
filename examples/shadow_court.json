@@ -1,0 +1,36 @@
+{
+  "name": "shadow-court",
+  "parties": [
+    {"name": "Exec", "price": 3, "member": true},
+    {"name": "Court", "price": 3, "member": true}
+  ],
+  "powers": [
+    {
+      "name": "govern",
+      "holder": "Exec",
+      "reach": ["Exec", "Court"],
+      "inhabited": ["Exec", "Court"],
+      "vetoes": ["review"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "review",
+      "holder": "Court",
+      "reach": ["Exec", "Court"],
+      "inhabited": ["Exec", "Court"],
+      "vetoes": ["govern"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    }
+  ],
+  "controls": [["Exec", "Court"]],
+  "declared": [],
+  "collusion_bound": 1,
+  "max_term": null,
+  "amendment": "govern"
+}

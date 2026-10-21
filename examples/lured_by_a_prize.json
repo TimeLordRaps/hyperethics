@@ -1,0 +1,48 @@
+{
+  "name": "lured-by-a-prize",
+  "parties": [
+    {"name": "A", "price": 3, "member": true},
+    {"name": "B", "price": 3, "member": true},
+    {"name": "C", "price": 3, "member": true}
+  ],
+  "powers": [
+    {
+      "name": "legislate",
+      "holder": "A",
+      "reach": ["A", "B"],
+      "inhabited": ["A", "B"],
+      "vetoes": ["judge"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "judge",
+      "holder": "B",
+      "reach": ["A", "B"],
+      "inhabited": ["A", "B"],
+      "vetoes": ["legislate"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "prize",
+      "holder": "C",
+      "reach": ["C"],
+      "inhabited": ["C"],
+      "vetoes": ["legislate"],
+      "ex_ante": true,
+      "stake": 100,
+      "irreversible": false,
+      "term": 2
+    }
+  ],
+  "controls": [],
+  "declared": null,
+  "collusion_bound": 1,
+  "max_term": null,
+  "amendment": "legislate"
+}

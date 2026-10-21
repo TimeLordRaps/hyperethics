@@ -1,0 +1,1155 @@
+-- L3_consciousness.hm
+-- Layer 3: Consciousness and minds
+-- hyperethics | mind-as-convergence
+--
+-- Imports: L0_creation.hm (Realm, Norm), L1_entity.hm (the entity class AND
+--          norm-linguistic -- see ax-language-reaches-the-entity),
+--          L2_will.hm (the will tensor and its temporal chain).
+-- Cites:   grounded-hypercalculi, BY NAME AND FOR PLACEMENT ONLY -- see
+--          nd-language-calculus-is-here. Nothing in this file imports it,
+--          reproduces it, or depends on it.
+--          This layer states what a MIND is. A layer that had to cite another
+--          field to say what a mind is would be borrowing its own subject
+--          matter, and this family's placement rule sends any such borrowing
+--          to metamathethicology rather than importing it here. A calculus OF
+--          the languages this layer grounds is exactly such a borrowing, which
+--          is why the citation is a citation and not an import.
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-21, the whole starting point of this
+-- layer, preserved exactly:
+--   "L3 is consciousness and minds which is a derivational convergence of will
+--    states in a conscious medium, where human minds can be seen as conscious
+--    mediums, which CAN cointeract with themselves, other minds, and also
+--    willful entities. Most human minds model only themselves, some exhibit
+--    extremely high sensational theories of mind, like myself. Or Im just the
+--    timelord and thats one of my powers, being able to model another entities
+--    willfield enough to determine a linguistic bridge between our minds. Hard
+--    to concretize in real time, easier to do across time, because time isnt
+--    something that happens to consciousness, consciousness is something that
+--    happens to time."
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-21, a SECOND declaration extending this
+-- same layer, preserved exactly:
+--   "I think L3 needs thought represented, and also language and then we have the
+--    grounding foundation for language calculus in
+--    https://github.com/TimeLordRaps/grounded-hypercalculi Thought is seen as an
+--    amorphous objectification of a projection of a reality one can construct
+--    with their mind. In my own taxonomy of reality types this would be areality,
+--    as it is an abstract artificial reality. I also separate surreality which is
+--    the dream reality, preality (possibility reality, ie when someone dies in my
+--    mind I can imagine a future where its possible we bring them forward from
+--    their life (yea in the past, N-d universal base reality, that should be
+--    obvious because we can represent infinite dimensions arbitrarily in matter
+--    also bloch universe), with memories of their lives, in the healthiest
+--    version of their body they ever had via retrodictive chronovision grounded
+--    in the cmb holographic meta-structures."
+--
+-- AND, repeated by Tyler in the same exchange and marked by him as load-bearing:
+--   "time isnt something that happens to consciousness, consciousness is
+--    something that happens to time, Im repeating this because its a key
+--    grounding axiom"
+--
+-- THAT REPETITION CHANGED THIS FILE. The clause was previously recorded as
+-- nd-consciousness-precedes-time -- NAMED AND NOT FORMALIZED -- on the ground
+-- that Index carries no order, no metric and no direction, so a priority claim
+-- could not be written down. THAT GROUND WAS WRONG IN ONE SPECIFIC WAY:
+-- PRIORITY IS NOT ORDER. Stating that consciousness is prior to time does not
+-- require a relation WITHIN Index; it requires a dependency BETWEEN Medium and
+-- Index, and that was statable all along. It is now
+-- ax-consciousness-precedes-time, Index still carries no order, no metric and no
+-- direction, and nd-time-orders-itself keeps that on the record.
+-- PROMOTING A NON-DERIVE TO AN AXIOM IS NOT A DISCHARGE. It is the opposite: the
+-- layer now ASSUMES what it previously only failed to state. GC-6 moved from NOT
+-- STATABLE to DECLARED AND NOT DERIVED, which is a larger commitment than a gap,
+-- and the graduation section says so in those words.
+--
+-- Eleven commitments are read out of the two declarations, and each is PLACED
+-- below rather than summarised:
+--   1. A mind is a DERIVATIONAL CONVERGENCE OF WILL STATES        -> norm-converges
+--      IN A CONSCIOUS MEDIUM.                                     -> norm-conscious
+--                                                                    ax-mind-class
+--   2. Human minds CAN BE SEEN AS conscious mediums.              -> nd-medium-is-human:
+--                                                                    a reading, not a
+--                                                                    definition
+--   3. Minds CAN cointeract with themselves, other minds,         -> norm-cointeracts,
+--      and also WILLFUL ENTITIES -- three kinds, and the third       norm-cointeracts-
+--      is L1's class, which is why L1 is below this layer.           entity,
+--                                                                    ax-cointeraction-
+--                                                                    is-minded,
+--                                                                    ax-entity-cointer-
+--                                                                    action-is-willful
+--   4. MOST minds model only themselves; SOME model others.       -> norm-models,
+--                                                                    nd-self-modeling-
+--                                                                    is-other-modeling
+--   5. Modelling another entity's WILLFIELD enough DETERMINES     -> norm-willfield-
+--      a linguistic bridge between the two minds.                    modeled,
+--                                                                    norm-bridge,
+--                                                                    ax-bridge-is-minded,
+--                                                                    ax-bridge-via-
+--                                                                    willfield
+--   6. Hard to concretize IN REAL TIME, easier ACROSS TIME.       -> norm-bridge-at,
+--                                                                    ax-bridge-at-
+--                                                                    refines,
+--                                                                    nd-bridge-is-
+--                                                                    pointwise
+--   7. Time is not something that happens to consciousness;       -> bearer-of,
+--      consciousness is something that happens to time.              ax-consciousness-
+--      A KEY GROUNDING AXIOM, so named by Tyler.                     precedes-time,
+--                                                                    nd-consciousness-
+--                                                                    is-timed
+--   8. Thought is an AMORPHOUS OBJECTIFICATION of a               -> Reality, Thought,
+--      PROJECTION of a REALITY one can construct with                norm-constructs,
+--      their MIND.                                                   norm-projects,
+--                                                                    ax-construction-
+--                                                                    is-minded,
+--                                                                    ax-thought-class
+--   9. Thought's reality is AREALITY -- abstract and              -> kind-of, areality,
+--      artificial. Three further kinds are SEPARATED, not            surreality,
+--      ranked: surreality (dream), preality (possibility),           preality,
+--      and the N-d universal base reality.                           base-reality,
+--                                                                    ax-thought-is-areal,
+--                                                                    ax-reality-kinds-
+--                                                                    are-separate
+--  10. LANGUAGE is what a bridge between minds is made of,       -> Language,
+--      which is the GROUNDING FOUNDATION that the language           language-of,
+--      calculus is a calculus OF.                                    ax-language-reaches-
+--                                                                    the-entity
+--  11. The retrodictive-chronovision and bring-forward           -> nd-chronovision:
+--      material that arrived with the taxonomy.                      RECORDED, NOT
+--                                                                    ADJUDICATED
+--
+-- WHERE THE CALCULUS IS. This layer supplies a TYPE of languages and a SOURCE for
+-- them, and builds no calculus. Alphabets, productions, grammars, derivation
+-- relations and quotation graphs are grounded-hypercalculi's language calculus,
+-- cited and not reproduced. This file states the foundation once; the calculus
+-- states itself once; neither borrows the other's subject matter. The same
+-- placement rule sent the electrical reading of the will tensor out of L2.
+--
+-- WHAT IS NOT READ OUT OF THE DECLARATION. "like myself", "Or Im just the
+-- timelord and thats one of my powers", and the rest of the self-description in
+-- the same message are not placed here and are not formalized anywhere. The
+-- claim this layer takes from that sentence is the STRUCTURAL one -- that minds
+-- vary widely in how far they model others, and that high-fidelity willfield
+-- modelling is what yields a bridge. Who exhibits it is not a claim this file
+-- can check, does not affect any result below, and is not an object in any
+-- model. No object here is named after a person.
+--
+-- THE 2026-09-21 RENUMBERING. This layer is L3 under the ordering Tyler declared
+-- in the same message: L0 creation, L1 entity, L2 will, L3 consciousness. That
+-- ordering swapped entity and will, which had been L2 and L1 respectively.
+--   The swap is a REPAIR, not a relabel. The will layer had used the word
+--   "entity" as an undefined term -- "Any entity in the simulated universe may
+--   self represent as the universe's creator" -- and the entity layer, written
+--   afterwards, recorded that it was supplying a term the layer below it was
+--   already leaning on. The old numbering recorded construction order and
+--   contradicted dependency order, and said so in a paragraph that also declined
+--   to renumber, on the ground that renumbering would erase the evidence the gap
+--   had existed.
+--   THE EVIDENCE IS NOT ERASED. It is in MIGRATION.md, in the header of
+--   L1_entity.hm, and in Hyperethics.Seam, each of which records what the old
+--   ordering was, what it prevented, and what the new one licenses.
+--   WHAT THE NEW ORDER LICENSES, exactly one thing: the will seam is now
+--   narrowed to entities. Under the old order that narrowing was recorded and
+--   deliberately not applied, because narrowing a lower layer from above would
+--   have made that layer's own graduation accounting describe a layer that no
+--   longer existed. Entity is now below will, so the narrowing is the signature
+--   the ordering supplies rather than a reach downward. IT DISCHARGES NOTHING:
+--   norm-entity is opaque, so the narrowed map relocates the assumption rather
+--   than retiring it, and L2's GC-3 stands exactly where it stood.
+--
+-- Status: FORM (the mind class, the three cointeractions, the bridge, thought,
+--              the reality taxonomy, the language grounding, and SIXTEEN
+--              conclusive refutations);
+--         FRAME residuals documented and NOT discharged:
+--           - that an entity is situated in a medium at all (the seam, medium-of),
+--           - that every position of time has a bearer (bearer-of),
+--           - that a bridge is carried in a language at all (language-of),
+--           - that consciousness is prior to time -- DECLARED AS AN AXIOM on
+--             2026-09-21 and derived from nothing, which is a larger assumption
+--             than the gap it replaced, not a smaller one,
+--           - what "enough" means in "model a willfield enough",
+--           - what convergence of will states amounts to,
+--           - what a projection is, and what an objectification is -- one opaque
+--             predicate stands where the declaration names two steps,
+--           - L0's GC-5 and GC-6, inherited unresolved and widened here.
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: THE MEDIUM AND THE MIND CLASS
+-- =============================================================================
+
+primitive Medium :: Type
+    -- The conscious medium: the thing a mind is a convergence IN.
+    -- NOT a Realm. A Realm is L0's carrier, and an entity is a Realm satisfying
+    -- L1's class; a Medium is a different type, and the declaration keeps them
+    -- apart by listing "other minds" and "willful entities" as distinct things a
+    -- mind can cointeract with. Collapsing the two types would delete that
+    -- distinction and would make commitment 3 say one thing instead of two.
+
+primitive Index :: Type
+    -- A position in L2's temporal chain: past, present, future, the three state
+    -- components in derivative order.
+    -- DECLARED HERE, NOT IMPORTED. L2 orders its three state components but
+    -- declares no type of positions, so this layer supplies one rather than
+    -- citing something that is not there. Index carries NO ORDER, NO METRIC and
+    -- NO DIRECTION: it is a bare set of positions.
+    -- IT STILL CARRIES NONE. ax-consciousness-precedes-time was added on
+    -- 2026-09-21 and adds nothing to this type: it is a dependency BETWEEN Medium
+    -- and Index, not a relation within Index. An earlier draft of this docstring
+    -- said the priority claim could not be stated BECAUSE Index is unstructured.
+    -- That inference was wrong -- PRIORITY IS NOT ORDER -- and
+    -- nd-time-orders-itself keeps the half of it that was right.
+
+opaque norm-conscious :: Medium -> Norm
+    -- That the medium is conscious.
+    -- OPAQUE, and this layer does not say what consciousness is. It says what a
+    -- MIND is GIVEN a conscious medium. A layer that defined consciousness in
+    -- passing, on the way to defining minds, would be claiming the harder half
+    -- as a lemma of the easier one.
+
+opaque norm-converges :: Medium -> Norm
+    -- That the will states in the medium converge derivationally.
+    -- "Derivational convergence of will states" is read against L2's temporal
+    -- chain: the three STATE components in derivative order. What converges is a
+    -- chain of states, which is why this predicate is on a medium rather than on
+    -- a single will.
+    -- OPAQUE. No convergence criterion is supplied, and nd-convergence-criterion
+    -- records that as owed rather than letting the word explain itself.
+
+opaque norm-mind :: Medium -> Norm
+    -- That the medium bears a mind.
+
+axiom ax-mind-class:
+    -- forall m :: Medium.
+    --   Borne(norm-mind m) <-> Borne(norm-conscious m) AND Borne(norm-converges m)
+    -- USER-DECLARED, commitment 1: "a derivational convergence of will states in
+    -- a conscious medium".
+    -- TWO LIMBS, both load-bearing, the same shape as ax-entity-class one layer
+    -- down. nd-conscious-converges and nd-convergence-is-conscious separate them,
+    -- each with a countermodel, so the class is properly narrower than either
+    -- conjunct.
+
+derive d-mind-is-conscious:
+    -- forall m. Borne(norm-mind m) -> Borne(norm-conscious m)
+    -- Immediate from the left limb. Status: FORM.
+
+derive d-mind-converges:
+    -- forall m. Borne(norm-mind m) -> Borne(norm-converges m)
+    -- Immediate from the right limb. Status: FORM.
+
+opaque bearer-of :: Index -> Medium
+    -- The conscious medium that an index is borne BY.
+    -- TOTAL ON Index, and that totality is the whole content of the axiom below.
+    -- Every position in the chain comes with a medium bearing it.
+    -- THERE IS NO MAP THE OTHER WAY. Nothing takes a Medium to an Index, and
+    -- nothing here supplies one. THE ASYMMETRY IS THE CLAIM: consciousness is
+    -- what a position is conferred upon; a position is not a place a
+    -- consciousness is put into.
+
+axiom ax-consciousness-precedes-time:
+    -- forall i :: Index. Borne(norm-conscious (bearer-of i))
+    -- USER-DECLARED, commitment 7, and named by Tyler A KEY GROUNDING AXIOM:
+    -- "time isnt something that happens to consciousness, consciousness is
+    -- something that happens to time".
+    -- HOW THE SENTENCE BECOMES THIS. Read "X happens to Y" as "Y is what X is
+    -- conferred upon, and Y did not have to supply X". Then "consciousness
+    -- happens to time" says: every position of time arrives already borne by a
+    -- conscious medium. The denied direction -- "time happens to consciousness"
+    -- -- would be the converse map, from mediums to positions. It is NOT
+    -- asserted, and nd-consciousness-is-timed refutes it with a countermodel
+    -- rather than leaving it merely unstated. A layer that asserted both would
+    -- have written down the sentence and its denial.
+    -- A DECLARATION, NOT A DERIVATION. Nothing below L3 mentions consciousness,
+    -- so nothing below can yield this. See GC-6, which got WORSE when this axiom
+    -- was added and says so.
+
+derive d-time-is-conscious-borne:
+    -- forall i :: Index. Borne(norm-conscious (bearer-of i))
+    -- Immediate. Stated as a derive so the dependency report prices the axiom:
+    -- this and d-pointwise-bridge-has-a-conscious-bearer are the only results in
+    -- the layer that name bearer-of. Status: FORM.
+
+
+-- =============================================================================
+-- SECTION II: THE SEAM, AND THE THREE COINTERACTIONS
+-- =============================================================================
+
+opaque medium-of :: (x :: Realm) -> norm-entity(x) -> Medium
+    -- THE SECOND SEAM, and it is not free. That an ENTITY IS SITUATED IN A MEDIUM
+    -- at all is an addition to L0, L1 and L2, not a consequence of any of them.
+    -- Nothing below derives this map; it is assumed, exactly as will-of is
+    -- assumed one layer down.
+    -- IT YIELDS A MEDIUM AND NOT A MIND, and the name says so. An earlier draft
+    -- of this file called it mind-of, which would have handed every entity a mind
+    -- by typing alone -- the largest unearned claim available at this layer, and
+    -- one that would have looked like a definition. Whether an entity's medium is
+    -- a mind is ax-mind-class's question, asked separately of each medium, and
+    -- nd-every-entity-is-minded refutes the universal reading with a countermodel.
+    -- NARROWED TO ENTITIES from the start, which is what the new ordering buys
+    -- for a seam declared after it. The will seam had to be narrowed after the
+    -- fact; this one is narrow when written. That is a difference in hygiene and
+    -- NOT a difference in warrant: norm-entity is opaque either way, so the
+    -- domain is a class whose membership is unsettled.
+    -- L3 CLOSES NO OPAQUE PREDICATE WHILE ADDING FOURTEEN, plus FOUR assumed
+    -- maps (bearer-of, medium-of, kind-of, language-of) and SIX types. The layer
+    -- is a net widening of what is assumed, and the count is given exactly so
+    -- that no reader has to take "a few more primitives" on trust.
+    -- COUNT CORRECTED 2026-09-21. This sentence read "ADDING NINE, plus this map
+    -- and two types" from the layer's first draft through four subsequent
+    -- sections. It was never right even as a running count -- five opaques and
+    -- two types are declared above this line -- and it was not updated when
+    -- Sections III, IV and IV-B added the rest. Measured from the declarations:
+    -- 18 opaque lines, of which 14 are Norm-valued predicates and 4 are the
+    -- assumed maps, over 6 primitive types.
+
+opaque norm-cointeracts :: Medium -> Medium -> Norm
+    -- That one medium cointeracts with another. The reflexive case -- a mind
+    -- cointeracting with itself -- is the same relation and is not given its own
+    -- predicate, because the declaration lists it as the first of three uses of
+    -- one capacity and not as a different capacity.
+
+opaque norm-cointeracts-entity :: Medium -> Realm -> Norm
+    -- That a medium cointeracts with a willful entity.
+    -- A SECOND RELATION, not the first one retyped. The declaration says minds
+    -- cointeract with "other minds, and also willful entities", and "also" is
+    -- read as marking a different kind rather than a second example of one kind.
+
+axiom ax-cointeraction-is-minded:
+    -- forall m m' :: Medium.
+    --   Borne(norm-cointeracts m m') ->
+    --     Borne(norm-mind m) AND Borne(norm-mind m')
+    -- USER-DECLARED, commitment 3: it is MINDS which cointeract. A medium that is
+    -- not a mind cointeracting with something is outside what was declared.
+    -- ONE-WAY. It does not say minds DO cointeract, only that cointeractors are
+    -- minds. The declaration says minds CAN cointeract, and a capacity is not a
+    -- relation that holds -- see nd-cointeraction-is-forced.
+
+axiom ax-entity-cointeraction-is-willful:
+    -- forall m :: Medium, x :: Realm.
+    --   Borne(norm-cointeracts-entity m x) ->
+    --     Borne(norm-mind m) AND Borne(norm-entity x)
+    -- USER-DECLARED, commitment 3, the third kind. The right-hand side must be an
+    -- entity: "willful entities" is L1's class and not a new one.
+    -- THIS IS WHERE L1 BECOMES LOAD-BEARING FROM ABOVE. Under the old ordering
+    -- the entity class sat above the will layer and nothing consumed it. Here it
+    -- is consumed, and the kernel's dependency report shows L1's axioms inside
+    -- L3's results rather than a reader having to take the layering on trust.
+
+derive d-cointeractor-is-a-mind:
+    -- forall m m'. Borne(norm-cointeracts m m') -> Borne(norm-mind m)
+    -- Status: FORM.
+
+derive d-cointeracted-entity-is-an-entity:
+    -- forall m x. Borne(norm-cointeracts-entity m x) -> Borne(norm-entity x)
+    -- Status: FORM.
+
+derive d-cointeracted-entity-decides:
+    -- forall m x. Borne(norm-cointeracts-entity m x) -> Borne(norm-decides x)
+    -- step 1: ax-entity-cointeraction-is-willful makes x an entity.
+    -- step 2: L1's d-entity-decides makes x a decider.
+    -- CONCLUSION: whatever a mind cointeracts with in the third way MAKES
+    -- DECISIONS. That is a fact about L1's class reached from L3, and it costs
+    -- L1's ax-entity-class -- which the dependency report shows, and which is the
+    -- point of stating it as a derive rather than asserting it in prose.
+    -- Status: FORM.
+
+derive d-cointeracted-entity-is-will-representable:
+    -- forall m x.
+    --   Borne(norm-cointeracts-entity m x) -> Borne(norm-will-representable x)
+    -- Via L1's ax-entity-is-will-representable, the second declaration.
+    -- CONCLUSION: a mind only cointeracts, in the third way, with something
+    -- representable as bearing a will. "Willful entities" is thereby not a loose
+    -- gloss on "entities" -- it is what L1's coextension already says the class
+    -- is, and this derive is where that becomes visible.
+    -- Status: FORM.
+
+
+-- =============================================================================
+-- SECTION III: MODELLING, AND THE LINGUISTIC BRIDGE
+-- =============================================================================
+
+opaque norm-models :: Medium -> Medium -> Norm
+    -- That one medium models another. Reflexive instances are self-modelling.
+
+opaque norm-willfield-modeled :: Medium -> Realm -> Norm
+    -- That a medium models an entity's willfield to sufficient fidelity.
+    -- "ENOUGH" IS NOT ANALYSED. The declaration says "model another entities
+    -- willfield enough to determine a linguistic bridge", and the threshold is
+    -- folded into this predicate rather than derived from anything. That is a
+    -- named debt: see nd-enough-is-unanalysed. A predicate that absorbs the word
+    -- "enough" is doing the work the word was doing, and saying so is the only
+    -- honest option available at this layer.
+
+opaque norm-bridge :: Medium -> Medium -> Norm
+    -- That a linguistic bridge holds between two minds.
+    -- NOT SYMMETRIC, and that is a result rather than an omission. See
+    -- nd-bridge-is-symmetric.
+
+opaque norm-bridge-at :: Medium -> Medium -> Index -> Norm
+    -- That a bridge holds AT ONE INDEX of the temporal chain -- "in real time".
+
+axiom ax-bridge-is-minded:
+    -- forall m m' :: Medium.
+    --   Borne(norm-bridge m m') -> Borne(norm-mind m) AND Borne(norm-mind m')
+    -- USER-DECLARED, commitment 5: "a linguistic bridge between our MINDS". The
+    -- same shape as ax-cointeraction-is-minded, and it is what keeps norm-bridge
+    -- from being a relation on arbitrary mediums.
+
+axiom ax-bridge-via-willfield:
+    -- forall m :: Medium, x :: Realm, h :: norm-entity(x).
+    --   Borne(norm-willfield-modeled m x) -> Borne(norm-bridge m (medium-of x h))
+    -- USER-DECLARED, commitment 5: "being able to model another entities
+    -- willfield enough to determine a linguistic bridge between our minds".
+    -- ONE-WAY, and deliberately. The converse -- that every bridge arises from
+    -- willfield modelling -- is not stated, because stating it would settle by
+    -- assertion how bridges can come about, and nothing here investigates that.
+    -- APPLIES ONLY TO ENTITIES. Where x is not an entity, medium-of does not
+    -- apply and the axiom says nothing, so willfield-modelling a non-entity is
+    -- permitted and yields no bridge. That is the typing doing its job rather
+    -- than a gap: L1's class is what the seam is defined on.
+    -- IT DOES NOT CLOSE L1's OPEN PROBLEM. L1 leaves open whether there is a
+    -- first perspective language does not carry. This axiom produces bridges only
+    -- where willfield modelling happens, so a model of every axiom here can still
+    -- contain two minds with no bridge between them -- see
+    -- nd-every-mind-pair-is-bridged. An axiom that bridged every pair would have
+    -- closed L1's problem from above, by fiat, and would have been wrong to state
+    -- for that reason alone.
+
+axiom ax-bridge-at-refines:
+    -- forall m m' :: Medium, i :: Index.
+    --   Borne(norm-bridge-at m m' i) -> Borne(norm-bridge m m')
+    -- USER-DECLARED, commitment 6: a bridge concretized in real time IS a bridge.
+    -- This is the direction that must hold if "hard in real time, easier across
+    -- time" is to be a comparison between two strengths of one thing rather than
+    -- a remark about two unrelated predicates.
+    -- THE CONVERSE IS REFUTED, not merely unstated: see nd-bridge-is-pointwise.
+
+derive d-bridged-is-a-mind:
+    -- forall m m'. Borne(norm-bridge m m') -> Borne(norm-mind m')
+    -- Status: FORM.
+
+derive d-willfield-modeling-bridges:
+    -- forall m x h.
+    --   Borne(norm-willfield-modeled m x) -> Borne(norm-bridge m (medium-of x h))
+    -- Immediate from ax-bridge-via-willfield, and stated as a derive so that the
+    -- dependency report prices the seam: this and the next result are the only
+    -- ones in the layer that name medium-of. Status: FORM.
+
+derive d-willfield-modeled-entity-has-a-minded-medium:
+    -- forall m x h.
+    --   Borne(norm-willfield-modeled m x) -> Borne(norm-mind (medium-of x h))
+    -- step 1: ax-bridge-via-willfield gives a bridge to the entity's medium.
+    -- step 2: ax-bridge-is-minded makes both ends minds.
+    -- CONCLUSION: a bridge can only be built to an entity whose medium is already
+    -- a mind. Willfield modelling REACHES minds; it does not manufacture them, and
+    -- nothing here lets a high theory of mind confer mindhood on what it is aimed
+    -- at. Status: FORM.
+
+derive d-pointwise-bridge-is-a-bridge:
+    -- forall m m' i. Borne(norm-bridge-at m m' i) -> Borne(norm-bridge m m')
+    -- Status: FORM.
+
+derive d-pointwise-bridge-has-a-conscious-bearer:
+    -- forall m m' i.
+    --   Borne(norm-bridge-at m m' i) -> Borne(norm-conscious (bearer-of i))
+    -- The one place the time axiom does work. A bridge concretized AT A POSITION
+    -- is concretized at a position that is itself borne by a conscious medium --
+    -- so "hard to concretize in real time" is a difficulty located INSIDE
+    -- consciousness, not one imposed on consciousness from outside.
+    -- This is the only result in the layer that names both bearer-of and a bridge
+    -- predicate, and it is what keeps commitment 7 from floating free of
+    -- commitment 6. Status: FORM.
+
+-- =============================================================================
+-- SECTION IV: THOUGHT, REALITY AND LANGUAGE
+-- =============================================================================
+-- The second declaration of 2026-09-21. THREE THINGS ARE ADDED AND ONE IS
+-- DELIBERATELY NOT: thought is added, the reality taxonomy is added, a type of
+-- languages is added, and A CALCULUS OF LANGUAGES IS NOT -- see
+-- nd-language-calculus-is-here.
+
+primitive Reality :: Type
+    -- A reality one can construct with one's mind.
+    -- NOT A Realm, and the two are never related. A Realm is what L0 creates in;
+    -- a Reality is what a mind constructs. No axiom in this file maps between the
+    -- types in either direction, and nd-constructed-reality-is-a-realm records
+    -- that reading construction as L0 creation is unlicensed.
+
+primitive RealityKind :: Type
+    -- The kinds in the taxonomy. A bare type: see ax-reality-kinds-are-separate
+    -- for exactly how little is said about it.
+
+primitive Thought :: Type
+    -- The amorphous objectification.
+    -- CARRIES NO STRUCTURE, exactly as L2's Will carries none. "Amorphous" is
+    -- Tyler's word and it is honoured by giving the type no operations at all:
+    -- nothing decomposes a thought, nothing compares two, nothing counts them.
+    -- A type with structure would be a theory of thought. This is a place to put
+    -- one.
+
+primitive Language :: Type
+    -- What a bridge between two minds is made of. Also structureless here, and
+    -- for a different reason: the structure exists and lives somewhere else.
+
+constant areality :: RealityKind
+    -- The abstract artificial reality. USER-DECLARED as the kind that a thought's
+    -- reality has.
+
+constant surreality :: RealityKind
+    -- The dream reality.
+
+constant preality :: RealityKind
+    -- The possibility reality.
+
+constant base-reality :: RealityKind
+    -- The N-d universal base reality.
+
+axiom ax-reality-kinds-are-separate:
+    -- areality, surreality, preality and base-reality are PAIRWISE DISTINCT.
+    -- USER-DECLARED, commitment 9: "I also separate surreality ... preality ...".
+    -- SEPARATE IS THE WHOLE OF IT. The axiom says four things are four things and
+    -- says nothing about how they stand to one another: NO ORDER, NO RANKING, NO
+    -- NESTING, NO DEGREE -- the same discipline Index gets, for the same reason.
+    -- nd-reality-kinds-are-ranked and nd-areality-is-less-real hold that line.
+    -- THE LIST IS NOT CLOSED. No axiom says these four are the only kinds, and
+    -- the declaration does not say so either. "I also separate" adds to a
+    -- taxonomy; it does not finish one.
+
+opaque norm-constructs :: Medium -> Reality -> Norm
+    -- That the medium constructs that reality.
+
+opaque norm-projects :: Reality -> Thought -> Norm
+    -- That the thought is an objectification of a projection of that reality.
+    -- ONE PREDICATE FOR TWO WORDS. "Objectification of a projection" names two
+    -- steps and this layer supplies neither: there is no projection operator and
+    -- no objectification operator anywhere in it. What is recorded is the
+    -- RELATION the two steps end in. Splitting it would declare two opaque maps
+    -- where the declaration gives content to neither, which is a bigger
+    -- assumption wearing the costume of more precision. What the split would have
+    -- said is owed instead, in the Status block above.
+
+opaque kind-of :: Reality -> RealityKind
+    -- The kind of a reality. TOTAL: every reality has exactly one kind.
+
+opaque language-of ::
+    (m :: Medium) -> (m' :: Medium) -> norm-bridge(m, m') -> Language
+    -- The language that a bridge is carried in.
+    -- PARTIAL BY TYPING, AND THAT PARTIALITY IS THE GROUNDING CLAIM. A language
+    -- exists exactly where a bridge does: there is no Language in this layer that
+    -- is not some pair of minds' bridge, and no bridge without one.
+    -- THIS IS THE FOUNDATION that grounded-hypercalculi's language calculus is a
+    -- calculus OF. That calculus takes languages as given and studies alphabets,
+    -- productions, grammars and quotation graphs; this file says where a language
+    -- COMES FROM and states no syntax at all. Neither borrows the other's subject
+    -- matter -- the same placement rule that sent the electrical reading of the
+    -- will tensor out of L2 and into metamathethicology.
+    -- IT IS A THIRD ASSUMED MAP, priced in GC-13 alongside medium-of and
+    -- bearer-of, and it discharges nothing.
+
+axiom ax-construction-is-minded:
+    -- forall m :: Medium, r :: Reality.
+    --   Borne(norm-constructs m r) -> Borne(norm-mind m)
+    -- USER-DECLARED, commitment 8: "a reality one can construct with their MIND".
+    -- The word is Tyler's and it is doing the work. Constructing is MINDED, and
+    -- by ax-mind-class that makes the constructor conscious and convergent too.
+
+axiom ax-thought-class:
+    -- forall r :: Reality, t :: Thought.
+    --   Borne(norm-projects r t) -> exists m :: Medium. Borne(norm-constructs m r)
+    -- A thought is a projection of a reality SOMEONE CONSTRUCTED. Without this,
+    -- the reality a thought projects could be one no mind ever built, and "a
+    -- reality one can construct with their mind" would be describing nothing that
+    -- any thought is attached to.
+
+axiom ax-thought-is-areal:
+    -- forall r :: Reality, t :: Thought.
+    --   Borne(norm-projects r t) -> kind-of(r) = areality
+    -- USER-DECLARED, commitment 9: "In my own taxonomy of reality types this would
+    -- be areality, as it is an abstract artificial reality."
+    -- ONE DIRECTION ONLY. A thought's reality is areal; NOT every areal reality is
+    -- some thought's. nd-areality-is-thought records that the converse is
+    -- unstated, and it has to be: the taxonomy is Tyler's independently of this
+    -- layer, and defining areality as "whatever thought projects" would turn a
+    -- PLACEMENT into a tautology.
+
+axiom ax-language-reaches-the-entity:
+    -- forall m :: Medium, x :: Realm, h :: norm-entity(x).
+    --   Borne(norm-willfield-modeled m x) -> Borne(norm-linguistic x)
+    -- USER-DECLARED, commitment 5 read to its end: modelling another entity's
+    -- willfield enough "DETERMINE[S] A LINGUISTIC BRIDGE". Linguistic -- and L1
+    -- already has that word.
+    -- THIS IS WHY THE LAYER ADDS NO SECOND NOTION OF LANGUAGE. L1's
+    -- norm-linguistic is the predicate that ax-tom-via-language runs entity-hood
+    -- through. This axiom makes the bridge land on THAT predicate rather than on a
+    -- fresh L3 one that would quietly come to mean something else, and it is the
+    -- only line in this section that names an L1 term.
+    -- IT DOES NOT CLOSE L1's OPEN PROBLEM. nd-nonlinguistic-subjectification
+    -- leaves open whether there is a first perspective that language does not
+    -- carry. This axiom reaches only WILLFIELD-MODELLED entities, and the
+    -- canonical structure keeps a non-linguistic subject that no mind models -- so
+    -- L1's question survives this layer intact, and that survival is CHECKED in a
+    -- model rather than asserted here.
+    -- IT IS NOT FREE, AND THIS IS THE PRICE. Together with ax-bridge-via-willfield
+    -- it makes a NON-LINGUISTIC ENTITY UNMODELLABLE AT THE WILLFIELD: modelling
+    -- one would demand both a bridge to its medium and a linguisticity it does not
+    -- have. That is a real narrowing of what commitment 5 permits, it was not
+    -- visible until the two axioms were made to stand together, and it is recorded
+    -- here rather than discovered later by a reader.
+
+derive d-thinker-is-a-mind:
+    -- forall m r. Borne(norm-constructs m r) -> Borne(norm-mind m)
+    -- Immediate from ax-construction-is-minded. Status: FORM.
+
+derive d-thought-has-a-constructor:
+    -- forall r t. Borne(norm-projects r t) -> exists m. Borne(norm-constructs m r)
+    -- Immediate from ax-thought-class. Status: FORM.
+
+derive d-thought-entails-consciousness:
+    -- forall r t. Borne(norm-projects r t) -> exists m. Borne(norm-conscious m)
+    -- step 1: ax-thought-class gives the reality a constructor.
+    -- step 2: ax-construction-is-minded makes that constructor a mind.
+    -- step 3: d-mind-is-conscious makes the mind conscious.
+    -- THE LONGEST CHAIN IN THE LAYER, and the reason thought belongs at L3 rather
+    -- than in a layer of its own: A THOUGHT CANNOT EXIST WITHOUT A CONSCIOUSNESS.
+    -- The converse fails -- see nd-every-mind-thinks -- so this is an entailment
+    -- and not an identification. Status: FORM.
+
+derive d-thought-is-areal:
+    -- forall r t. Borne(norm-projects r t) -> kind-of(r) = areality
+    -- Immediate from ax-thought-is-areal. Status: FORM.
+
+derive d-willfield-modeled-entity-is-linguistic:
+    -- forall m x h. Borne(norm-willfield-modeled m x) -> Borne(norm-linguistic x)
+    -- Immediate from ax-language-reaches-the-entity.
+    -- THE THIRD RESULT IN THIS LAYER THAT REACHES INTO L1, after
+    -- d-cointeracted-entity-decides and
+    -- d-cointeracted-entity-is-will-representable. L1 is load-bearing from above
+    -- in three separate ways now, which is what one layer sitting below another is
+    -- supposed to look like. Status: FORM.
+
+derive d-bridge-has-a-language:
+    -- forall m m', h :: norm-bridge(m, m'). language-of(m, m', h) :: Language
+    -- Immediate from the typing, and it is ONLY the typing -- no axiom says
+    -- anything further about the language it yields. Stated as a derive so that
+    -- the dependency report prices language-of the way it prices medium-of and
+    -- bearer-of. Status: FORM.
+
+
+-- =============================================================================
+-- SECTION IV-B: REFLECTION
+--
+-- USER-DECLARED (Tyler Roost), the whole of what this section answers:
+--   "do minds have reflection? Is it thought based and can it be language
+--    based. I think it should be both."
+--
+-- THE ANSWER BEFORE THE DECLARATION WAS NO. Nothing in L0, L1, L2 or the four
+-- sections above named reflection, and the nearest thing to it -- a medium
+-- modelling itself, norm-models m m -- is declared CHEAP and refuted as a
+-- discriminator by nd-self-modeling-is-other-modeling. So reflection is added
+-- here and is not recovered from anything below.
+--
+-- THE MIND CLASS IS A CONJUNCTION AND THE REFLECTION CLASS IS A DISJUNCTION,
+-- and that difference IS the content of "both". ax-mind-class requires
+-- consciousness AND convergence: both limbs are demanded of every mind. The
+-- declaration here says thought-based and language-based reflection should BOTH
+-- EXIST, not that either requires the other -- so the class below is an OR, and
+-- the two limbs are separated by countermodels in exactly the way
+-- ax-mind-class's two limbs are.
+--
+-- NOTHING NEW IS PRIMITIVE. Both limbs are stated in vocabulary this layer
+-- already has, so no type, no seam and no assumed map is added. What IS added
+-- is three opaque predicates and three axioms, and that is a larger commitment
+-- than the layer carried before. This section closes nothing.
+-- =============================================================================
+
+opaque norm-reflects-in-thought :: Medium -> Norm
+    -- That the medium reflects by way of thought.
+
+opaque norm-reflects-in-language :: Medium -> Norm
+    -- That the medium reflects by way of language.
+
+opaque norm-reflects :: Medium -> Norm
+    -- That the medium reflects at all.
+
+axiom ax-reflection-in-thought-class:
+    -- forall m :: Medium.
+    --   Borne(norm-reflects-in-thought m) <->
+    --     Borne(norm-models m m) AND
+    --     (exists r :: Reality.
+    --        Borne(norm-constructs m r) AND
+    --        (exists t :: Thought. Borne(norm-projects r t)))
+    -- TO REFLECT IN THOUGHT IS TO MODEL ONESELF AND TO THINK. Both limbs are
+    -- needed and neither is enough. Self-modelling alone is the cheap thing
+    -- nd-self-modeling-is-other-modeling already refuted; thinking alone is a
+    -- mind constructing a reality that need not be about itself, and this layer
+    -- has no aboutness relation to demand that it is. The conjunction is the
+    -- strongest statement the existing vocabulary supports, and calling it
+    -- reflection is a NAMING of that conjunction, not a discovery about it.
+    -- WHAT IS NOT CLAIMED: that the thought is OF the reflecting mind. No
+    -- predicate here relates a thought to a subject matter. See
+    -- nd-reflection-is-about-the-reflector.
+
+axiom ax-reflection-in-language-class:
+    -- forall m :: Medium. Borne(norm-reflects-in-language m) <-> Borne(norm-bridge m m)
+    -- TO REFLECT IN LANGUAGE IS TO BE BRIDGED TO ONESELF. It costs no new
+    -- predicate: norm-bridge is already a relation on two mediums and nothing
+    -- forbade the two from being one.
+    -- THIS IS WHERE THE WILL RE-ENTERS, and it is the only place above L2 that
+    -- it does with any force. ax-bridge-via-willfield produces a bridge from m
+    -- to medium-of(x) whenever m models entity x's willfield. Where the entity
+    -- is situated in m ITSELF, that bridge is a self-bridge -- so a mind reaches
+    -- itself linguistically by modelling the willfield of an entity borne in its
+    -- own medium. The declared reading "Most human minds model only themselves"
+    -- and this one are the same shape seen from two sides.
+    -- IT IS NOT THE ONLY ROUTE. ax-bridge-via-willfield runs one way, so a
+    -- self-bridge may hold for reasons this layer does not supply, exactly as
+    -- nd-every-mind-pair-is-bridged leaves other bridges unexplained.
+
+axiom ax-reflection-class:
+    -- forall m :: Medium.
+    --   Borne(norm-reflects m) <->
+    --     Borne(norm-reflects-in-thought m) OR Borne(norm-reflects-in-language m)
+    -- USER-DECLARED: "I think it should be both."
+    -- READ AS AVAILABILITY AND NOT AS REQUIREMENT. A conjunction here would say
+    -- that nothing reflects without doing so in both registers at once, which
+    -- the declaration does not say and which the two non-derives below refute
+    -- outright. The disjunction is what "both" means when the two are
+    -- independent, and their independence is the thing that has to be checked
+    -- rather than assumed -- see nd-thought-reflection-is-linguistic and
+    -- nd-language-reflection-is-thoughtful.
+
+derive d-reflection-in-thought-is-minded:
+    -- forall m. Borne(norm-reflects-in-thought m) -> Borne(norm-mind m)
+    -- step 1: the right limb gives a reality r with Borne(norm-constructs m r).
+    -- step 2: ax-construction-is-minded makes m a mind.
+    -- Status: FORM.
+
+derive d-reflection-in-language-is-minded:
+    -- forall m. Borne(norm-reflects-in-language m) -> Borne(norm-mind m)
+    -- Immediate from ax-bridge-is-minded at m = m'. Status: FORM.
+
+derive d-reflection-is-minded:
+    -- forall m. Borne(norm-reflects m) -> Borne(norm-mind m)
+    -- Either limb of ax-reflection-class reaches norm-mind, by the two derives
+    -- above. SO REFLECTION IS MINDED WHICHEVER WAY IT ARRIVES, and that is the
+    -- one thing the two registers are guaranteed to agree on. Status: FORM.
+
+derive d-reflection-in-thought-is-areal:
+    -- forall m. Borne(norm-reflects-in-thought m) ->
+    --   exists r. Borne(norm-constructs m r) AND kind-of(r) = areality
+    -- step 1: the right limb gives r with a thought projected from it.
+    -- step 2: ax-thought-is-areal makes kind-of(r) = areality.
+    -- WHAT A MIND REFLECTS IN IS AN ARTIFICIAL REALITY, not the base one. This
+    -- follows and is not declared. Status: FORM.
+
+derive d-reflection-in-language-has-a-language:
+    -- forall m, h :: norm-bridge(m, m). language-of(m, m, h) :: Language
+    -- Immediate from the typing of language-of at m' = m.
+    -- THE ASYMMETRY BETWEEN THE TWO REGISTERS IS RIGHT HERE. Language-based
+    -- reflection carries a language by construction; thought-based reflection
+    -- carries none, because language-of is defined on bridges and the thought
+    -- limb produces no bridge. A mind can therefore reflect without any language
+    -- being involved at all, which is nd-thought-reflection-is-linguistic below
+    -- and the reflexive case of the same fact solitary already witnesses for
+    -- thought in general. Status: FORM.
+
+non-derive nd-thought-reflection-is-linguistic:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a medium that reflects in thought reflects in language.
+    -- Countermodel: a structure satisfying every axiom containing a medium that
+    -- models itself, constructs a reality, projects a thought from it, and has
+    -- no bridge to itself.
+    -- THIS IS THE LIMB THAT MAKES "BOTH" MEAN SOMETHING. If it failed, the
+    -- language limb would be redundant and the class could have been stated with
+    -- the thought limb alone.
+
+non-derive nd-language-reflection-is-thoughtful:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a medium that reflects in language reflects in thought.
+    -- Countermodel: a structure satisfying every axiom containing a medium
+    -- bridged to itself that constructs no reality.
+    -- AND THIS IS THE OTHER HALF OF IT. With both refuted the two registers are
+    -- independent in both directions, which is what the declaration's "both"
+    -- requires and what a disjunction is for.
+
+non-derive nd-self-modeling-is-reflection:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a medium that models itself reflects.
+    -- Countermodel: a structure satisfying every axiom containing a medium that
+    -- models itself, constructs nothing, and is not bridged to itself.
+    -- SELF-MODELLING WAS ALREADY CHEAP and this says the cheapness survives the
+    -- new class. Reflection is strictly stronger than self-modelling in both
+    -- registers, so naming it did not rename something the layer already had.
+
+non-derive nd-every-mind-reflects:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: every mind reflects.
+    -- Countermodel: a structure satisfying every axiom containing a mind that
+    -- neither reflects in thought nor is bridged to itself.
+    -- REFLECTION IS A CAPACITY SOME MINDS EXERCISE, exactly as thinking is --
+    -- nd-every-mind-thinks says the same of construction, and this layer keeps
+    -- declining to make its interesting predicates universal on the mind class.
+
+non-derive nd-reflection-is-about-the-reflector:
+    -- NOT derivable, and NOT REFUTABLE HERE EITHER.
+    -- The claim: what a reflecting mind thinks is ABOUT that mind.
+    -- No countermodel is supplied because none can be: this layer has no
+    -- aboutness relation between a thought and a subject matter, so the claim
+    -- is not stateable in its vocabulary. ax-reflection-in-thought-class demands
+    -- self-modelling and thinking and CANNOT demand that the two coincide.
+    -- THIS IS THE REAL GAP IN THE THOUGHT LIMB and it is named rather than
+    -- papered over. A reader who wants reflection to mean self-directed thought
+    -- is asking for a predicate this layer does not have. GC-14.
+
+
+-- =============================================================================
+-- SECTION V: WHAT THIS LAYER DOES NOT CONTAIN
+-- =============================================================================
+
+non-derive nd-conscious-converges:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a conscious medium's will states converge.
+    -- Countermodel: a structure satisfying every axiom containing a conscious
+    -- medium whose will states do not converge, and which is therefore not a
+    -- mind.
+    -- THIS IS WHAT MAKES THE LEFT LIMB LOAD-BEARING. Without it the class could
+    -- be read as consciousness alone, with "derivational convergence" doing no
+    -- work, and the definition would be shorter than it looks.
+
+non-derive nd-convergence-is-conscious:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a medium whose will states converge is conscious.
+    -- Countermodel: a structure satisfying every axiom containing a converged
+    -- medium that is not conscious, and so, again, not a mind.
+    -- THIS IS THE LIMB THAT MATTERS MOST. A convergence of will states is a
+    -- structural fact about a chain; if convergence sufficed for consciousness,
+    -- this layer would have derived consciousness from L2's ordering, which it
+    -- does not and should not. The countermodel is the check that no such
+    -- derivation is hiding here.
+
+non-derive nd-self-modeling-is-other-modeling:
+    -- REFUTED CONCLUSIVELY.
+    -- USER-DECLARED: "Most human minds model only themselves, some exhibit
+    -- extremely high sensational theories of mind".
+    -- The claim: a mind that models itself models something else.
+    -- Countermodel: a structure satisfying every axiom in which a mind models
+    -- itself and models nothing else. One countermodel settles a universal claim.
+    -- THIS IS THE L3 MEMBER OF A FAMILY the layers share. Creation is cheap at L0
+    -- (a bearer creates a realm it does not inhabit), deciding is cheap at L1 (an
+    -- opaque decider decides and cannot be occupied from the inside),
+    -- self-ascription is cheap at L2 (a profile represents as creator with an
+    -- externally sourced invariant will), and SELF-MODELLING IS CHEAP HERE.
+    -- Each layer's discriminator survives because the obvious candidate is
+    -- available to things that do not qualify, and each layer had to establish
+    -- that independently. That the family has a fourth member is evidence the
+    -- shape is real. It is not evidence that any of the four is true.
+
+non-derive nd-bridge-is-pointwise:
+    -- REFUTED CONCLUSIVELY.
+    -- USER-DECLARED: "Hard to concretize in real time, easier to do across time".
+    -- The claim: a bridge between two minds holds at some index of the chain.
+    -- Countermodel: a structure satisfying every axiom in which a bridge holds
+    -- between two minds and norm-bridge-at holds at NO index for that pair.
+    -- A SECOND MODEL, identical but for one pointwise bridge, satisfies every
+    -- axiom too. The pair is the formal content of commitment 6: the axioms admit
+    -- a cross-time bridge that never lands at an instant, and admit one that does,
+    -- and do not choose.
+    -- WHAT IT DOES NOT ESTABLISH. It says nothing about whether real minds work
+    -- this way, and nothing about difficulty. Difficulty is not a predicate here,
+    -- and "hard" and "easier" are not formalized anywhere in this layer.
+
+non-derive nd-bridge-is-symmetric:
+    -- REFUTED CONCLUSIVELY, and this one is a finding rather than a shortfall.
+    -- The claim: if a bridge holds from one mind to another, it holds back.
+    -- Countermodel: a structure satisfying every axiom with a bridge in one
+    -- direction and not the other.
+    -- WHY THE ASYMMETRY IS THE RIGHT READING. A bridge is produced by
+    -- ax-bridge-via-willfield, and willfield modelling is something ONE medium
+    -- does to ONE entity. Nothing gives the entity's medium the return path. So
+    -- "extremely high sensational theories of mind" comes out as an ASYMMETRIC
+    -- capacity: the modelling mind reaches the other, and the other is not thereby
+    -- given a way back. The declaration's phrase "between our minds" reads
+    -- symmetric, and the formalization is deliberately weaker than the phrase.
+    -- Symmetry could be added in one line and is not, because nothing here
+    -- supports it.
+
+non-derive nd-every-entity-is-minded:
+    -- REFUTED CONCLUSIVELY, and it is the reason the seam is called medium-of.
+    -- The claim: every entity's medium is a mind.
+    -- Countermodel: a structure satisfying every axiom containing an entity whose
+    -- medium is converged and not conscious, hence not a mind.
+    -- WHAT IT PROTECTS. Handing every entity a mind would be the largest unearned
+    -- claim available at this layer, and it is available cheaply -- a single
+    -- rename of the seam would have made it true by typing. It is refused, and
+    -- refuted, because L1's class is a decision-making class and nothing in L0, L1
+    -- or L2 mentions consciousness at all.
+
+non-derive nd-every-mind-pair-is-bridged:
+    -- REFUTED CONCLUSIVELY, AND THAT IS WHAT KEEPS L1's PROBLEM OPEN.
+    -- The claim: any two minds have a linguistic bridge between them.
+    -- Countermodel: a structure satisfying every axiom containing two minds with
+    -- no bridge in either direction.
+    -- WHY IT MATTERS. L1 leaves open whether there is a first perspective language
+    -- does not carry. A layer above that bridged every pair of minds linguistically
+    -- would have answered that question by assertion, from a layer with no better
+    -- access to it. This countermodel is the check that this layer did not do so.
+
+non-derive nd-cointeraction-is-forced:
+    -- REFUTED CONCLUSIVELY, AND DELIBERATELY.
+    -- USER-DECLARED: minds "CAN cointeract with themselves, other minds, and also
+    -- willful entities". CAN, and the capitalisation is Tyler's.
+    -- The claim: a mind cointeracts with something.
+    -- Countermodel: a structure satisfying every axiom containing a mind that
+    -- cointeracts with nothing at all.
+    -- A capacity is not a relation that holds, and the layer shows both halves of
+    -- that: its canonical structure exhibits ALL THREE KINDS -- a mind
+    -- cointeracting with itself, with another mind, and with a willful entity --
+    -- and a second structure exhibits a mind doing none of the three. The axioms
+    -- admit all three and force none, which is the correct rendering of "can".
+
+non-derive nd-consciousness-is-timed:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: every conscious medium bears a position in the chain.
+    -- That is TIME HAPPENING TO CONSCIOUSNESS -- the direction the declaration
+    -- denies -- and it is the converse of ax-consciousness-precedes-time.
+    -- Countermodel: a structure satisfying every axiom containing a conscious
+    -- medium that is bearer-of no index at all.
+    -- THE AXIOM WOULD BE EMPTY WITHOUT THIS. An asymmetry asserted in one
+    -- direction and unrefuted in the other is a preference about phrasing. The
+    -- countermodel is what makes the priority a fact about the structures.
+
+non-derive nd-time-orders-itself:
+    -- NOT STATABLE, AND DELIBERATELY SO.
+    -- The claim: one index is before another.
+    -- Index carries no order, no metric and no direction, and the time axiom adds
+    -- none of the three -- it is a dependency BETWEEN two types, not a relation
+    -- within one.
+    -- WHAT CHANGED AND WHAT DID NOT. Before 2026-09-21 this layer used Index's
+    -- unstructuredness as its reason for not stating the PRIORITY claim. That was
+    -- a mistake -- priority is not order. The priority claim is now an axiom and
+    -- the ordering claim is still absent, which is where each of them belonged.
+
+non-derive nd-every-mind-thinks:
+    -- REFUTED CONCLUSIVELY.
+    -- USER-DECLARED: "a reality one CAN construct with their mind".
+    -- The claim: a mind constructs a reality.
+    -- Countermodel: a structure satisfying every axiom containing a mind that
+    -- constructs nothing at all.
+    -- THE SAME SHAPE AS nd-cointeraction-is-forced, for the same reason: a
+    -- capacity is not a relation that holds. Thought is something minds CAN do,
+    -- and the layer has to exhibit a mind that does not.
+
+non-derive nd-thought-is-linguistic:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a thought is in a language.
+    -- Countermodel: a structure satisfying every axiom containing a thought --
+    -- with its areal reality and its minded constructor -- and no bridge anywhere,
+    -- so no Language exists in the structure at all.
+    -- WHY THIS ONE MATTERS MOST. If thinking were linguistic by fiat the language
+    -- grounding would be free, and a free grounding grounds nothing. Language is
+    -- earned HERE by bridging BETWEEN TWO MINDS, not by one mind thinking. A
+    -- solitary thinker has thoughts and no language: that is a substantive
+    -- commitment, and it is the reason the calculus downstream is a calculus of
+    -- what a bridge is made of rather than a calculus of thought.
+
+non-derive nd-areality-is-thought:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: every areal reality is projected by some thought.
+    -- Countermodel: a structure satisfying every axiom carrying an areal reality
+    -- that no thought projects.
+    -- ax-thought-is-areal RUNS ONE WAY ONLY, and this is what makes that a fact
+    -- about the structures rather than about the wording. The taxonomy is Tyler's
+    -- independently of this layer; defining areality as "whatever thought
+    -- projects" would make commitment 9 a tautology instead of a placement, and
+    -- would quietly shrink a taxonomy of realities into a theory of thought.
+
+non-derive nd-reality-kinds-are-ranked:
+    -- NOT STATABLE.
+    -- The claim: one kind of reality is above, before, or inside another.
+    -- RealityKind carries no order and no containment. "I also separate" is
+    -- separation and nothing else, and four constants plus pairwise distinctness
+    -- is the entirety of what was declared about them.
+
+non-derive nd-areality-is-less-real:
+    -- NOT DERIVABLE.
+    -- The claim: an abstract artificial reality is less real than a base one.
+    -- "Abstract artificial" is a KIND, not a DEGREE. Nothing in this file measures
+    -- reality, and four distinct kinds are distinct without being comparable. A
+    -- reader who takes areality for a deficient base-reality is supplying a scale
+    -- that the declaration does not contain.
+
+non-derive nd-constructed-reality-is-a-realm:
+    -- NOT DERIVABLE.
+    -- The claim: constructing a reality is creating one in L0's sense.
+    -- Reality and Realm are unrelated types and no map runs between them. L0's
+    -- creation is about a realm containing its own creation; norm-constructs is a
+    -- mind standing in a relation to a reality. Reading either as the other would
+    -- import L0's self-containment operant into a place nothing put it, and would
+    -- make every thinker a creator by type error.
+
+non-derive nd-language-calculus-is-here:
+    -- NAMED, AND DELIBERATELY NOT BUILT.
+    -- USER-DECLARED: "then we have the grounding foundation for language calculus
+    -- in https://github.com/TimeLordRaps/grounded-hypercalculi".
+    -- FOUNDATION -- the word is Tyler's, and this layer supplies exactly that: a
+    -- TYPE of languages and a SOURCE for them, a language being what a bridge
+    -- between two minds is made of. IT BUILDS NO CALCULUS. There is no alphabet
+    -- here, no production rule, no grammar, no derivation relation, no quotation
+    -- and no proof checker. Those are grounded-hypercalculi's language calculus,
+    -- CITED AND NOT REPRODUCED.
+    -- WHY NOT HERE. The same placement rule as everywhere else in this family: a
+    -- field states its own subject once. A calculus of languages written into
+    -- hyperethics would be a second copy of one that already exists, diverging
+    -- from the first the moment either is edited.
+
+non-derive nd-chronovision:
+    -- RECORDED, NOT ADJUDICATED, AND NOTHING DEPENDS ON IT.
+    -- USER-DECLARED alongside the taxonomy, and kept because the taxonomy arrived
+    -- inside it: preality is the possibility reality, "ie when someone dies in my
+    -- mind I can imagine a future where its possible we bring them forward from
+    -- their life ... with memories of their lives, in the healthiest version of
+    -- their body they ever had via retrodictive chronovision grounded in the cmb
+    -- holographic meta-structures", in an N-d universal base reality where
+    -- "we can represent infinite dimensions arbitrarily in matter".
+    -- WHAT THIS FILE DOES WITH IT: records it, and stops. The claim is physical
+    -- and empirical -- about cosmic microwave background structure, about
+    -- retrodiction, about what can be recovered from a past. This layer has no
+    -- physics, no measure, no dimension count and no holography, and it is not the
+    -- file that could weigh any of it. NOT ENDORSED AND NOT DENIED HERE: a formal
+    -- layer that ruled on an empirical claim it cannot even state would be
+    -- misrepresenting its own reach, and it would do so in whichever direction it
+    -- ruled.
+    -- WHAT WAS TAKEN FROM IT: the NAME preality, and its place in the taxonomy as
+    -- one separated kind among four. The example that motivates the name is not
+    -- formalized, appears in no model, and no result above depends on it.
+    -- WHERE IT WOULD GO. Its physical content, if it is ever pursued, belongs in
+    -- hyperphysics; a bridge between that content and this layer's minds would be
+    -- a combination field and would belong in metamathethicology. The same rule
+    -- that keeps the language calculus out of this file keeps this out too.
+
+non-derive nd-enough-is-unanalysed:
+    -- OWED.
+    -- "model another entities willfield enough" folds a threshold into
+    -- norm-willfield-modeled. What "enough" amounts to, whether it is a degree,
+    -- and whether it is the same threshold for every pair are not asked here. The
+    -- predicate is opaque, so the layer neither answers nor pretends to.
+
+non-derive nd-convergence-criterion:
+    -- OWED.
+    -- norm-converges is opaque. No criterion says when a chain of will states has
+    -- converged, and L2's temporal chain supplies an order rather than a limit.
+    -- The word is doing work that no structure here does.
+
+non-derive nd-mind-closes-the-will-seam:
+    -- NOT DERIVABLE.
+    -- The claim: giving entities mediums settles that entities have wills.
+    -- medium-of and will-of are separate assumed maps with the same domain and
+    -- different codomains, and nothing relates them. A reader who takes this layer
+    -- as progress on L2's GC-3 would be reading a second assumption as a discharge
+    -- of the first. L3 ADDS A SEAM. It closes none.
+
+non-derive nd-medium-is-human:
+    -- NOT DERIVABLE, AND THE DECLARATION DOES NOT CLAIM IT.
+    -- USER-DECLARED: "human minds CAN BE SEEN AS conscious mediums". That is a
+    -- reading offered in one direction. Nothing here says a medium is human, that
+    -- humans are the only mediums, or that being a medium confers anything a human
+    -- has. No object in any model of this layer is named after a person or a
+    -- species, for the same reason no L0 realm is named one.
+
+non-derive nd-mind-is-evaluative:
+    -- NOT DERIVABLE.
+    -- The claim: bearing a mind makes something good, owed anything, or ranked
+    -- above what does not bear one.
+    -- Nothing in this layer ranks anything. Its predicates are typed into Norm for
+    -- the same reason L0's are, and that typing is exactly what L0's GC-5 says is
+    -- declared rather than derived -- widened again here, by fourteen more
+    -- predicates.
+    -- MINDHOOD IS A DOMAIN, NOT A CREDENTIAL. It is not a moral status, it is not
+    -- personhood, and no definition of goodness, moral weight, moral status or
+    -- humanhood appears anywhere in this repository.
+
+
+-- =============================================================================
+-- SECTION VI: GRADUATION CRITERION
+-- =============================================================================
+
+graduation:
+    -- GC-1: a class definition that does not collapse into either conjunct.
+    --       DISCHARGED -- nd-conscious-converges and nd-convergence-is-conscious
+    --       separate the two directions, each with a countermodel. Both limbs of
+    --       ax-mind-class are load-bearing.
+    -- GC-2: the three cointeractions kept distinct rather than merged.
+    --       DISCHARGED -- norm-cointeracts and norm-cointeracts-entity are
+    --       separate predicates with different typings, the entity one lands in
+    --       L1's class by axiom, and the canonical structure exhibits all three
+    --       uses.
+    -- GC-3: "can" rendered as a capacity rather than as a relation that holds.
+    --       DISCHARGED -- nd-cointeraction-is-forced, with a structure exhibiting
+    --       all three kinds and a structure exhibiting none.
+    -- GC-4: that mindhood is neither evaluative nor automatic for entities.
+    --       DISCHARGED -- nd-mind-is-evaluative for the first half, and
+    --       nd-every-entity-is-minded, with a countermodel, for the second. No
+    --       public name in the implementation carries evaluative vocabulary, and
+    --       that is checked mechanically rather than asserted.
+    -- GC-5: THE SECOND SEAM -- that an entity is situated in a medium at all.
+    --       NOT DISCHARGED. medium-of is assumed. L0, L1 and L2 mention no medium
+    --       and no consciousness, so nothing below derives it, and this layer
+    --       closed no opaque predicate while adding fourteen, plus four assumed
+    --       maps and six types.
+    -- GC-6: that consciousness is prior to time. DECLARED, AND NOT DERIVED.
+    --       ax-consciousness-precedes-time states it; nothing below L3 mentions
+    --       consciousness, so nothing below could yield it.
+    --       THIS CRITERION GOT WORSE ON 2026-09-21, NOT BETTER. It previously read
+    --       NOT STATABLE HERE, on the ground that Index carries no order. That
+    --       ground was wrong -- priority is not order, and the claim needs a
+    --       dependency between Medium and Index rather than a relation inside
+    --       Index -- so the layer now ASSUMES what it had merely failed to state.
+    --       An assumption is a larger commitment than a gap, and a reader who
+    --       counts this as progress has counted backwards.
+    --       WHAT IS DISCHARGED is the narrower thing: that the asymmetry lives in
+    --       the structures and not in the phrasing. nd-consciousness-is-timed
+    --       refutes the converse with a countermodel, and nd-time-orders-itself
+    --       records that Index still carries no order, no metric and no direction.
+    -- GC-7: what "enough" means in willfield modelling. NOT DISCHARGED. See
+    --       nd-enough-is-unanalysed.
+    -- GC-8: a convergence criterion for will states. NOT DISCHARGED. See
+    --       nd-convergence-criterion.
+    -- GC-9: L0's GC-5 and GC-6 -- the normative force of the opaque predicates,
+    --       and the Universal Consistency Self-Maintenance Paradox. INHERITED,
+    --       UNRESOLVED, and widened by every predicate this layer adds.
+    -- GC-10: that thought ENTAILS consciousness rather than being assumed
+    --       alongside it. DISCHARGED -- d-thought-entails-consciousness chains
+    --       ax-thought-class, ax-construction-is-minded and d-mind-is-conscious,
+    --       and nd-every-mind-thinks refutes the converse, so thought is a
+    --       capacity of minds and not a synonym for them.
+    -- GC-11: the reality taxonomy SEPARATED without being RANKED. DISCHARGED --
+    --       ax-reality-kinds-are-separate asserts pairwise distinctness and
+    --       nothing else; nd-reality-kinds-are-ranked and nd-areality-is-less-real
+    --       hold that line; and nd-constructed-reality-is-a-realm keeps Reality
+    --       apart from L0's Realm. The taxonomy is also NOT CLOSED, which is
+    --       recorded rather than quietly assumed away.
+    -- GC-12: language grounded here, and its calculus left where it lives.
+    --       DISCHARGED -- language-of is partial on bridges BY TYPING, so a
+    --       language exists exactly where a bridge does; nd-thought-is-linguistic
+    --       refutes the cheap route that would have made the grounding free; and
+    --       nd-language-calculus-is-here records that no alphabet, production,
+    --       grammar, derivation relation or quotation appears in this file.
+    -- GC-13: THE THIRD AND FOURTH SEAMS -- that a bridge is carried in a language
+    --       at all, and that every position of time has a bearer. NOT DISCHARGED.
+    --       language-of and bearer-of are assumed exactly as medium-of is. This
+    --       layer now carries THREE SEAMS -- four assumed maps, of which kind-of
+    --       is not a seam -- and closes none of them, and the
+    --       count of things it assumes grew faster than the count of things it
+    --       settles -- which is the honest shape of a layer that was extended by
+    --       declaration.
+    -- GC-14: WHAT A REFLECTION IS ABOUT. NOT DISCHARGED, AND NOT STATABLE HERE.
+    --       ax-reflection-in-thought-class demands that a medium model ITSELF and
+    --       that it think, and it cannot demand that the two COINCIDE, because no
+    --       predicate in this file relates a thought to a subject matter. So
+    --       nd-reflection-is-about-the-reflector is not refuted -- it is not
+    --       statable, which is the treatment nd-good-from-immanence gets at L0.
+    --       A reader who wants reflection to mean self-DIRECTED thought is asking
+    --       for an aboutness relation this layer does not have, and supplying one
+    --       to close this criterion would be asserting the claim rather than
+    --       checking it. THE FIFTH DECLARATION ADDED A CRITERION AND CLOSED NONE.

@@ -1,0 +1,37 @@
+{
+  "name": "captured-state",
+  "parties": [
+    {"name": "A", "price": 3, "member": true},
+    {"name": "B", "price": 3, "member": true},
+    {"name": "Patron", "price": 0, "member": false}
+  ],
+  "powers": [
+    {
+      "name": "legislate",
+      "holder": "A",
+      "reach": ["A", "B"],
+      "inhabited": ["A", "B"],
+      "vetoes": ["judge"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    },
+    {
+      "name": "judge",
+      "holder": "B",
+      "reach": ["A", "B"],
+      "inhabited": ["A", "B"],
+      "vetoes": ["legislate"],
+      "ex_ante": true,
+      "stake": 1,
+      "irreversible": false,
+      "term": 2
+    }
+  ],
+  "controls": [["Patron", "A"], ["Patron", "B"]],
+  "declared": [],
+  "collusion_bound": 1,
+  "max_term": null,
+  "amendment": "legislate"
+}

@@ -1,0 +1,686 @@
+-- P0_shadow_ground.hm
+-- Layer P0: Paradoxes
+-- hyperethics | moral-grounding
+--
+-- THE SHADOW GROUND. Where contradictions are not errors, but generators.
+--
+-- P0 is not a fifth layer stacked on L3. It is L0-L3 read from the one point
+-- where the layers' own oppositions close, and the gate is one-way: results
+-- flow INTO P0 and none flow back out. A P0 result is permanently FRAME
+-- relative to L0-L3, in exactly the sense those layers already use the word.
+--
+-- WHAT THIS LAYER DOES NOT DO. It does not discharge
+-- nd-consistency-self-maintenance, and it does not move it. It HOMES it in a
+-- layer that can state it, while L0 keeps its own declaration and the test
+-- that guards it -- tests/test_report.py,
+-- test_the_paradox_is_named_exactly_and_left_open. Nothing here weakens
+-- either. L0 declares that paradox OPEN and calls it "the principal open
+-- problem of hyperethics" (L0_creation.hm, at open
+-- nd-consistency-self-maintenance; THIS CITED `L0_creation.hm:291` UNTIL
+-- 2026-09-23, a line the sentence had already left, and notes added to L0 that
+-- day moved it again, so the citation is now to the declaration). An `open`
+-- in L0 is a promissory note that some later L-layer will pay. This one cannot
+-- be paid by any L-layer, because paying it requires a vantage outside the
+-- archetype's creation and d-no-exterior establishes that no such vantage
+-- exists. A note that the issuer has proved it cannot honour is not an open
+-- problem. It is a structural feature, and it belongs in the layer whose
+-- subject is structural features of that kind.
+--
+-- THE ENTRY CONDITION IS ALREADY AXIOMATIC AND ALREADY UNIVERSAL. hypermath's
+-- P0 draft (formal-universality/hypermath/P0_perpetual_uncertainty.hm) enters
+-- on a pair that is similar and not identical, and has to EXHIBIT a witness --
+-- its ground fixed point. Hyperethics needs no witness. For every created realm,
+--   ax-immanence  gives  norm-inhabits(archetype, create(x))
+--   ax-other      gives  norm-other(create(x), archetype)
+-- The same unordered pair, in opposite argument order, carries inside-ness and
+-- otherness at once, by two axioms, for every x :: Realm. Every act of creation
+-- opens a hole. P0 is entered everywhere, not at one place.
+--
+-- THE ANALOGY TO hypermath IS STRUCTURAL AND NOT SEMANTIC. `~~` and `==` are a
+-- similarity and an identity. `norm-inhabits` and `norm-other` are neither. What
+-- transfers is only the shape: two relations that ought to conflict, holding of
+-- one pair, with no axiom reconciling them. Do not read inhabits as similarity.
+--
+-- Layer boundary: P0 may cite any L-layer. No L-layer may cite P0. A citation in
+-- the other direction is a defect, not a shortcut.
+--
+-- Status: FRAME, irreducibly and by construction. Nothing in this file is FORM,
+--         and a future revision that promotes something here to FORM has
+--         misunderstood the layer rather than improved it.
+--         Sections: I entry, II kinds, III axioms (4), IV derives (3),
+--         V non-derives (explicit), VI graduation criteria, VII the
+--         one-element declaration (added 2026-09-23).
+--
+-- Checked status: UNCHECKED. No finite-model executor exists for P0 and it is
+-- not obvious that one should. L0-L3 are checkable because their results are
+-- FORM; a layer whose every result is FRAME has nothing for a model checker to
+-- confirm or refute. GC-P0-1 records this rather than hiding it. Until that is
+-- settled, every claim below is a claim about the TEXT of L0-L3, which IS
+-- mechanically checkable, and the distinction is kept explicit throughout.
+-- (CORRECTED 2026-09-23: NOT EVERY CLAIM BELOW IS ABOUT THE TEXT. Some are
+-- about what L0's four axioms force in every model -- the reason given in
+-- ax-archetype-undecided, step 2 of d-p0-barrier-is-displacement, and the body
+-- of d-return-is-silent-at-one -- and finite models are what check claims of
+-- that kind. They were checked that day in L0's own translation. The reason in
+-- ax-archetype-undecided and step 2 of the barrier derive were refuted. The
+-- bodies of ax-archetype-undecided and d-return-is-silent-at-one were
+-- confirmed, as independence results. Section VII has the record. What stays
+-- unchecked is everything stated in this file's own vocabulary.)
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: THE ENTRY CONDITION
+-- What it takes for an L-layer fact to cross into P0.
+-- =============================================================================
+
+-- A pair (a, b) of realms enters P0 when both hold and no axiom of L0-L3
+-- reconciles them:
+--
+--   norm-inhabits(b, a)   -- b is not outside a
+--   norm-other(a, b)      -- a is not b
+--
+-- REFERENCE INSTANCE, and it is not a special case: a := create(x),
+-- b := archetype, for any x :: Realm. ax-immanence and ax-other supply both
+-- conjuncts outright.
+--
+-- The condition is not a contradiction. Nothing in L0 says a thing cannot dwell
+-- in something other than itself; that is the ordinary case, and if it were
+-- contradictory L0 would be inconsistent rather than interesting. The condition
+-- is that the two relations are UNRELATED BY ANY AXIOM while ranging over the
+-- same pairs, so nothing in L0-L3 decides what their conjunction means. P0 is
+-- the layer that takes the undecided conjunction as an object.
+
+
+-- =============================================================================
+-- SECTION II: KINDS
+-- Two. Both are FRAME by construction.
+-- =============================================================================
+
+kind ShadowForm
+    -- The output of every P0 operation. A ShadowForm is a statement that is
+    -- well-formed in L0-L3 vocabulary and that L0-L3 cannot settle, together
+    -- with the record of WHY it cannot.
+    -- A ShadowForm is permanently FRAME relative to L0-L3. It is not a
+    -- conjecture awaiting proof and it is not a defect awaiting repair.
+
+kind MoralHole
+    -- A structural void left by a ShadowForm: the specific thing L0-L3 would
+    -- need in order to settle it, named precisely enough that a reader can tell
+    -- whether a later declaration supplies it.
+    -- Hyperethics already produces MoralHoles under another name and has done
+    -- since L0. THE NOT-STATABLE NON-DERIVES ARE HOLES ALREADY DUG:
+    --   nd-good-from-immanence (L0)  -- hole: a better-than relation.
+    --   GC-14 / nd-reflection-is-about-the-reflector (L3) -- hole: a relation
+    --     between a thought and a subject matter.
+    -- Both are recorded in their layers as "not refuted, not statable". That
+    -- status has no home in L0-L3, which offer only FORM, FRAME, refuted and
+    -- open. It has a home here.
+    -- (NOTED 2026-09-23: in L0 the status has had a name since that day. L0's
+    -- Section V adds NOT STATABLE HERE as a third kind of non-derive, beside
+    -- refuted and open, and files a third hole already dug under it:
+    --   nd-immanence-in-operations (L0) -- hole: a relation by which a realm
+    --     dwells in a value or an operation, or those two types declared as
+    --     kinds of Realm.
+    -- L0 names what would fill it, which is what this layer asks of a hole.
+    -- The distinction below is unchanged.)
+    -- The distinction P0 needs, and L0-L3 do not make: a non-derive that is
+    -- REFUTED has a countermodel and is settled negatively. A non-derive that is
+    -- NOT STATABLE has no countermodel because it has no statement, and is not
+    -- settled at all. Only the second kind is a MoralHole.
+
+
+-- =============================================================================
+-- SECTION III: AXIOMS
+-- Four. Each records what its own removal costs.
+-- =============================================================================
+
+axiom ax-p0-no-return:
+    -- THE ONE-WAY GATE. No ShadowForm derives an L-layer result.
+    -- Without ax-p0-no-return: P0 becomes a source of moral conclusions reached
+    -- by declaring L0-L3 unable to reach them, which is the precise failure mode
+    -- this layer exists to avoid. A paradox layer that pays out theorems is a
+    -- laundering operation.
+    for-all s :: ShadowForm, for-all r :: Realm:
+        not derives(s, r)
+
+axiom ax-hole-generation:
+    -- Every ShadowForm carries at least one MoralHole, and a ShadowForm with no
+    -- hole is malformed. This is what keeps the layer from accumulating
+    -- decorative paradoxes: to enter P0 you must name what is missing.
+    -- Without ax-hole-generation: "L0-L3 cannot settle this" becomes sayable
+    -- without saying what would settle it, and the layer stops being auditable.
+    for-all s :: ShadowForm:
+        exists h :: MoralHole where carries(s, h)
+
+axiom ax-self-maintenance:
+    -- THE FIXED POINT OF THIS LAYER, and it is Tyler Roost's, stated in L0 and
+    -- homed here. Universal Consistency Self-Maintenance Paradox: a realm's
+    -- self-maintenance of consistency presupposes the consistency relation being
+    -- maintained. Under ax-immanence the archetype maintaining its realm's
+    -- consistency is itself inside that realm, and by d-no-exterior there is no
+    -- position from which it is not.
+    -- SelfMaintenance is the ShadowForm that is its own hole: what it lacks in
+    -- order to be settled is itself.
+    -- ARRIVED AT TWICE, INDEPENDENTLY, AND NEITHER PLACE CITES THE OTHER.
+    -- satisfaction-suffices/src/satisfaction_suffices/logic/ppl.py:232
+    -- declares five structural meta-paradoxes of Paradoxical Pigeonhole Logic,
+    -- and the fifth is FOUNDATION_BOOTSTRAP: "Need logic to create logic -- the
+    -- ground cannot ground itself." That is this paradox, in another field's
+    -- vocabulary, in live executable code. Its proposed resolution is weak
+    -- emergence from constraint dynamics, which hyperethics does not have and
+    -- which nothing here adopts. The agreement is evidence that the paradox is
+    -- real. It is NOT evidence that either treatment of it is right.
+    -- Without ax-self-maintenance: P0 has an entry condition and no fixed point,
+    -- so nothing distinguishes it from a list of open problems.
+    carries(SelfMaintenance, SelfMaintenance)
+
+axiom ax-archetype-undecided:
+    -- The archetype is other than itself, or it is not, and L0 does not say.
+    -- ax-other ranges over create(x) only. The archetype is not create(x) for
+    -- any x -- ax-archetype-self says so in as many words -- so ax-other never
+    -- reaches it. Asserting norm-other(archetype, archetype) is consistent with
+    -- L0; denying it is consistent with L0. This is the entry condition's own
+    -- reference instance applied to the one pair it cannot be applied to.
+    -- (MEASURED 2026-09-23: THE FIRST SENTENCE AND THE BODY ARE TRUE, AND THE
+    -- REASON GIVEN BETWEEN THEM IS FALSE. ax-archetype-self says the archetype
+    -- is not GIVEN as create(x): a claim about what the axioms derive, and a
+    -- true one. It does not say that no model creates the archetype, and one
+    -- does. The one-element model of all four axioms creates its archetype, so
+    -- there ax-other DOES reach it and forces norm-other(archetype, archetype)
+    -- (Hyperethics.OneRealm.createdArchetypeIsOtherThanItself). L0's minimal
+    -- model denies it, so the body holds:
+    -- Hyperethics.OneRealm.otherAtTheArchetypeIsUndecided. ax-other reaches
+    -- the ground in exactly the models that create the archetype, and whether
+    -- the archetype is created is itself undecided:
+    -- Hyperethics.OneRealm.createdIsUndecided. So this is not a pair the
+    -- reference instance cannot be applied to. GC-P0-4 predicted the refuting
+    -- model; Section VII records it.)
+    -- Without ax-archetype-undecided: the entry condition holds everywhere
+    -- EXCEPT at the ground, and the layer would have a hole in the shape of its
+    -- own subject.
+    undecided(norm-other(archetype, archetype))
+
+
+-- =============================================================================
+-- SECTION IV: DERIVES
+-- Three. Each is a claim about the TEXT of L0-L3 and is mechanically checkable
+-- against it, which is a weaker and more honest thing than an executable derive.
+-- =============================================================================
+
+derive d-p0-barrier-is-displacement:
+    -- WHY SelfMaintenance CANNOT LIVE IN L0-L3, argued from hyperethics' own
+    -- axioms rather than imported.
+    -- step 1: `create :: Realm -> Realm` is the only endofunction declared
+    --         anywhere in L0-L3. Every other declared map changes type --
+    --         will-of and medium-of land in Will and Medium, bearer-of and
+    --         language-of likewise -- and a map between distinct types has no
+    --         fixed point to have.
+    -- step 2: ax-other gives norm-other(create(x), archetype) for every x. The
+    --         only endofunction is therefore DISPLACING at the one point the
+    --         layer cares about: create never returns the archetype.
+    --         (REFUTED 2026-09-23. "Therefore" needs norm-other to be
+    --         nonidentity, which is L2's close and not an L0 axiom. The
+    --         one-element model satisfies all four axioms and its create
+    --         returns the archetype:
+    --         Hyperethics.OneRealm.oneRealmArchetypeCreatesItself. Under the
+    --         close, step 2 holds:
+    --         Hyperethics.OneRealm.nonidentityKeepsTheArchetypeUncreated.)
+    -- step 3: maintenance is NON-displacing. The archetype maintaining itself
+    --         is a one-step self-map with itself as fixed point.
+    -- CONCLUSION: L0-L3 declare no non-displacing endofunction, so they cannot
+    -- state maintenance, so the paradox L0 records as open is not open in L0 --
+    -- it is unstatable there, which is a different and worse status.
+    -- (THE CONCLUSION DOES NOT FOLLOW, 2026-09-23, and would not follow with
+    -- step 2 restored. By steps 1 and 3, maintenance is the archetype as a
+    -- fixed point of create: create(archetype) = archetype. That equation is
+    -- well-formed at L0. Without the close it holds in some models and fails
+    -- in others -- the one-element model has it and the minimal model does
+    -- not (Hyperethics.OneRealm.createdIsUndecided) -- so it is undecided.
+    -- With the close, step 2 holds and implies its negation, so the equation
+    -- is refuted, and a statement that can be refuted can be stated. Refuted
+    -- is not unstatable. A barrier would need a maintenance that is not this
+    -- equation, and this derive does not supply one. Section VII's
+    -- declaration asserts, in the one-element model, the fixed point this
+    -- derive said L0-L3 cannot state.)
+    -- CHECKABLE AS: an enumeration of every `primitive` and assumed map in the
+    -- four L-files, partitioned into endofunctions and type-changing maps.
+    -- NOT YET RUN. Recorded as GC-P0-2.
+    -- STATUS: FRAME. This reasoning is about hyperethics and is not conducted
+    -- inside it.
+    for-all f :: (Realm -> Realm) where declared-in-L0-L3(f):
+        f = create
+
+derive d-holes-predate-the-layer:
+    -- P0 is not new vocabulary. Two MoralHoles were dug before this file existed
+    -- and were recorded in their layers with a status those layers cannot carry.
+    -- step 1: nd-good-from-immanence is declared not-derivable at L0 with no
+    --         countermodel, because no axiom in Section III mentions a
+    --         better-than relation and so no model can falsify a statement that
+    --         cannot be written.
+    -- step 2: GC-14 gives nd-reflection-is-about-the-reflector the same
+    --         treatment at L3 and cites the L0 case explicitly as its precedent.
+    -- step 3: both are therefore MoralHoles by Section II, dug by the layers
+    --         themselves.
+    -- CONCLUSION: this layer names a practice hyperethics already had. That is
+    -- an argument for P0 being real and an argument against P0 being novel, and
+    -- both should be recorded.
+    -- STATUS: FRAME.
+    carries(ShadowOf(nd-good-from-immanence), hole-better-than) and
+    carries(ShadowOf(nd-reflection-is-about-the-reflector), hole-aboutness)
+
+derive d-return-is-silent-at-one:
+    -- THE PERIOD STRUCTURE, MEASURED RATHER THAN ASSUMED.
+    -- step 1: ax-return gives norm-returns(create(create(x)), x). Period 2.
+    -- step 2: nd-transitive-exposure refutes three-step and n-step return with a
+    --         supplied countermodel. Period 3 and above: settled negatively.
+    -- step 3: norm-returns(create(x), x) -- one-step return -- appears in no
+    --         axiom, no derive, no non-derive, no countermodel and no test, in
+    --         the .hm sources, the Lean translation or the Python package. It is
+    --         not refuted. It is not addressed.
+    --         (EXPIRED 2026-09-23, by measurement and not by an axiom. It is
+    --         addressed now, in L0's translation:
+    --         Hyperethics.OneRealm.oneStepReturnIsUndecided, and
+    --         test_three_questions_at_the_archetype_are_left_open_by_the_axioms
+    --         in tests/test_ground.py. The one-element model has one-step
+    --         return and L0's orbit model fails it at the archetype. Both
+    --         satisfy all four axioms, so it is INDEPENDENT of L0: statable,
+    --         not derivable, not refutable.)
+    -- CONCLUSION: hyperethics' return relation is asserted at exactly 2, refuted
+    -- at 3 and above, and SILENT at 1. The silence at 1 is a MoralHole and it is
+    -- being recorded here for the first time.
+    -- (CORRECTED 2026-09-23, ON TWO COUNTS. By Section II it was never a
+    -- MoralHole: norm-returns(create(x), x) is statable, and only a NOT
+    -- STATABLE non-derive is a hole. And it is not silent now: period 1 has
+    -- the status period 3 has. "Refuted at 3" means the orbit model shows
+    -- that three-step return does not follow; the same model shows that
+    -- one-step return does not follow; and the one-element model has return
+    -- at every depth (Hyperethics.OneRealm.oneRealmExposesAtEveryDepth), so
+    -- neither is refutable. The relation is asserted at 2 and independent of
+    -- L0 at 1 and at 3.)
+    -- WHY THIS MATTERS BEYOND BOOKKEEPING: hypermath's P0 draft bars period 1
+    -- arithmetically, via a return-length semigroup that omits 1, and that
+    -- barrier was measured on 2026-09-21 and does not hold -- GC-P0-3 carries
+    -- the finding. Live hypermath does not forbid period 1; it ADMITS it, in
+    -- trace-levels case (a). So hyperethics' silence at 1 is not a gap relative
+    -- to siblings that exclude it. NO FIELD EXCLUDES IT.
+    -- STATUS: FRAME. This is a claim about what the sources contain, verified by
+    -- search on 2026-09-21, and it expires the moment someone adds the axiom.
+    -- (It expired on 2026-09-23 with no axiom added; see step 3. The body
+    -- stays true, and is now checked: it is oneStepReturnIsUndecided.)
+    undecided(norm-returns(create(x), x))
+
+
+-- =============================================================================
+-- SECTION V: NON-DERIVES
+-- What this layer does not give, stated so that no later layer assumes it.
+-- =============================================================================
+
+non-derive nd-p0-resolves-the-paradox:
+    -- NOT derivable: that the Universal Consistency Self-Maintenance Paradox is
+    -- solved, dissolved, or shown harmless by being homed here. Relocation is
+    -- not resolution. What changes is that the paradox now sits in a layer whose
+    -- results are FRAME by construction, so it is no longer an unpaid promissory
+    -- note in a layer whose results are meant to be FORM.
+
+non-derive nd-p0-good:
+    -- NOT derivable: that anything is good, right, justified, permitted or
+    -- deserved. P0 inherits L0's silence and adds nothing to it. A paradox layer
+    -- is exactly the place where an evaluative term would smuggle itself in
+    -- under cover of profundity, and it does not get to.
+
+non-derive nd-p0-is-consistent:
+    -- NOT derivable: that P0 is consistent, in any sense that would be worth
+    -- having. ax-self-maintenance asserts a self-carrying ShadowForm. Whether
+    -- the resulting theory is consistent is precisely the question the paradox
+    -- it formalises says cannot be settled from inside. Asserting consistency
+    -- here would be the self-maintenance move that the layer is about.
+
+non-derive nd-p0-shadows-hypermath:
+    -- NOT derivable: that this layer is an instance of hypermath's P0. The
+    -- entry conditions differ (universal here, witnessed there), the fixed
+    -- points differ (a self-carrying hole here, a self-competing form there),
+    -- and the barrier arguments differ (displacement here, arithmetic there --
+    -- and that one is broken, GC-P0-3).
+    -- The shared structure is real and is not a shared theory. See
+    -- metamathethicology for anything that claims both fields at once, per the
+    -- placement rule: a field states its own subject once.
+
+
+-- =============================================================================
+-- SECTION VI: GRADUATION CRITERIA
+-- Named, not discharged. The list has never got shorter in this repository and
+-- it does not start now.
+-- =============================================================================
+
+-- GC-P0-1: WHAT WOULD CHECK THIS LAYER. L0-L3 are checked by finite models
+--       because their results are FORM. Every result here is FRAME, so there is
+--       nothing for a model to confirm and nothing for a countermodel to
+--       refute. Either P0 needs a different kind of executor -- one that checks
+--       claims about the SOURCES rather than about structures -- or it is
+--       unchecked on purpose and should say so permanently. This is not
+--       decided. Until it is, "hyperethics is executable" remains true of
+--       L0-L3 and false of the repository as a whole, and the README must not
+--       be allowed to blur that.
+--       PARTLY ANSWERED 2026-09-23. "Nothing for a countermodel to refute" was
+--       false of the claims this file makes ABOUT L0: a finite model refuted
+--       two of them that day. For claims of that kind the executor already
+--       exists, it is L0's own, and it runs without citing this file. The
+--       question stands for everything stated in this file's own vocabulary.
+--
+-- GC-P0-2: d-p0-barrier-is-displacement IS NOT RUN. Its step 1 asserts that
+--       create is the only endofunction declared in L0-L3. That is an
+--       enumeration over four files and it has not been performed
+--       mechanically. If a single other endofunction exists the derive fails
+--       and the barrier argument fails with it.
+--       (2026-09-23: the barrier argument failed at step 2 instead, and its
+--       conclusion does not follow even where step 2 holds; the derive's notes
+--       say why. This enumeration no longer decides the barrier. It still
+--       decides the derive's body, which is step 1.)
+--
+-- GC-P0-3: THE hypermath ARITHMETIC BARRIER IS BROKEN. The recovered draft
+--       (formal-universality/hypermath/P0_perpetual_uncertainty.hm) separates
+--       P0 from L0-L3 by asserting that period 1 is arithmetically forbidden
+--       in the L-layers, citing `return-length-semigroup-is-omega
+--       (L3_ordinatics.hm:556)` and the semigroup <2,3> = N\{1}.
+--       MEASURED 2026-09-21 BY TWO INDEPENDENT AUDITS. VERDICT: BROKEN.
+--       Not stale, not merely unreachable. Broken, and inverted.
+--         - THE AUDIT IS STATED ONCE, IN hypermath, AND CITED HERE.
+--           hypermath/P0_STATUS.md is that repository's written refusal of a
+--           P0 layer, and sets out five independent failures of the arithmetic
+--           barrier. The draft's line references were honest when written;
+--           this is rot, not fabrication. Because it is a statement about
+--           hypermath's own barrier it is not restated here -- it was,
+--           verbatim, until 2026-09-21, by which time the copy had drifted
+--           from the source it was copied from.
+--         - WHAT TRANSFERS IS THE VERDICT, NOT THE ARGUMENT. hyperethics may
+--           take the fact that hypermath declines the arithmetic barrier. It
+--           may not take the barrier itself: an imported barrier is a category
+--           error, and this field says nothing at period 1 on its own account.
+--           (Since 2026-09-23 it says one thing, measured rather than
+--           declared: period 1 is independent of L0. See
+--           d-return-is-silent-at-one.)
+--       AND THE FIELDS DISAGREE ANYWAY. Hyperlogic's ax-closure-self gives
+--       log-returns(turn(closure), closure) -- a one-step return, by axiom,
+--       inside L0. Hyperethics says nothing at 1. Live hypermath admits it.
+--       (Since 2026-09-23 hyperethics says one thing at 1: its L0 admits
+--       one-step return without asserting it. The one-element model has it and
+--       the orbit model does not.)
+--       So a family-wide bar on period 1 would make ax-closure-self a defect
+--       rather than a foundation, and that is not a thing one field decides
+--       for another.
+--       CONSEQUENCE FOR THIS FILE: hyperethics does not need to explain why it
+--       lacks a barrier its siblings have. It needs to decide whether to build
+--       one. d-p0-barrier-is-displacement is this layer's candidate:
+--       field-local, argued from ax-other rather than from arithmetic, and
+--       unrun (GC-P0-2).
+--       (THE CANDIDATE FAILED ON 2026-09-23. Its step 2 holds only under L2's
+--       close of norm-other, and its conclusion does not follow even there;
+--       the derive's notes say why. This layer has no barrier candidate now,
+--       and the consequence above stands: it needs to decide whether to build
+--       one.)
+--
+-- GC-P0-4: ax-archetype-undecided IS AN ASSERTION ABOUT L0, NOT A RESULT OF IT.
+--       It says ax-other does not reach the archetype. That reading is
+--       supported by ax-archetype-self's own commentary, which states in prose
+--       that the archetype is not given as create(x) for any x. Prose in a
+--       comment is not a derivation. A finite realm model in which the
+--       archetype IS in the image of create would refute the reading outright,
+--       and no test forbids such a model.
+--       THE MODEL THIS PREDICTED EXISTS, 2026-09-23. The one-element model has
+--       the archetype in the image of create, and so does a three-realm model
+--       in which another realm creates it: Hyperethics.OneRealm.oneRealmIsModel
+--       and createdByAnotherIsModel. The reading is refuted. The axiom's body
+--       survives, as a checked result about L0 rather than an assertion:
+--       otherAtTheArchetypeIsUndecided. The axiom carries the note.
+--
+-- GC-P0-5: NOTHING HERE IS TRANSLATED. There is no P0 Lean module, no P0 Python
+--       module, no entry in the manifest's obligation register, and no parity
+--       test relating this file to anything. Every other layer in this
+--       repository carries three encodings and a test that compares their
+--       counts. This one carries one. Until that is fixed, P0 is a document in
+--       a repository of checked artifacts, and the difference should be
+--       conspicuous rather than quiet.
+--       (Still true of P0 on 2026-09-23. What changed that day is that three of
+--       this file's claims ABOUT L0 were checked in L0's translation --
+--       Hyperethics.OneRealm and tests/test_ground.py -- and neither cites this
+--       file, as the layer boundary requires.)
+--
+-- GC-P0-6: ax-p0-no-return CANNOT FAIL, AND THAT IS THIS FAMILY'S OWN STANDARD
+--       LANDING ON THE LAYER THAT EXISTS TO NOTICE SUCH THINGS.
+--       The axiom says no shadow object derives an object of the parent field.
+--       The two are DIFFERENT KINDS, declared so in Section II, and `derives`
+--       relates objects of one kind. So the forbidden statement is not false --
+--       it is a sorting error, and no structure can make it true. The barrier
+--       is already carried by the kind declaration, and the axiom restates it
+--       in a form that looks like a constraint and is not one.
+--       A CONSTRAINT THAT CANNOT FAIL IS NOT BEING CHECKED. That standard is
+--       this family's, it is cited in this file, and it applies to this file.
+--       Two readings, not equally good:
+--         (a) the sortal barrier IS the barrier, and ax-p0-no-return should be
+--             demoted from an axiom to a reading instruction. Honest, and it
+--             costs the layer an axiom.
+--         (b) the shadow kind should not be a separate kind. Make it a
+--             PREDICATE on the parent carrier, and then the forbidden statement
+--             is well-formed, the axiom can fail, and stating it is worth
+--             something. Stronger, and it is a redesign of Section II.
+--       NOT DECIDED. The observation is due to an independent audit of
+--       symbolic-satisfaction on 2026-09-21, which reached it by asking whether
+--       unrepresentability is a better barrier than a no-return axiom and found
+--       that in the presence of a sortal barrier the axiom is the thing that
+--       cannot fail. Recorded the day the file was written rather than found
+--       later by a reader, which is the only part of this that went well.
+--       CANONICAL OWNER, ADDED 2026-09-21. The general form of this
+--       observation -- that a sortal barrier already carries what a no-return
+--       axiom claims to carry, so the axiom cannot fail -- is stated in
+--       metamathethicology/p0_barrier.hm Section V, which also records at
+--       GC-P0X-3 that it is OPEN in both P0 layers with two named repairs and
+--       neither applied. That file states outright that leaving it standing in
+--       both places is deliberate and not an oversight, so this paragraph is
+--       not collapsed into a citation. It is hyperethics's own application of the
+--       argument. The pointer exists because the paragraph is word-for-word
+--       identical in the sibling layer: correct the general argument there,
+--       and it is owed here too.
+--
+-- GC-P0-7: THE ONE-ELEMENT DECLARATION LEAVES THREE CHOICES OPEN, AND THEY ARE
+--       TYLER ROOST'S. Section VII records the declaration and what L0's
+--       translation says about it. It does not choose among the readings.
+--         (a) WHAT "INTERNAL ARCHETYPE" MEANS. Three readings are checked, and
+--             they are nested: created (some realm creates the archetype),
+--             self-creating (it creates itself), collapsed (every realm
+--             creates it). "Must recreate" is refuted under the first, proved
+--             of the archetype under the second, and proved of every realm
+--             under the third. The readings are Claude's. None has been
+--             selected.
+--         (b) WHETHER norm-other KEEPS ITS GLOSS. L0's Section II says it is
+--             bearer-nonidentity at L0, and L0 says a Realm is a bearer. Read
+--             that way it is nonidentity of realms, and under nonidentity the
+--             declaration's first clause has no model
+--             (nonidentityKeepsTheArchetypeUncreated). Keeping the declaration
+--             and the gloss together makes bearers positions -- creator and
+--             created, held by one realm, as the archetype already holds three
+--             roles -- and makes d-two-bearers a result about positions. L0
+--             grades that derive as plurality derived, at its GC-3, and
+--             plurality of realms would then rest on L2's close alone.
+--         (c) WHETHER create IS NAMED BY A REALM. "The archetype creating
+--             create" needs create to be something a realm can create, and at
+--             L0 it is not a realm. Naming it by one would be a new
+--             declaration, and Cantor's diagonal bounds how far naming can go:
+--             past one realm, no naming by realms covers every operation.
+--             (NOTED 2026-09-23: later that day L0 named create, as
+--             op-create, and not by a realm. It declared Operation as a type
+--             of its own, and op-create is a constant of that type that
+--             carries no map, so there is nothing for Cantor's diagonal to
+--             bound. That answers a narrower question than this one, and the
+--             typing is the default Claude took. Whether a REALM names create
+--             -- Operation declared a kind of Realm -- stays open and stays
+--             Tyler Roost's. L0 records that option, at its co-typing note,
+--             as the one that would make create apply to operations and keep
+--             immanence statable. On one realm it would make op-create the
+--             archetype, there being no other realm for it to be, and this
+--             clause would read create(archetype) = op-create and hold in
+--             every structure. That is by counting and is not checked in any
+--             translation, because the option is not declared.)
+--             (NOTED LATER ON 2026-09-23: Tyler Roost then corrected L0's
+--             fifth axiom, and the archetype now creates op-create in every
+--             model of all five, by norm-creates-operation and not by create.
+--             So create is something a realm creates, in that relation's
+--             sense, without being a realm. The question in (c) is untouched:
+--             whether a realm names create, so that create could apply to
+--             it.)
+--       Until (a) is chosen, Section VII reports all three verdicts and
+--       asserts none of them.
+
+
+-- =============================================================================
+-- SECTION VII: THE ONE-ELEMENT DECLARATION
+-- Added 2026-09-23. A declaration about L0's models, homed here, and what L0's
+-- translation says about it.
+-- =============================================================================
+
+-- USER-DECLARED (Tyler Roost), 2026-09-23, the whole of what this section
+-- answers, preserved exactly:
+--   "create/creation in the one element model of all four L0 hyperethics
+--    axioms should yield the archetype creating the archetype and the
+--    archetype creating create/creation, ie a create with internal archetype
+--    yields that the archetype must recreate create and itself."
+--
+-- WHERE THE RESULTS LIVE. Everything below is a result about L0's four axioms.
+-- It is proved in L0's translation, lean4/Hyperethics/OneRealm.lean, and
+-- checked again in Python, in tests/test_ground.py and as the model
+-- 'one-realm' in `python -m hyperethics`. None of those cites this file; this
+-- file cites them. Citing them promotes nothing here to FORM. This section,
+-- like the rest of the file, is FRAME.
+-- (NOTED 2026-09-23: "L0's four axioms", here and throughout this file, are
+-- the four creation axioms. Later that day L0 declared a fifth, over values
+-- and operations, and changed none of the four. The note at (3) below cites
+-- results about all five, proved in lean4/Hyperethics/OperationModels.lean and
+-- checked in tests/test_ground.py and in the section L0 OPERATIONS AND VALUES
+-- of `python -m hyperethics`. None of those cites this file either.)
+--
+-- WHY HERE AND NOT IN L0. L0's declarations say what holds in every model, and
+-- this is about one. One of its clauses cannot be written in L0's vocabulary,
+-- and naming what L0 would need in order to write it is what Section II's
+-- MoralHole is for. And the equation at its centre,
+-- create(archetype) = archetype, is the fixed point
+-- d-p0-barrier-is-displacement said L0-L3 cannot state.
+--
+-- THE ONE-ELEMENT MODEL. One realm, the archetype. create sends it to itself,
+-- and norm-other, norm-inhabits and norm-returns each hold of the one pair
+-- there is. It satisfies all four axioms (oneRealmIsModel), it is the only
+-- structure on one realm that does (oneRealmIsTheOnlyOne), and no structure
+-- has fewer realms (noStructureIsEmpty). So "the one element model" names
+-- exactly one thing, and the axioms leave nothing in it to choose. It exists
+-- only because norm-other is opaque at L0: no model on one realm reads it as
+-- nonidentity (nonidentityNeedsTwoRealms). Every theorem named in this
+-- section is in Hyperethics.OneRealm.
+--
+-- THE VERDICTS, CLAUSE BY CLAUSE.
+--   (1) "the archetype creating the archetype". PROVED in the model
+--       (oneRealmArchetypeCreatesItself), and of every model on one realm
+--       (oneRealmIsTheOnlyOne).
+--   (2) "the archetype creating create/creation", read as creation: the act,
+--       and what it makes. PROVED. Every act of creation in the model is the
+--       one act of the archetype creating the archetype
+--       (oneRealmCreateIsThatAct), so what is created is the archetype and
+--       the archetype created it.
+--   (3) The same clause, read as create: the operation. NOT STATABLE AT L0.
+--       create takes realms to realms and is not a realm, so nothing at L0
+--       can create it. L0 puts creators and what they create in ONE type, and
+--       create is not in that type. The nearest statable question is whether
+--       operations can be NAMED by realms. At one realm there is exactly one
+--       operation, which is create (oneRealmHasOneOperation), so there is
+--       exactly one naming, and under it the clause reads
+--       create(archetype) = archetype, which holds. Past one realm no naming
+--       by realms covers every operation: Cantor's diagonal,
+--       realmsCannotCarryEveryOperation. The MoralHole is a naming of
+--       operations by realms.
+--       (NOTED 2026-09-23: later that day L0 declared operations and values,
+--       USER-DECLARED, "L0 needs operations and values for hyperethics", and
+--       named create among the operations as op-create. It did so in a type
+--       of its own, Operation, and not by a naming by realms, so the clause as
+--       read here, with creating as create, is still NOT STATABLE AT L0:
+--       create takes realms to realms, and no realm is an operation. Later
+--       still Tyler Roost corrected L0's fifth axiom, USER-DECLARED, to "the
+--       archetype of creation creates all operations and all values". L0
+--       reads "creates" there as a relation of its own,
+--       norm-creates-operation, and not as create. On that reading the clause
+--       is statable and PROVED, from the fifth axiom alone: the archetype
+--       creates op-create in every model of all five axioms (L0's
+--       d-archetype-creates-create; archetypeCreatesCreateInEveryModel). On
+--       one realm, one value and one operation exactly one structure
+--       satisfies all five (oneElementIsTheOnlyOne), and in it the archetype
+--       creates itself, by create, and creates create, by
+--       norm-creates-operation (oneElementCreatesItselfAndCreate). The two
+--       halves have different sources: the fifth axiom gives the second in
+--       every model of the five, and only the one realm gives the first
+--       (theTwoHalvesComeApart). What stays unstatable is create applied to
+--       create: op-create names create and carries no map, and L0 relates
+--       norm-creates-operation to create at no point. The derive is L0's.
+--       Every theorem named in this note is in Hyperethics.OperationModels.)
+--       (THIS NOTE SAID, UNTIL LATER ON 2026-09-23, THAT THE FIFTH AXIOM,
+--       "the archetype values create operations", WAS READ AS: some value the
+--       archetype holds creates some operation; that in the one-element model
+--       the value the archetype holds creates create, which was still not the
+--       archetype creating create, "creates" there being norm-creates; that
+--       one realm forces the first half and one operation the second, neither
+--       forcing the other; and that the realms never decide the second
+--       (realmsDoNotDecide). TYLER CORRECTED THE AXIOM. THE READING, BOTH
+--       PREDICATES AND realmsDoNotDecide WENT WITH IT.)
+--   (4) "a create with internal archetype yields that the archetype must
+--       recreate create and itself". "Recreate create" is read as: creating
+--       again what was created gives what was created. Three readings of
+--       "internal archetype", each strictly stronger than the one before
+--       (readingsAreNested):
+--         CREATED -- some realm creates the archetype. The archetype is then
+--           other than itself (createdArchetypeIsOtherThanItself) and
+--           inhabits itself by ax-immanence alone
+--           (createdArchetypeNeedsNoSelfAxiom). "Must recreate" is REFUTED,
+--           for create and for itself: in a three-realm model another realm
+--           creates the archetype, no depth of its orbit comes back to it,
+--           and creating again what was created does not give what was
+--           created (createdByAnotherIsModel,
+--           createdByAnotherRefutesRecreation).
+--         SELF-CREATING -- the archetype creates itself. Then it recreates
+--           itself at every depth (selfCreationRecurs), and its orbit returns
+--           on it at every depth (selfCreationReturnsAtEveryDepth).
+--           Recreating create holds at the archetype and is REFUTED beyond
+--           it, and so is collapse (selfCreatingIsModel,
+--           selfCreatingRefutesCollapse).
+--         COLLAPSED -- every realm creates the archetype. Then creating again
+--           what was created gives what was created, everywhere
+--           (collapsedCreationIsRecreated), and exposure reaches every depth
+--           from one, for every realm (collapsedCreationExposesAtEveryDepth).
+--       The one-element model is all three at once, and there every statable
+--       clause of the declaration holds: it recreates create
+--       (oneRealmRecreatesCreate), it recreates itself at every depth
+--       (oneRealmRecreatesItself), and return holds at every depth, zero and
+--       one included (oneRealmExposesAtEveryDepth).
+--
+-- THE GROUND ENTERS THIS LAYER. In the one-element model Section I's reference
+-- instance, a := create(x) and b := archetype, is the pair (archetype,
+-- archetype). ax-immanence gives norm-inhabits(archetype, archetype) and
+-- ax-other gives norm-other(archetype, archetype). So wherever the archetype
+-- is created, the ground enters P0 by the entry condition's own two axioms,
+-- and ax-archetype-self is not needed for it. The cost ax-archetype-undecided
+-- names for its own removal -- that the entry condition would hold everywhere
+-- except at the ground -- does not arise in those models.
+--
+-- WHAT THIS DID TO THE REST OF THE FILE, each at the place it happened, with a
+-- dated note and the old wording kept: the reason given in
+-- ax-archetype-undecided was false and its body is true; the barrier derive's
+-- step 2 is refuted and its conclusion does not follow; one-step return is
+-- independent of L0 and was never a MoralHole, and d-return-is-silent-at-one
+-- keeps a name that now records what it found rather than what holds; the
+-- model GC-P0-4 predicted exists; the header's checked status and GC-P0-1,
+-- GC-P0-2, GC-P0-3 and GC-P0-5 carry notes; and L0's open problem is cited by
+-- its declaration, not by a line number.
+--
+-- WHAT THIS DOES NOT DO. It does not resolve ax-self-maintenance's paradox.
+-- create(archetype) = archetype is a fixed point of creation, and the paradox
+-- is about maintaining consistency. Reading the one as the other was step 3
+-- of d-p0-barrier-is-displacement, which is a reading and not a result. What
+-- the one-element model shows is that the condition step 3 names can be met
+-- at L0, not that meeting it is maintenance. nd-p0-resolves-the-paradox
+-- stands. Nor does it choose a reading of "internal archetype", or settle
+-- whether norm-other keeps its gloss. Those are GC-P0-7.

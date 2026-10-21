@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-09-27T04:57:28.079465+00:00",
+  "status": "VALIDATED_INCREMENT_GOAL_ACTIVE",
+  "head": "f64a3b2247b0bf59d37600d5058076a470f7faad",
+  "branch": "l4-consent",
+  "source_manifest_sha256": "810bfae0cd094ac0861aa2b84787dcba483c3992330bb4c892cda6226fbd75e1",
+  "owned_files": {
+    "AGENT_HANDOFF.md": "5e638712d1e59c89840fbcb34966001d3f7adf4ea7da49ee3c04ae0f45c72a2c",
+    "MANIFEST.in": "30448e7d7c6dc16e75a33f635164cc11eeec4d3629363239f7dabd63eb3ef299",
+    "README.md": "eb85b37d22fd92f9448867ba2bffad47174f5c4780a87c44a459b784b984e5a4",
+    "TECHNICAL_DEBT.md": "9757e507cd19f455142bd19fcee1f94c35d756a7282cb0bcea37d5f6c8e0c78f",
+    "VALIDATION.md": "c03935b1d001cb3a2266bb31d5b105c05c467cef406db942bfdc08b8152495b9",
+    "docs/innocence_and_formation.md": "309561f7ad75f4ca76499ad63cb8bde02143a03aba6f577e7615be43b3522bb9",
+    "scripts/check_source_distribution.py": "272c3cf5ce48ddbd44d676d07ae100adb850f74fb71532c2b11ca2c590034634",
+    "src/hyperethics/__init__.py": "fae04fd105d2c517d80b112e9a97390757d48ea0d0ee412801aebbeddcd42996",
+    "src/hyperethics/formation.py": "6cf92922ea0cba5ef3cc4d361e44e63b9465eaca4490832e5c2a3bac0e9877bb",
+    "tests/test_formation.py": "eb28ca752679d85ee331c4dcda612fa47fc78a19058e142484eb775563556aa2",
+    "tests/test_source_distribution.py": "aa86b144ec38c0962666e222dcb6933a816bf8a97eb3939ec6654394d155600b",
+    "validation/formation-example.json": "79ebdb6b38c36afeecfd7d77a4a0775d77319b9bcab1b2832a38c8f384092a41",
+    "validation/source-manifest.json": "0b8e181c032f54dcafb69e1d5d9af0aba9f16fd340a3c2dc51fdbddd57e70b00"
+  },
+  "artifacts": {
+    ".benchmarks/formation-20260927/dist-final/hyperethics-0.1.0.dev0-py3-none-any.whl": "c8b7997b64a9a1ddf98dc52ba2f608c7fb3aad5edae5ca6f62c64157d9de2d1d",
+    ".benchmarks/formation-20260927/dist-final/hyperethics-0.1.0.dev0.tar.gz": "ff36c25f969d1a77cdb2aff22fdfb61c61be3bc75414bf59bd396c6e0004002e"
+  },
+  "checks": {
+    "workspace_tests": 427,
+    "source_archive_tests": 427,
+    "skipped_tests": 0,
+    "ruff": "PASS",
+    "source_archive_required_files": 59,
+    "installed_wheel_examples": "PASS",
+    "final_wheel_runtime_bytes_equal_tested_wheel": true,
+    "lean_existing_translation": "PASS",
+    "lean_open_obligations": 40,
+    "git_diff_check": "PASS"
+  },
+  "logs": {
+    "attribution-green.log": "506d00ad956e6bb3122142147269b09e4c9489273a4ed0044c7af6b33a6f6327",
+    "attribution-red.log": "b9c266956d4cf6f508f71c3da22400d6e3a42e9e87ffbc1cdf44c05f2607bda3",
+    "baseline.log": "6b963ba6f169054aef89921b75be56fceaa0bedd6bc6e59afa6acd801f0752e6",
+    "build-after.log": "1438af45bd698daaf5312df88cd0110e8a7fae3b7a42b9b36b6782a5987e45f1",
+    "build-before.log": "9488102a33632edd99adebb0d7b4839023ce212afacb88dfc88166f6e95e0604",
+    "build-final.log": "6dc07df5332a8f94a8418ea212fb434104b96b31061e0322fdf89fd04c30a687",
+    "build-isolated-before.log": "2bcd59c6b8f0b0e708051d515539846b1cac7e34b718ade8e472072624f95df4",
+    "full-1.log": "c44e95e7f3bf74abcc61e4bf377d041c44bf6c71cd553da039b199ee52155618",
+    "full-2.log": "5b37f562459d00cc6b377bfda83f78b895891f879bc21ca86f59cb7a1e906a53",
+    "full-final.log": "ef7a268f914debbce3165f81f77036325f1853c876824d7e698c038fe3ee0250",
+    "green-1.log": "22690cbca2d222bae8db7e3829c08634b930cf63919d4d9fb1fdb003cae1c8c7",
+    "lean-audit.log": "3f2f237e3d01c2bbef651b5216e09b2c3928ec08b99ad11c3005d2d9b172fd17",
+    "packaging-red.log": "2623d3667711901b965c857d613bcec37af7a88ff545edca74cc87959146f76d",
+    "red.log": "72b6558e5e7d26253241d2826ff49a1330651b4535daf2e18bd35d89b6667032",
+    "reports-green.log": "2b919318ff9e8e4659003fd510b6779e4dc902c0267772cd9e458c89f9ee8e4e",
+    "reports-red.log": "15ad60bbe29f262281cdb0641163cd553bd9741d23839f0972b7568c9416cf35",
+    "sdist-tests.log": "485d43b136af1a9922be5e0476133c20b6dcc048adf0d5c20b092f98f1ad18a4"
+  },
+  "limits": [
+    "FRAME interpretation, not a new grounded layer",
+    "Evidence findings supplied, not independently verified",
+    "Net score, graded innocence, recovery and empirical causation remain open"
+  ],
+  "audit": {
+    "checkpoint": 5,
+    "last_audit_checkpoint": 4,
+    "actual_interval_draw": 6,
+    "next_due_checkpoint": 10
+  }
+}

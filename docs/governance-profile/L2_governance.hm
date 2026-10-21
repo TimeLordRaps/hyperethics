@@ -1,0 +1,466 @@
+-- L2_governance.hm
+-- Layer 2: Governance
+-- hyperethics | no-corrupting-power
+--
+-- Imports: L0_creation.hm (Realm, create, norm-inhabits, norm-returns, the exempt
+--          realm of d-archetypal-is-inexemptible, and nd-universal-immanence,
+--          which this layer pays for).
+-- Does not import L1_will.hm. Nothing here uses a will. A taker of a power is a
+-- quantifier over whoever would pay a stated outlay, not a prediction of what any
+-- bearer wants; that an L0 bearer has a will at all is the open L1 seam and is not
+-- touched here.
+--
+-- USER-DECLARED (Tyler Roost, 2026-10-11), the rule this layer exists to state:
+--   "Very important no power that is corrupting should be allowable in any formal
+--    governance system, this rule should allow us to formalize laws and things in
+--    hyperethics"
+-- and, in the same message, its reason:
+--   "Otherwise the system is self-toppling either from inside with shadow control
+--    or from outside with explicit or implicit control"
+--
+-- WHAT THIS LAYER IS. L0 records, as nd-universal-immanence, that it is NOT a
+-- theorem that every bearer inhabits what it creates, and says that a later layer
+-- wanting it must add it as an axiom and pay for it. This layer pays, for one kind
+-- of bearer: one that holds power. A power is create in the political realm. A
+-- CORRUPTING power is one whose holder escapes what it authors. Its root is the L0
+-- exempt realm: it authors what it does not dwell in. The rest are the ways a
+-- holder is not answerable for it in a governance system: the gate around it is
+-- cheap enough for a few parties to pass, it is kept for good, or it is held from
+-- outside. The rule is that a formal governance system has no such power and none
+-- of three defects of its own: rules with no owner, command it does not admit to,
+-- and a structure that pays for its own capture.
+--
+-- HOW "ALLOWABLE" IS READ. As membership, not permission. A structure with a
+-- corrupting power is not forbidden to exist; it is not a formal governance system.
+-- The rule is therefore not an article of the system that an article could repeal.
+-- It is the condition on being the system, and a law that repeals it is a
+-- successor that fails it (d-closure-under-enactment). L0 has no ought and this
+-- layer adds none; nd-good-from-immanence carries up unchanged
+-- (nd-good-from-admissibility).
+--
+-- WHY IT IS THE RULE. The declaration gives the reason: a structure outside the
+-- rule is self-toppling, from inside through shadow control, from outside through
+-- explicit or implicit control. This layer makes that reason precise in a finite
+-- model of capture (Section III) and then reports, clause by clause, what each
+-- clause does to the price of taking a system. The finding is bounded and is
+-- recorded as such: a corrupting clause opens a standing route and does not by
+-- itself topple (nd-every-corrupting-power-topples).
+--
+-- Layer boundary: no term from L3 or above appears in this file. Prices and stakes
+-- are attacker-side inputs supplied by whoever builds a model; they are not
+-- values, they rank no outcome, and no clause of the rule uses either except
+-- self-funding-capture, which compares them.
+--
+-- Status: FORM (the structure, the seven clauses and their independence, the
+--               derives, the refutations, all on finite systems);
+--         FRAME residuals documented, NOT discharged:
+--           - that a governance system is faithfully a finite structure of parties,
+--             powers, blocks and command (adequacy, open),
+--           - the capture model's assumptions (Section III),
+--           - the reading of L0 realms as parties holding one power each,
+--           - the meaning of "implicit control" (two readings implemented),
+--           - the descriptive-to-normative reading of the rule (L0's GC-5).
+--         Sections: I primitives, II opaque structure, III the rule and the
+--         capture model, IV derives, V non-derives (explicit), VI graduation.
+--
+-- Checked status: every derive and non-derive in this file is executable against
+-- finite governance systems, by `python -m hyperethics` and by the test suite.
+-- Model checking CONFIRMS nothing universally; a single countermodel REFUTES
+-- conclusively, where the countermodel itself obeys the rule. That asymmetry is
+-- carried in the return type (Verdict) exactly as at L0.
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: PRIMITIVES
+-- =============================================================================
+
+primitive Party :: Type
+    -- A holder, a checker or a bystander; inside the system or outside it.
+    -- Under the bridge a Party IS a Realm. Co-typing is kept where L0 needs it:
+    -- the holder of a power and everything the power reaches are the same type,
+    -- so dwelling in what one authors is statable.
+
+primitive Power :: Type
+    -- The ability to author a state of affairs others live in: create, held.
+    -- A Power is a held operation and not a second kind of bearer. A party may
+    -- hold several; L0's single create at each realm is the special case the
+    -- bridge reads (power create:b held by b).
+
+primitive Quantity :: Type
+    -- A nonnegative real or infinity. Arithmetic on it is metalanguage. Used only
+    -- for price, stake and term; no clause but self-funding-capture reads it as a
+    -- number.
+
+
+-- =============================================================================
+-- SECTION II: OPAQUE STRUCTURE
+-- What the rule reads. All are supplied by whoever builds a model.
+-- =============================================================================
+
+opaque holder :: Power -> Party
+    -- holder(p): the party that holds p.
+
+opaque reaches :: Power -> Party -> Norm
+    -- reaches(p, y): the exercise of p touches y. The reach of p is its creative
+    -- orbit in the L0 reading.
+
+opaque dwells :: Power -> Party -> Norm
+    -- dwells(p, y): holder(p) is bound by what p produces in y; norm-inhabits at
+    -- the holder. Always within the reach. OPEN (FRAME): as at L0, that dwelling
+    -- carries normative rather than descriptive force is declared, not derived.
+
+opaque blocks :: Power -> Power -> Norm
+    -- blocks(q, p): q can stop an exercise of p. A block that lands after an
+    -- irreversible exercise stops nothing and is not effective (see
+    -- effective-block). A check IS a power: q is a Power like any other and the
+    -- rule applies to it. This is norm-returns in the L0 reading: if y blocks
+    -- create:x then y returns to bear on x.
+
+opaque commands :: Party -> Party -> Norm
+    -- commands(x, y): y acts on x's instruction. Appointment, funding, kinship,
+    -- leverage; anything that makes the pair one root for the purposes of a gate.
+
+opaque declared :: Party -> Party -> Norm
+    -- declared(x, y): the system acknowledges that x commands y. Always within
+    -- commands. The gap between the two is shadow control.
+
+opaque outside :: Party -> Norm
+    -- outside(x): x is not a member of the system.
+
+opaque price :: Party -> Quantity
+    -- price(x): what an attacker pays to bring x under control. Infinity is
+    -- incorruptible. An attacker-side input, not a value.
+
+opaque stake :: Power -> Quantity
+    -- stake(p): what controlling p yields, once, to whoever controls it.
+
+opaque term :: Power -> Quantity
+    -- term(p): periods before the holder must hand p on. Unset is unbounded.
+
+opaque amends :: Power -> Norm
+    -- amends(p): p is the power that changes the rules.
+
+opaque collusion-bound :: Quantity
+    -- collusion-bound: how many parties the system claims to withstand colluding.
+    -- At least one.
+
+
+-- =============================================================================
+-- SECTION III: THE RULE, AND THE MODEL IT IS ARGUED IN
+-- =============================================================================
+
+-- DEFINITIONS (prose dialect, each executable in capture.py or corruption.py).
+--
+--   The closure of a set of parties is that set together with everyone reachable
+--   from it by commands. A root passes along everyone it commands.
+--   effective-block(q, p): blocks(q, p), and either p is reversible or q blocks
+--   before the exercise.
+--   gate(p): holder(p) together with the holder of every effective-block of p.
+--   gate-size(p): the fewest roots whose closure contains gate(p). Never more
+--   than the size of the gate, and at least one.
+--   independent-checker(q, p): effective-block(q, p), and holder(q) is not in the
+--   closure of holder(p).
+--
+--   The marks of a corrupting power p:
+--   exempt-reach(p)         some y with reaches(p, y) and not dwells(p, y)
+--   collusion-capturable(p) gate-size(p) is at most collusion-bound
+--   unbounded-term(p)       term(p) is unset, or exceeds the system's cap
+--   externally-held(p)      holder(p) is outside, or is in the closure of the
+--                           outside parties
+--
+--   The defects of the system:
+--   unowned-amendment       no power p has amends(p)
+--   undeclared-control      some commands(x, y) is not declared(x, y)
+--   self-funding-capture    some set of parties costs less than the stakes of the
+--                           powers its closure controls
+--
+-- CAUSES of collusion-capturable, reported but not clauses, because they follow
+-- from it: unchecked (nothing else blocks p), hollow-check (a blocker the holder
+-- commands), irreversible-without-ex-ante-check (the only blocks arrive too late),
+-- common-principal (one party commands the holder and a blocker alike), and
+-- too-few-checkers (none of those, and still not enough).
+--
+-- THE CAPTURE MODEL, with every assumption stated so it can be argued with:
+--   - Bringing a party under control costs its price, once.
+--   - A party under control does what its controller says, and so does everyone it
+--     commands, at no further cost.
+--   - A power is controlled when its holder and every effective blocker are.
+--   - Controlling a power yields its stake, once, as soon as it is controlled, and
+--     the attacker may spend it on further purchases.
+--   - The system is toppled when its amendment power is controlled.
+--   - Silent spread: a party that can pass a power's gate unaided, and whose
+--     exercise reaches parties its holder does not dwell among, comes to command
+--     them, because nothing it produces there returns to bind it or can be stopped.
+-- Three attackers are priced: an INSIDER (up to collusion-bound members), a BUYER
+-- (outsiders paying prices and keeping nothing the powers yield) and a FUNDED
+-- attacker (outsiders spending what each captured power yields as it comes).
+
+axiom ax-no-corrupting-power:
+    -- THE RULE. USER-DECLARED, adopted here and not derived.
+    -- No power in a formal governance system is corrupting, and the system as a
+    -- whole has none of the three defects.
+    -- Seven clauses. No redundancy: each fails in a finite system where the other
+    -- six hold (constitutions.INDEPENDENCE_SYSTEMS). Each records what its own
+    -- removal costs; a "without" line is a structural collapse note and not an
+    -- argument that the clause is true.
+    --
+    -- exempt-reach.
+    --   Without it: a holder authors realms it is not bound by, as L0's rival does,
+    --   and where one party can pass the gate it comes to command them (spread).
+    -- collusion-capturable.
+    --   Without it: collusion-bound parties or fewer pass a gate that looks closed.
+    --   This is where shadow control lives: a check on paper, a check the holder
+    --   commands, a block that arrives too late, one party behind holder and checker.
+    -- unbounded-term.
+    --   Without it: capture once, hold for good. The cost of keeping a power does
+    --   not grow with time.
+    -- externally-held.
+    --   Without it: a gate seat, or the command behind one, is held from outside.
+    --   Explicit control when open, implicit when not.
+    -- unowned-amendment.
+    --   Without it: the rules have no owner, there is no gate to topple and no one
+    --   to hold to account, and they belong to whoever takes the pen.
+    -- undeclared-control.
+    --   Without it: the system's account of itself omits the command that matters.
+    --   Nothing can then be read off its declarations (nd-declared-implies-actual).
+    -- self-funding-capture.
+    --   Without it: the structure pays to be taken. Nobody has to want control.
+    --
+    -- The rule binds the amendment power like any other: there is no apex of the
+    -- rule (d-rule-is-self-applying).
+    for-all p :: Power:
+        not exempt-reach(p) and not collusion-capturable(p)
+        and not unbounded-term(p) and not externally-held(p)
+    exists p :: Power where amends(p)
+    for-all x, y :: Party where commands(x, y):
+        declared(x, y)
+    not self-funding-capture
+
+
+-- =============================================================================
+-- SECTION IV: DERIVES
+-- What follows from the rule, or from the model. Each is executable.
+-- =============================================================================
+
+derive d-corruption-is-exemption:
+    -- The bridge. A corrupting power is the L0 exempt realm, read onto power.
+    -- Read each realm b as a party holding the power create:b, its creative orbit as
+    -- the reach, norm-inhabits(b, r) as dwelling, and norm-returns(y, x), y other
+    -- than x, as y blocking create:x.
+    -- step 1: exempt-reach(create:b) iff some realm in b's creative orbit is not
+    --         inhabited by b, which is exempt_realms(b) being nonempty.
+    -- step 2: by d-archetypal-is-inexemptible that is b not being archetypal.
+    -- step 3: create:b has no independent checker iff nothing other than b returns
+    --         to bear on b, which is exposure(b) being at most b.
+    -- CONCLUSION: the rule asks of every holder of power what L0 gave the archetype
+    -- by axiom: no exempt realm.
+    -- Status: FORM for the equivalences, checked on the seven canonical models and
+    --         on random models, and for the archetype's power having no exempt
+    --         reach in every model of the axioms on two realms.
+    --         FRAME for the reading itself.
+
+derive d-rule-pays-for-universal-immanence:
+    -- Obeying the rule gives nd-universal-immanence for the bridge's system.
+    -- step 1: obeying the rule means no create:b is exempt-reach.
+    -- step 2: so b inhabits every realm in its creative orbit.
+    -- step 3: create(b) is in that orbit.
+    -- CONCLUSION: every bearer inhabits what it creates. L0 refutes this as a
+    -- theorem; this layer adopts it, for bearers that hold power, as the price.
+    -- Exhaustive over the 1024 models of the four axioms on two realms: 512 have
+    -- universal immanence and 152 obey the rule. The converse fails: universal
+    -- immanence does not give the rule. None of L0's own models, minimal,
+    -- separating or orbit, obeys it.
+    -- Status: FORM in general by the three steps. The two-realm census is evidence
+    --         about two realms only and is not extended.
+
+derive d-rule-is-satisfiable-with-l0:
+    -- The rule and the four axioms are satisfiable together.
+    -- Witness: immanent_model, two realms creating each other, each dwelling in
+    -- both and returning to bear on both. It satisfies all four axioms and its
+    -- governance system obeys the rule.
+    -- Status: FORM (a finite witness; consistency at larger sizes is not claimed).
+
+derive d-no-apex:
+    -- The top of a formal governance system is a loop, not a point.
+    -- step 1: obeying the rule gives every power more than collusion-bound roots in
+    --         its gate, so no one root covers it, so it has an independent checker.
+    -- step 2: the powers are finitely many, and each is independently checked by a
+    --         power, which is itself a power and so is independently checked.
+    -- step 3: following "is checked by" never stops, so some power repeats: a loop.
+    -- step 4: consecutive powers on the loop have holders that are not under each
+    --         other, so are distinct; the loop has at least two holders.
+    -- CONCLUSION: there is no sovereign. The chain of checks closes on itself as the
+    -- creative orbit closes on a finite carrier, and for the same reason: a total
+    -- function on a finite set returns. Where L0 needed ax-archetype-self to close
+    -- the orbit at its source, here independence closes it: a loop of one holder
+    -- would be a sovereign checking itself.
+    -- Status: FORM. Checked on random systems, and every simple loop, not only the
+    --         one found, is checked to have two holders.
+
+derive d-resilience:
+    -- No coalition of at most collusion-bound parties controls any power.
+    -- A direct consequence of gate-size exceeding collusion-bound.
+    -- Status: FORM.
+
+derive d-no-silent-spread:
+    -- Control cannot grow unanswered under the rule.
+    -- step 1: spread needs a power with an exempt reach.
+    -- step 2: the rule has no power with one.
+    -- CONCLUSION: the grown command relation is the declared one.
+    -- Status: FORM. Spread is nonempty and compounds in systems that break the
+    --         rule (sovereign), and is empty beside a checked power even when its
+    --         reach is exempt.
+
+derive d-rule-is-self-applying:
+    -- The power that changes the rules is itself under the rules.
+    -- The quantifier of the axiom ranges over every Power. There is no exempt
+    -- power, so none that the rule does not reach, so no apex of the rule.
+    -- Status: FORM.
+
+derive d-closure-under-enactment:
+    -- A formal governance system stays one under any run of enacted laws.
+    -- A law is a change to a system. It is enacted when the system it would leave
+    -- obeys the rule (substance) and, where consent is stated, the parties the
+    -- amendment gate requires agreed (procedure, judged by the system as it
+    -- stood). Every enacted law therefore lands in a system that obeys the rule.
+    -- Not closed under arbitrary change: repealing the amendment power, withdrawing
+    -- a veto, or enacting a command over a checker each produce a system outside it.
+    -- Status: FORM. Checked on random laws over random systems built to obey the
+    --         rule, with the same laws applied unchecked as the control.
+
+derive d-hidden-command-bound:
+    -- One more command lowers any gate by at most one root.
+    -- A cover of size s in the larger relation gives a cover of size at most s + 1
+    -- in the smaller, by adding the commanded party as a root.
+    -- CONSEQUENCE: the shadow margin, the fewest roots in any gate less
+    -- collusion-bound less one, is how many hidden commands a system can absorb and
+    -- still obey the rule.
+    -- Status: FORM.
+
+derive d-capture-laws:
+    -- Two laws of the economics, both exact.
+    -- Reinvestment never hurts: the funded attacker's outlay is at most the
+    -- buyer's, because income only adds to what can be spent.
+    -- A pure check never lowers any outlay: a veto with no stake adds a party to a
+    -- gate and a harvest to nothing.
+    -- The outlay itself is the least initial budget over every order of purchases,
+    -- not an estimate, found by a bottleneck recurrence over purchased sets and
+    -- checked against every ordered sequence played out literally.
+    -- Status: FORM.
+
+
+-- =============================================================================
+-- SECTION V: NON-DERIVES
+-- Stated explicitly so that later layers cannot quietly assume them.
+-- Each is REFUTED by an executable countermodel, or NAMED as open.
+-- =============================================================================
+
+non-derive nd-admissible-implies-unbreakable:
+    -- NOT derivable: that a system obeying the rule cannot be toppled.
+    -- REFUTED conclusively. Countermodel REQUIRED and supplied: two-key obeys the
+    -- rule and an insider topples it for an outlay of 3. Every gate has a finite
+    -- price. The rule raises the price and removes the cheap routes; it does not
+    -- make the price infinite.
+
+non-derive nd-declared-implies-actual:
+    -- NOT derivable: that a system which obeys the rule on its own declarations
+    -- obeys it in fact.
+    -- REFUTED conclusively. Countermodel REQUIRED and supplied: shadow-court, whose
+    -- declared system is two-key in shape and obeys the rule, while the executive's
+    -- undeclared command over the court makes its gate one root. This is the shadow
+    -- route in one structure: nobody can read the rule off a system's account of
+    -- itself, so command that is never declared is the way in.
+
+non-derive nd-every-corrupting-power-topples:
+    -- NOT derivable: that a system outside the rule is cheaper to take, or taken.
+    -- REFUTED by finite countermodels, which are outside the rule because the claim
+    -- is about systems outside it. exempt-only has the same price as two-key on
+    -- every route (its gate has two roots, so nothing spreads); unbounded-term has
+    -- the same one-shot price and differs only in what keeping the power costs;
+    -- hidden-only differs not at all, since the hidden command touches no gate.
+    -- What the model supports is narrower than the declaration's "otherwise": a
+    -- gate one party can pass and a seat held from outside lower the price of
+    -- taking; an exempt reach does so beside a gate one party can pass; an
+    -- unbounded term lowers the price of keeping; undeclared command and
+    -- self-funding capture change what is seen and what pays. Each clause is a
+    -- standing route. None is by itself a fall.
+
+non-derive nd-checks-never-hurt:
+    -- NOT derivable: that adding a check never makes a system cheaper to take.
+    -- REFUTED by countermodel: lured-by-a-prize adds a check that carries a stake
+    -- of 100. It raises the buyer's price from 6 to 9 and lowers the funded
+    -- attacker's from 6 to 3, since taking the check pays for the rest. A check is
+    -- a power and a prize: an unchecked check is itself corrupting.
+    -- A check with no stake never hurts (d-capture-laws).
+
+non-derive nd-pairwise-profit-free-implies-bundle-profit-free:
+    -- NOT derivable: that no single power paying for itself means no set of parties
+    -- does.
+    -- REFUTED by countermodel: self-funding, where each of two powers costs 2 to take
+    -- and yields 1.8, and taking both costs 3, since the shared checker is bought
+    -- once, and yields 3.6. This is why self-funding-capture is a test of bundles.
+
+non-derive nd-disclosure-cures:
+    -- NOT derivable: that bringing hidden command into the open repairs a hollow
+    -- check.
+    -- Countermodel supplied: the disclosure law on shadow-court is refused. It
+    -- removes undeclared-control and leaves collusion-capturable, because a
+    -- checker the holder commands is hollow whether or not anyone is told.
+    -- Disclosure makes the failure visible; it does not end it.
+
+non-derive nd-good-from-admissibility:
+    -- NOT derivable: that a system obeying the rule is good, just, fair or
+    -- desirable, or that it does anything for anyone.
+    -- The rule is a membership condition on structure. It says nothing about who is
+    -- ruled well. No axiom here mentions a better-than relation, and a test holds
+    -- the layer's public names to that.
+
+open nd-adequacy-of-the-capture-model:
+    -- NAMED OPEN OBLIGATION, NOT DISCHARGED.
+    -- That parties with prices, powers with stakes, blocks and command, and an
+    -- attacker who buys, describe any actual institution is not established. The
+    -- numbers are inputs. The qualitative results, the clauses, no-apex and the
+    -- closure under enactment, do not depend on them; the outlays do.
+
+open nd-implicit-control:
+    -- NAMED OPEN OBLIGATION, NOT DISCHARGED.
+    -- Two readings of "implicit control" are implemented and both are reported:
+    -- command running outward in secret (Route.IMPLICIT), and a structure that
+    -- pays for its own capture (self-funding-capture). Which one is meant has not
+    -- been said, and they are different findings.
+
+
+-- =============================================================================
+-- SECTION VI: GRADUATION CRITERION
+-- What this layer must exhibit before a layer above it may build on it.
+-- =============================================================================
+
+graduation:
+    -- GC-0: the rule stated as a membership condition with no evaluative primitive.
+    --       DISCHARGED -- Sections I and II declare no good, ought, prefer, value,
+    --       harm or choose; a test holds the code to it.
+    -- GC-1: the rule pays for nd-universal-immanence rather than assuming it.
+    --       DISCHARGED -- d-rule-pays-for-universal-immanence, with L0's refutation
+    --       untouched and d-rule-is-satisfiable-with-l0.
+    -- GC-2: the clauses independent. DISCHARGED -- seven finite systems, each
+    --       failing exactly one clause.
+    -- GC-3: the declared reason made precise and checkable, with its limits.
+    --       DISCHARGED as a bounded model -- the capture model, three attackers,
+    --       three routes, and nd-every-corrupting-power-topples. NOT DISCHARGED as
+    --       the universal statement the declaration's "otherwise" can be read as.
+    -- GC-4: laws formalizable. DISCHARGED -- a law is a change judged by the system
+    --       it leaves; d-closure-under-enactment.
+    -- GC-5: L0's GC-5, the normative force of norm-inhabits, and with it the force
+    --       of the rule as a requirement on anyone. INHERITED, STILL OPEN. This
+    --       layer adopts the rule; it does not derive that anyone must.
+    -- GC-6: adequacy of the capture model for any actual institution.
+    --       NOT DISCHARGED -- nd-adequacy-of-the-capture-model.
+    -- GC-7: a kernel-checked theorem. NOT DISCHARGED -- the translator leaves
+    --       axioms and derives in this dialect untranslated.
+    -- GC-8: the meaning of implicit control. OPEN -- nd-implicit-control.
+    --
+    -- Five of nine discharged, one of them as a bounded model only. This layer does
+    -- not graduate as a theory of governance, and no claim of one is made anywhere
+    -- in this file. The open items are interpretive and about adequacy, not about
+    -- whether the derives follow.

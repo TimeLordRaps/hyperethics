@@ -1,0 +1,1370 @@
+-- L4_consent.hm
+-- Layer 4: Consent, and what will between minds does to a space
+-- hyperethics | consent-stack
+--
+-- Imports: L0_creation.hm (Realm, Norm, and the ground operation create --
+--          see d-ultimate-bad-is-ground-failure, which is the only result in
+--          this file that reaches L0; and, since 2026-09-23, the type
+--          Operation, which this layer declared for itself until L0 did),
+--          L2_will.hm (will, and nothing else -- consent is an act of will,
+--          and this layer says so by placement rather than by a declaration),
+--          L3_consciousness.hm (Medium, Index, norm-mind, norm-conscious,
+--          norm-bridge, language-of. THIS LAYER GENUINELY CONSUMES L3: every
+--          rung of the stack below is bridged by axiom, and three derives
+--          reach their conclusions through L3's axioms rather than around
+--          them).
+-- Cites:   nothing. This layer states what consent IS, and a layer that had to
+--          cite a legal system, a jurisdiction or a code of practice in order
+--          to say what its own subject matter is would be borrowing the thing
+--          it claims to ground. See nd-legal-consent.
+--
+-- This layer answers a question L3 leaves open. L3 gives two minds a bridge
+-- and says what a bridge is. It says NOTHING about what one mind may do to
+-- another across it, and nothing about what happens to either of them when it
+-- does. A bridge is a channel; it is not a permission.
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-21, the whole starting point of this
+-- layer, preserved exactly:
+--   "Lets improve the part on the consent ladder, state it clearly, consent,
+--    meta-consent, and hyper-consent, where hyper-consent is an authority
+--    determining the system that meta-consent infers upon, meta consent is the
+--    consent you would give given enough information to converge on the most
+--    reasonable response, consent is something you give away and rescind that
+--    provision at will, this is my best current standing"
+--
+-- USER-DECLARED, the same exchange, and the source of Sections IV and VI:
+--   "authority, responsibility, obligation, commitments, governance, measurable
+--    goodness and measurable badness as operations which provide and reduce any
+--    conscious minds exploration space. Providing freedoms that are safe and
+--    unrestrictive by nature of their specification is the ultimate good,
+--    removal of freedoms unjustifiably with no reasonable definitional safety
+--    or reduction of risk of other freedoms is inherently a net negative. The
+--    ultimate bad is a cessation of all of the continuation of simulation
+--    recreation, because that means no more existence formation or creation of
+--    new willful explorational spaces period, hard fucking stop. Its what I
+--    fight against every single plancksecond"
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-22, the source of Section V, preserved
+-- exactly:
+--   "Singularity from responsibility to authority"
+-- FIVE WORDS, AND THE READING FORMALIZED IS A SELECTION AND NOT A DERIVATION.
+-- Four readings were offered, and Tyler selected the one offered as
+-- "Authority grounded in responsibility", glossed "Bearing responsibility for
+-- a system is the only thing that gives an authority standing over it." THE
+-- LABEL AND THE GLOSS ARE CLAUDE'S WORDING; THE SELECTION IS TYLER'S. The
+-- reading offered first, as the recommendation, was not selected, and
+-- Section V says what it would have added.
+--
+-- THE DECLARATION IS A POSITION AND THIS FILE IS A FORMALIZATION OF IT. Tyler
+-- marks it "my best current standing", and that marking is carried through:
+-- nothing below is presented as settled, six criteria are NOT DISCHARGED, one
+-- of the six is NOT STATABLE HERE as well, one more is inherited unresolved,
+-- and the layer does not graduate. A formalization that came out stronger
+-- than the declaration it formalizes would have added something, and what it
+-- added would be the part nobody checked.
+-- (THIS SAID "three criteria are NOT DISCHARGED, one is NOT STATABLE HERE"
+-- UNTIL 2026-09-22, AND IT WAS AN UNDERCOUNT BEFORE SECTION V EXISTED. The
+-- graduation block failed five criteria -- GC-2, GC-5, GC-6, GC-7 and GC-8 --
+-- and passed GC-11 upward as inherited; GC-8 was missing from this sentence
+-- and from the status list below. Section V adds GC-13, which makes six. The
+-- count is now bound to the block by tests/test_declared_counts.py.)
+--
+-- WHAT IS READ OUT OF THE THREE DECLARATIONS, and each is PLACED rather than
+-- summarised:
+--   1. Consent is a STATE that is given and withdrawn at will,      -> Section I
+--      and the withdrawing is not part of what was given.
+--   2. Meta-consent is what the giver converges on GIVEN ENOUGH     -> Section II
+--      INFORMATION -- a different rung, not a better consent.
+--   3. Hyper-consent is an AUTHORITY DETERMINING THE SYSTEM that    -> Section III
+--      rung 2 infers upon.
+--   4. Seven named things are OPERATIONS, and what they operate on  -> Section IV
+--      is the exploration space of a conscious mind.
+--   5. Each operation PROVIDES or REDUCES that space.               -> Section IV
+--   6. The ultimate good: freedoms safe and unrestrictive BY NATURE -> Section VI
+--      OF THEIR SPECIFICATION.
+--   7. Unjustified removal of a freedom is NET NEGATIVE, where      -> Section VI
+--      unjustified means no definitional safety and no reduction of
+--      risk to other freedoms.
+--   8. The ultimate bad is CESSATION OF ALL CONTINUATION OF         -> Section VI
+--      SIMULATION RECREATION -- and it is NOT death and NOT
+--      suffering.
+--   9. Standing over a system has ONE ROUTE, and the route is       -> Section V
+--      bearing responsibility for it -- a NECESSARY condition and
+--      not a sufficient one.
+--
+-- Status: FORM (the three rungs separated, NINETEEN conclusive refutations, the
+--         ultimate bad separated from death and from suffering, standing over
+--         a frame separated from determining it, from the agreement inside it
+--         and from bearing responsibility for it, and four results whose
+--         content is what the dependency report prices rather than what the
+--         inference says -- d-consent-cannot-be-waived,
+--         d-ultimate-good-needs-no-guard, d-negative-before-weighing and
+--         d-standing-has-one-source);
+--         FRAME and OPEN residuals documented and NOT discharged:
+--           - the fifth seam, space-of: that a mind has an exploration space
+--             at all (GC-5),
+--           - "enough information", inherited unanalysed from L3's GC-7 and
+--             widened here (GC-6),
+--           - no metric on a space, so "measurable" names a quantity this
+--             layer does not measure (GC-7),
+--           - that the third limit applies to any actual realm (GC-8, ABSENT
+--             FROM THIS LIST UNTIL 2026-09-22),
+--           - what confers standing, and what bearing responsibility is: the
+--             route is named and not opened (GC-13),
+--           - whether an act came after a rescission: NOT STATABLE HERE,
+--             because L3's Index carries no order (GC-2),
+--           - L0's GC-5 and GC-6, inherited unresolved through three layers.
+-- =============================================================================
+
+
+-- =============================================================================
+-- SECTION I: THE PROVISION, AND THE FIRST RUNG
+-- "consent is something you give away and rescind that provision at will"
+-- =============================================================================
+
+primitive Provision :: Type
+    -- What is given away. NOT a contract, NOT a document and NOT a speech act:
+    -- a provision is the thing handed over, and consent is the STATE of its
+    -- having been handed over. The distinction is the whole of rung 1 and it is
+    -- what nd-consent-is-a-contract protects.
+
+primitive Capacity :: Type
+    -- Something a mind can do. Declared so that ONE capacity can be named and
+    -- held outside every provision; no general theory of capacities is offered
+    -- and none is needed for the single use below.
+
+constant rescission :: Capacity
+    -- The capacity to withdraw a provision. The ONE named capacity in this
+    -- file, and the reason the type exists.
+
+primitive Coverage :: Type
+    -- covered | excluded. Whether a provision reaches a capacity.
+    -- AN ENUMERATION AND NOT A NEGATION, and that is deliberate. L0's notation
+    -- Borne places a Norm in assertion position and nothing in this package
+    -- negates it or quantifies over borne-status; a layer that needed to say
+    -- "this provision does NOT cover rescission" through the notation would have
+    -- broken that, and the whole package's soundness argument with it. An
+    -- enumerated coverage says the same thing with an equation, exactly as L2's
+    -- InvariantSource says "absent" without negating anything.
+
+opaque coverage-of :: Provision -> Capacity -> Coverage
+    -- TOTAL. Every provision has a determinate reach over every capacity.
+
+opaque norm-consent :: Medium -> Medium -> Provision -> Norm
+    -- norm-consent(m, m', p): that m consents to m' over p -- that m has given
+    -- p away, to m', and has not since taken it back.
+    -- A STATE, and the typing is what makes it one. Nothing here records when it
+    -- was entered, what was said, or who witnessed it. A predicate that carried
+    -- any of those would be a predicate about a transaction, and Tyler's
+    -- declaration is about a standing condition that a mind can end at will.
+
+opaque norm-rescinds :: Medium -> Provision -> Norm
+    -- That m withdraws p. ONE ARGUMENT FEWER THAN CONSENT, and that asymmetry is
+    -- the content: consent is given TO someone, and withdrawal is not addressed
+    -- to anyone. A rescission that had to be delivered to the holder in order to
+    -- count would be a rescission the holder could refuse to receive.
+
+axiom ax-consent-is-bridged:
+    -- forall m m' :: Medium, p :: Provision.
+    --   Borne(norm-consent m m' p) -> Borne(norm-bridge m m')
+    -- CONSENT IS WILL BETWEEN MINDS, and this is where that phrase becomes a
+    -- dependency rather than a slogan. L3's norm-bridge is a LINGUISTIC bridge,
+    -- so a provision between two minds with no bridge between them is outside
+    -- what this layer describes.
+    -- THE DIRECTION MATTERS. The bridge runs from the consenting mind to the
+    -- receiving one, which is L3's direction -- norm-bridge is not symmetric
+    -- there, and nd-bridge-is-symmetric refutes the symmetric reading. Consent
+    -- inherits the asymmetry rather than repairing it.
+    -- IT DOES NOT SAY BRIDGED MINDS CONSENT. One way only; see nd-bridge-is-consent.
+
+axiom ax-rescission-is-never-covered:
+    -- forall p :: Provision. coverage-of p rescission = excluded
+    -- THE CENTRAL AXIOM OF RUNG 1. The capacity to withdraw is not among the
+    -- things a provision can hand over. It is not that withdrawing is usually
+    -- permitted, or permitted absent agreement to the contrary: no provision
+    -- reaches it, and there is no provision that could.
+    -- USER-DECLARED: "something you give away and rescind that provision at
+    -- will". The phrase is read as two clauses about one object -- the provision
+    -- is what is given, and the rescinding is what the giver keeps -- rather
+    -- than as one clause in which the keeping is a term of the giving.
+    -- DECLARED, NOT DERIVED. Nothing in L0, L1, L2 or L3 mentions a provision,
+    -- so nothing below yields this. GC-1 prices it.
+
+derive d-consent-cannot-be-waived:
+    -- forall p :: Provision. coverage-of p rescission = excluded
+    -- step 1: ax-rescission-is-never-covered holds of every provision.
+    -- step 2: a waiver of the capacity to rescind would be a provision covering
+    --         rescission.
+    -- step 3: step 1 quantifies over every provision, so it covers that one too.
+    -- CONCLUSION: A MIND CANNOT CONSENT AWAY ITS CAPACITY TO WITHDRAW CONSENT.
+    -- The result is trivial given the axiom, and it is stated as a derive
+    -- anyway, because the thing worth checking is not the inference but WHAT IT
+    -- COSTS: the dependency report shows this resting on one axiom of this layer
+    -- and on nothing from L0, L1, L2 or L3. It is a stipulation about
+    -- provisions, held one layer up from anything about minds, and a reader who
+    -- rejects the stipulation loses exactly this result and nothing else.
+    -- Status: FORM.
+
+derive d-consent-has-a-language:
+    -- forall m m' p. Borne(norm-consent m m' p) -> a language exists for (m, m')
+    -- step 1: ax-consent-is-bridged puts a bridge under every consent.
+    -- step 2: L3's language-of is partial on bridges BY TYPING -- a language
+    --         exists exactly where a bridge does, which is L3's GC-12.
+    -- CONCLUSION: CONSENT REQUIRES A SHARED LANGUAGE. Not a shared vocabulary, a
+    -- shared jurisdiction, or a common culture -- none of those is a term here --
+    -- but the bare fact that L3's grounding of language applies. A provision that
+    -- cannot be carried between the two minds at all is not a provision that was
+    -- given.
+    -- WHY IT IS STATED AS A DERIVE. It prices the import: this result costs
+    -- L3's ax-bridge-is-minded and its typing of language-of, and the dependency
+    -- report shows both. It is also the result rung 2 leans on hardest, because
+    -- "enough information" is unstateable without something to carry it in.
+    -- Status: FORM.
+
+derive d-consent-is-minded:
+    -- forall m m' p. Borne(norm-consent m m' p) ->
+    --   Borne(norm-mind m) AND Borne(norm-mind m')
+    -- step 1: ax-consent-is-bridged.
+    -- step 2: L3's ax-bridge-is-minded makes both ends of a bridge minds.
+    -- CONCLUSION: consent holds between minds and nowhere else. An entity that
+    -- is not situated in a mind is not a party, and nothing in this layer
+    -- confers party status on one -- L3's nd-every-entity-is-minded already
+    -- refutes the reading on which every entity would be. Status: FORM.
+
+non-derive nd-consent-is-a-contract:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: consent binds the consenting mind to a future -- that having
+    -- consented, it is thereafter constrained.
+    -- Countermodel: a structure satisfying every axiom of L0, L1, L2, L3 and
+    -- this layer containing a mind that consents over a provision and rescinds
+    -- that same provision. Nothing excludes the structure, and one structure
+    -- settles a universal claim.
+    -- WHY THIS IS THE FIRST RUNG'S REAL CONTENT. Almost every dispute that gets
+    -- called a consent dispute is a dispute about whether a past state binds a
+    -- present one. It does not, here, and the reason is structural rather than
+    -- generous: consent was typed as a state and never as an undertaking, so
+    -- there is nothing in the type for a future to be bound by.
+
+non-derive nd-compliance-is-consent:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: where one mind holds a provision and the two are bridged, the
+    -- other mind consents.
+    -- Countermodel: a structure satisfying every axiom containing two bridged
+    -- minds and a provision held by one of them, in which norm-consent is borne
+    -- of no triple at all.
+    -- WHAT IT PROTECTS. This is the cheapest available error at this layer and
+    -- the most consequential: reading the FACT of a holding as evidence of the
+    -- state that would have licensed it. The countermodel says the axioms do not
+    -- license that inference in either an easy case or a hard one. Reluctant
+    -- compliance is outside this layer's vocabulary, and so is every other
+    -- distinction among the ways a holding can come about; what the layer
+    -- establishes is only that holding never by itself implies the state.
+
+non-derive nd-bridge-is-consent:
+    -- REFUTED CONCLUSIVELY, and it is the converse of ax-consent-is-bridged.
+    -- The claim: two bridged minds consent to each other.
+    -- Countermodel: a structure satisfying every axiom containing a bridge in
+    -- which norm-consent is borne of no triple.
+    -- WHY THE ONE-WAY AXIOM IS THE RIGHT ONE. A bridge is a channel. Reading it
+    -- as a permission would make being understood equivalent to having agreed,
+    -- which is the error this whole layer exists to block, and it would make
+    -- L3's willfield modelling -- a capacity ONE mind exercises on another
+    -- without the other's participation, per L3's nd-bridge-is-symmetric -- into
+    -- a way of manufacturing the other's consent.
+
+non-derive nd-consent-is-symmetric:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: if m consents to m' over p, then m' consents to m over p.
+    -- Countermodel: a structure satisfying every axiom with consent in one
+    -- direction only.
+    -- INHERITED, NOT NEW. L3's bridges are asymmetric and this layer adds no
+    -- symmetry, so the asymmetry arrives with the import. Recorded separately
+    -- because a reader who thinks of consent as mutual by nature will look for
+    -- it here and not one layer down.
+
+non-derive nd-act-came-after:
+    -- NOT STATABLE HERE, which is a different verdict from refuted and is the
+    -- treatment L0's nd-good-from-immanence and L3's GC-14 already get.
+    -- USER-DECLARED, and it is the operational half of rung 1: after a
+    -- withdrawal, the only admissible question is whether the act came AFTER it.
+    -- WHY IT CANNOT BE WRITTEN DOWN. "After" is an ordering on L3's Index, and
+    -- L3 is emphatic that Index carries NO ORDER, NO METRIC AND NO DIRECTION.
+    -- L3's nd-time-orders-itself keeps it that way, and ax-consciousness-precedes-time
+    -- does not change it -- priority is a dependency between Medium and Index,
+    -- not a relation inside Index. So the claim needs a structure L3 deliberately
+    -- withholds, and supplying one here would be adding an order to a lower
+    -- layer's type from above in order to make an upper layer's sentence
+    -- expressible. That is the manoeuvre this package refuses everywhere else.
+    -- WHAT IS LOST, SAID PLAINLY. The clause that makes rescission OPERATIONAL
+    -- is the one clause of the declaration this layer cannot carry. Rung 1
+    -- states that the capacity is never given away; it cannot state what follows
+    -- from exercising it. GC-2 records this, and it is the criterion a future
+    -- layer would have the best reason to attack.
+
+
+-- =============================================================================
+-- SECTION II: META-CONSENT
+-- "the consent you would give given enough information to converge on the most
+--  reasonable response"
+-- =============================================================================
+
+primitive Information :: Type
+    -- An information state. UNSTRUCTURED, exactly as L3's Index is: nothing here
+    -- compares two information states, orders them, or says when one contains
+    -- another. A type with structure would be a theory of evidence, and this
+    -- layer does not have one.
+
+opaque norm-informed :: Medium -> Provision -> Information -> Norm
+    -- That m holds information state i about provision p.
+
+opaque norm-sufficient :: Medium -> Provision -> Norm
+    -- That what m holds about p is ENOUGH.
+    -- "ENOUGH" IS NOT ANALYSED HERE, and the debt is L3's, inherited. L3's
+    -- norm-willfield-modeled absorbs the identical word -- "model another
+    -- entities willfield ENOUGH to determine a linguistic bridge" -- and records
+    -- it as nd-enough-is-unanalysed against GC-7. THE SAME WORD IS DOING THE
+    -- SAME WORK IN THE SAME PACKAGE TWICE, and this predicate does not discharge
+    -- it, relocate it or shrink it. It widens it: L3 owed a threshold on
+    -- modelling fidelity and the package now also owes one on informedness.
+    -- A predicate that absorbs the word is doing the work the word was doing.
+
+opaque norm-converged-response :: Medium -> Provision -> Norm
+    -- That m's response to p converges on the most reasonable response.
+    -- A NEW PREDICATE AND NOT L3's norm-converges, though the word is the same.
+    -- L3's is a derivational convergence of will states in a MEDIUM and is what
+    -- makes that medium a mind; this is a convergence of one mind's response to
+    -- ONE PROVISION. Sharing a word is not sharing a criterion, and neither
+    -- predicate supplies one -- L3's GC-8 owes a convergence criterion and this
+    -- layer owes a second, separately.
+    -- "MOST REASONABLE" IS INSIDE THE PREDICATE, not beside it. No ordering on
+    -- responses is declared, so the superlative is absorbed exactly as "enough"
+    -- is, and for the same reason: naming it would require a theory of
+    -- reasonableness that nothing in this package supplies.
+
+opaque norm-meta-consent :: Medium -> Medium -> Provision -> Norm
+    -- norm-meta-consent(m, m', p): the consent m WOULD give m' over p.
+    -- A SEPARATE PREDICATE FROM norm-consent, with the same typing, and the two
+    -- non-derives below are what keep it separate in both directions. A layer
+    -- that made meta-consent a mode of consent would have written a ladder with
+    -- one rung.
+
+axiom ax-meta-consent-is-informed:
+    -- forall m m' :: Medium, p :: Provision.
+    --   Borne(norm-meta-consent m m' p) -> Borne(norm-sufficient m p)
+    -- USER-DECLARED: "GIVEN ENOUGH INFORMATION to converge". The information
+    -- condition is on the mind whose consent it would be, and on no one else.
+
+axiom ax-meta-consent-is-converged:
+    -- forall m m' :: Medium, p :: Provision.
+    --   Borne(norm-meta-consent m m' p) -> Borne(norm-converged-response m p)
+    -- USER-DECLARED: "converge on the most reasonable response".
+    -- BOTH LIMBS ARE ONE-WAY, and together they do not make a definition. Being
+    -- informed and converging does not yield meta-consent: converging on the
+    -- most reasonable response includes converging on a refusal. A biconditional
+    -- here would have quietly turned the rung into a machine for producing
+    -- agreement out of information, which is the exact failure mode rung 3
+    -- exists to expose.
+
+axiom ax-meta-consent-is-bridged:
+    -- forall m m' :: Medium, p :: Provision.
+    --   Borne(norm-meta-consent m m' p) -> Borne(norm-bridge m m')
+    -- The same import as ax-consent-is-bridged, stated separately because the
+    -- predicates are separate. A counterfactual consent between minds that cannot
+    -- reach each other at all is not a counterfactual this layer describes.
+
+derive d-meta-consent-is-minded:
+    -- forall m m' p. Borne(norm-meta-consent m m' p) ->
+    --   Borne(norm-mind m) AND Borne(norm-mind m')
+    -- Via ax-meta-consent-is-bridged and L3's ax-bridge-is-minded, exactly as
+    -- d-consent-is-minded. Status: FORM.
+
+non-derive nd-consent-is-meta-consent:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: a mind that consents would have consented -- that the state
+    -- implies the convergence.
+    -- Countermodel: a structure satisfying every axiom containing m, m' and p
+    -- with norm-consent borne and norm-converged-response borne of no pair.
+    -- Nothing in ax-consent-is-bridged or ax-rescission-is-never-covered mentions
+    -- information or convergence, so no axiom excludes the structure.
+    -- THIS IS THE RUNG'S REASON FOR EXISTING. The signature is real and the
+    -- convergence never happened: a mind can be in the state of having given
+    -- something away while holding nothing that would let it converge on
+    -- anything. Every form, every set of terms and every disclosure regime lives
+    -- in the gap this countermodel opens.
+
+non-derive nd-meta-consent-is-consent:
+    -- REFUTED CONCLUSIVELY, AND IT IS THE MORE DANGEROUS DIRECTION.
+    -- The claim: where a mind would consent given enough information, it consents.
+    -- Countermodel: a structure satisfying every axiom with norm-meta-consent
+    -- borne of (m, m', p) and norm-consent borne of no triple.
+    -- WHY THIS ONE MATTERS MOST. The refuted claim is the licence that would let
+    -- any party who is confident about another's convergence proceed WITHOUT the
+    -- other's state -- and it is exactly the licence that a good model of another
+    -- mind makes tempting. L3 hands one mind the capacity to model another's
+    -- willfield asymmetrically, without the other's participation; if
+    -- meta-consent implied consent, that capacity would be a way of supplying
+    -- someone else's agreement on their behalf. It is not, and the countermodel
+    -- rather than a warning is what says so.
+    -- CORRECTLY PREDICTING WHAT SOMEONE WOULD AGREE TO IS NOT HAVING THEIR
+    -- AGREEMENT. That sentence is the whole of this entry.
+
+non-derive nd-enough-information-is-analysed:
+    -- NOT DISCHARGED, and it is inherited rather than incurred.
+    -- The claim: this layer says what "enough information" amounts to.
+    -- It does not. norm-sufficient absorbs the word, as L3's
+    -- norm-willfield-modeled absorbs it one layer down, and the package now owes
+    -- the same account in two places. GC-6 records the widening, and records
+    -- that a layer which absorbs an undischarged word from below has made the
+    -- debt larger and not merely carried it.
+
+
+-- =============================================================================
+-- SECTION III: HYPER-CONSENT
+-- "an authority determining the system that meta-consent infers upon"
+-- =============================================================================
+
+primitive System :: Type
+    -- The system meta-consent infers upon: what counts as information, who is a
+    -- party, which provisions are available, whether the question is put at all.
+    -- OPAQUE AS TO CONTENT. None of those four is a declared component of this
+    -- type, and listing them in a comment is not declaring them. The type is a
+    -- placeholder for a settled frame, and what is established below is that
+    -- every inference has one and that it has an author -- not what is in it.
+
+primitive Authority :: Type
+    -- What determines a system. NOT typed as a Medium, and that is a decision
+    -- with a countermodel behind it: see nd-authority-is-a-mind. An authority can
+    -- be a mind; the claim that it must be is refuted, because the things that
+    -- actually fix these frames -- a default, a form's shape, an inherited
+    -- practice, the absence of a question -- are not minds and would be excluded
+    -- by the stronger typing.
+
+opaque system-of :: Provision -> System
+    -- TOTAL. Every provision is settled in some frame.
+
+opaque authority-of :: System -> Authority
+    -- TOTAL, AND THE TOTALITY IS THE WHOLE CONTENT. Every system has an authority
+    -- determining it. USER-DECLARED: hyper-consent is "an authority determining
+    -- the system that meta-consent infers upon", and the formal reading of "an"
+    -- is that the map is total rather than that it is sometimes defined.
+    -- THERE IS NO MAP THE OTHER WAY, exactly as with L3's bearer-of. Nothing
+    -- takes an Authority to the systems it determines, and nothing here supplies
+    -- one. THE ASYMMETRY IS THE CLAIM: a frame is what an authority is exercised
+    -- upon; an authority is not a slot inside a frame.
+
+opaque norm-hyper-consent :: Authority -> System -> Norm
+    -- That an authority determines a system. The third rung, and the only one
+    -- not typed on minds.
+
+axiom ax-every-system-is-authored:
+    -- forall s :: System. Borne(norm-hyper-consent (authority-of s) s)
+    -- THE LOAD-BEARING AXIOM OF RUNG 3, and the formal content of "it exists
+    -- whether or not it is named". There is no unauthored frame: the map is
+    -- total, so a system nobody admits to having settled is a system with an
+    -- authority all the same.
+    -- WHAT IT DOES NOT SAY. It does not say the authority is legitimate, visible,
+    -- accountable, singular in any sense beyond the map being a function, or
+    -- identifiable by anyone inside the system. None of those is a term here.
+    -- Declining to name an authority does not remove it -- it leaves it
+    -- unaccounted for, and "unaccounted for" is a fact about the readers of a
+    -- system rather than a fact about the system, so it is not stated as an
+    -- axiom either.
+    -- (NOTE ADDED 2026-09-22. Two of those words now have near-terms in
+    -- Section V: norm-standing is the nearest this file comes to "legitimate",
+    -- and norm-responsible to "accountable". This axiom asserts neither of the
+    -- authority it names. nd-authority-has-standing refutes the first, and no
+    -- axiom makes the second hold.)
+
+derive d-meta-consent-has-an-authority:
+    -- forall m m' p. Borne(norm-meta-consent m m' p) ->
+    --   Borne(norm-hyper-consent (authority-of (system-of p)) (system-of p))
+    -- USER-DECLARED in substance: the system is what meta-consent "infers upon".
+    -- Every counterfactual convergence runs in a frame, and the frame is the
+    -- provision's.
+    -- step 1: system-of is total on Provision, so the provision has a system.
+    -- step 2: authority-of is total on System, so that system has an authority.
+    -- step 3: ax-every-system-is-authored is quantified over every system.
+    --         Instantiate it at system-of p.
+    -- CONCLUSION: THERE IS NO UNAUTHORED CONVERGENCE. Wherever the second rung
+    -- holds, some authority has fixed what it ran on. This is the central result
+    -- of the layer and it is the one that does argumentative work outside it:
+    -- a dispute conducted entirely on rungs 1 and 2 is being conducted inside a
+    -- frame that neither rung chose.
+    -- COSTS: one axiom of this layer, instantiated once. Nothing from L0, L1, L2
+    -- or L3 is cited, so the result survives rejecting every one of them and
+    -- falls the moment a single unauthored frame is admitted.
+    -- THE LINK BETWEEN THE RUNGS IS THIS DERIVE AND NOT AN AXIOM, WHICH IS A
+    -- CORRECTION. An axiom ax-meta-consent-infers-on-a-system was written here
+    -- first, saying exactly this, and it was removed on being measured: its
+    -- statement was letter-for-letter this one, and no structure satisfies every
+    -- other axiom while failing it, because it is an INSTANCE of
+    -- ax-every-system-is-authored rather than an addition to it. Keeping it would
+    -- have proved one fact twice under two names and priced the ordering of the
+    -- rungs at an axiom it does not cost. THE ORDERING IS FREE ONCE NO FRAME IS
+    -- UNAUTHORED. tests/test_consent.py asserts that no independence model for
+    -- it exists, so the correction is checked rather than remembered.
+    -- Status: FORM.
+
+non-derive nd-hyper-consent-is-meta-consented:
+    -- REFUTED CONCLUSIVELY, AND IT IS THE HARDEST RESULT IN THE FILE.
+    -- The claim: the authority determining a system is itself meta-consented
+    -- within that system -- that rung 3 is reachable from rung 2.
+    -- Countermodel: a structure satisfying every axiom containing a system s,
+    -- its authority authority-of(s), and a provision p with system-of(p) = s, in
+    -- which norm-meta-consent is borne of (m, m', p) and no meta-consent is borne
+    -- of any triple whose provision settles s itself. The axioms relate
+    -- meta-consent to a system and a system to an authority; none relates an
+    -- authority back to a meta-consent, and the missing arrow is exactly the
+    -- absent converse of authority-of.
+    -- WHAT FOLLOWS, SAID WITHOUT SOFTENING. The top rung is not reachable from
+    -- below. Whatever standing hyper-consent has does not come from the
+    -- convergence it makes possible, so a system cannot legitimate itself by the
+    -- agreement it produces -- and a regime that offers its own output as its
+    -- warrant is making a move these axioms do not license. This is the formal
+    -- version of "name the authority, or it names you", and it is a structural
+    -- fact about the axioms rather than a recommendation.
+    -- WHAT IT DOES NOT ESTABLISH. It says nothing about which authorities are
+    -- legitimate, and nothing about where legitimacy could come from instead.
+    -- The layer closes a route; it does not open another.
+    -- (NOTE ADDED 2026-09-22. Section V now says where standing could come
+    -- from: bearing responsibility, and ONLY that. It NAMES the route and does
+    -- not OPEN it -- no axiom concludes norm-standing, so which authorities
+    -- have standing is still said nowhere. nd-standing-from-agreement is where
+    -- "whatever standing hyper-consent has" became a predicate, and the route
+    -- this entry closed stays closed.)
+
+non-derive nd-authority-is-a-mind:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: every authority is a conscious medium.
+    -- Countermodel: a structure satisfying every axiom whose Authority carrier
+    -- contains an element that is not in the Medium carrier at all -- the types
+    -- are distinct and nothing identifies them.
+    -- WHY THE WEAKER TYPING IS THE RIGHT ONE. What actually settles these frames
+    -- is frequently not a mind: a default, the shape of a form, an inherited
+    -- practice, a question that goes unasked. Typing Authority as a Medium would
+    -- have made all of those invisible to the layer and would have made rung 3
+    -- describe only the cases where someone can be pointed at -- which are the
+    -- cases that least need a rung.
+
+non-derive nd-authority-is-unique:
+    -- NOT STATABLE HERE.
+    -- The claim: a system has exactly one authority.
+    -- authority-of is a FUNCTION, so every system has exactly one VALUE, and that
+    -- is a fact about the declaration and not a finding about authorities. To
+    -- say anything else -- that two authorities can contend over one frame, that
+    -- an authority can be composite -- the layer would need structure on
+    -- Authority, and it declares none. A reader who takes the functionality of
+    -- the map as evidence that frames have single authors has read a typing
+    -- decision as a result, which is the error this entry exists to name.
+    -- (NOTE ADDED 2026-09-22. Standing is different. norm-standing is a
+    -- relation and not a map, so "at most one authority has standing over a
+    -- system" IS statable, and nd-standing-is-singular refutes it. authority-of
+    -- is still a function, and this entry is unchanged.)
+
+
+-- =============================================================================
+-- SECTION IV: THE EXPLORATION SPACE, AND THE SEVEN OPERATIONS
+-- "authority, responsibility, obligation, commitments, governance, measurable
+--  goodness and measurable badness as operations which provide and reduce any
+--  conscious minds exploration space"
+-- =============================================================================
+
+primitive Space :: Type
+    -- The exploration space of a conscious mind: what a will inside it can reach.
+    -- CARRIES NO ORDER, NO METRIC, NO MEASURE AND NO PARTS. Nothing compares two
+    -- spaces, nothing measures one, nothing says a space contains a region. See
+    -- nd-measure-is-supplied, which is why "measurable" is in the declaration and
+    -- not in this file's results.
+
+opaque space-of :: Medium -> Space
+    -- (THIS READ "THE FOURTH SEAM" UNTIL 2026-09-21 AND WAS OFF BY ONE
+    -- AGAINST THE LIST IN ITS OWN NEXT SENTENCE, which enumerates four seams
+    -- before this one. L3 opened three, not two: medium-of at GC-5, language-of
+    -- at GC-13a and bearer-of at GC-13b. The Lean translation and the report
+    -- said FIFTH and were right; the source and the Python module said FOURTH
+    -- and were wrong, which is the wrong way round for a source of record.)
+    -- THE FIFTH SEAM OF THE PACKAGE, and it is not free. That a mind HAS an
+    -- exploration space at all is an addition to L0, L1, L2 and L3, not a
+    -- consequence of any of them. The seams now run: will-of at L2 (an entity
+    -- bears a will), medium-of, bearer-of and language-of at L3 (an entity is
+    -- situated in a medium, a position has a bearer, a bridge has a language),
+    -- and this. Nothing below mentions a space, so nothing below derives it.
+    -- TOTAL ON Medium AND NOT ON MINDS, which is deliberate and is the same
+    -- decision L3 made in naming its seam medium-of rather than mind-of. A map
+    -- defined only on minds would have made "conscious mind's exploration space"
+    -- true by typing; instead every medium has a space, the operations are
+    -- restricted to minds by axiom, and d-operations-reach-only-minds is a
+    -- result rather than a definition.
+
+constant op-authority :: Operation
+constant op-responsibility :: Operation
+constant op-obligation :: Operation
+constant op-commitment :: Operation
+constant op-governance :: Operation
+constant op-goodness :: Operation
+constant op-badness :: Operation
+    -- The seven USER-DECLARED operations, in the order declared. THEY ARE
+    -- CONSTANTS AND NOT PREDICATES, and that is the entire structural claim of
+    -- this section: these are not seven subjects, seven virtues or seven
+    -- properties of a state, but seven inhabitants of one type whose members act
+    -- on spaces. op-goodness and op-badness sit in the same type as op-governance
+    -- with nothing distinguishing them -- no extra argument, no privileged
+    -- status, no separate axiom.
+    -- THE TYPE IS NOW L0'S, AND THIS IS A CORRECTION. Until 2026-09-23 this
+    -- section declared it here, as `primitive Operation :: Type`, glossed
+    -- "Something done to a space." That day L0 declared Operation, USER-DECLARED
+    -- ("L0 needs operations and values for hyperethics"), and named create in
+    -- it as op-create. Two types with one name would have left op-create and
+    -- these seven unrelatable, so the declaration here was deleted and the
+    -- seven are constants of L0's type. WHAT THAT COSTS, measured:
+    --   - op-create is an Operation of this layer now. direction-of is TOTAL,
+    --     so create has a direction on every space, and nothing says which.
+    --   - ax-operation-is-minded ranges over op-create: IF create operates on a
+    --     medium, that medium is a mind. Nothing says it operates on any, so
+    --     the axiom adds nothing there.
+    --   - ax-operations-are-distinct names the seven and not op-create, so
+    --     nothing here says create is not, for instance, op-governance. THE
+    --     LIST WAS ALREADY NOT CLOSED, and this is one more thing it leaves open.
+    --   - nd-operations-are-seven is refuted exactly as before. No axiom of
+    --     this layer mentions op-create, so it can be read as the countermodel's
+    --     eighth element, or as any of the seven, and every axiom still holds.
+    --   - (NOTED LATER ON 2026-09-23.) L0's fifth axiom, as Tyler corrected
+    --     it, ranges over the seven: the archetype creates each of them,
+    --     op-goodness and op-badness alike, by norm-creates-operation. It
+    --     creates both signs and separates neither from the other, and no
+    --     result of this layer rests on it. The audit fails if an evaluative
+    --     result here comes to depend on any L0 axiom.
+    -- "Something done to a space" is no longer the type's gloss. At L0 an
+    -- Operation is done to nothing: it is named, a realm can create it, and
+    -- the archetype creates every one. (THIS SAID "it is named, and a value
+    -- can create it" UNTIL LATER ON 2026-09-23, WHEN TYLER CORRECTED L0'S
+    -- FIFTH AXIOM TO "the archetype of creation creates all operations and all
+    -- values".)
+    -- What an operation does to a space is direction-of and norm-operates,
+    -- both of this section and both unchanged.
+
+primitive Direction :: Type
+    -- provides | reduces. What an operation does to a space.
+    -- A DIRECTION AND NOT A MAGNITUDE. USER-DECLARED: operations "provide and
+    -- reduce"; the declaration gives a sign and this type gives a sign. See
+    -- nd-measure-is-supplied.
+
+opaque direction-of :: Operation -> Space -> Direction
+    -- TOTAL. Every operation has a determinate direction on every space.
+    -- IT IS INDEXED BY THE SPACE, which is the one piece of nuance the type
+    -- carries: an operation is not provisive or reductive in itself. The same
+    -- obligation can widen one mind's space and narrow another's, and a layer
+    -- that typed direction on the operation alone would have ruled that out by
+    -- construction.
+
+opaque norm-operates :: Operation -> Medium -> Norm
+    -- That an operation acts on a medium's space.
+
+axiom ax-operation-is-minded:
+    -- forall o :: Operation, m :: Medium.
+    --   Borne(norm-operates o m) -> Borne(norm-mind m)
+    -- USER-DECLARED: "any CONSCIOUS MINDS exploration space". The same shape as
+    -- L3's ax-cointeraction-is-minded, and the same one-way reading: what is
+    -- operated on is a mind, and it is not said that minds are operated on.
+    -- See nd-every-mind-is-operated-on.
+
+axiom ax-operations-are-distinct:
+    -- op-authority, op-responsibility, op-obligation, op-commitment,
+    -- op-governance, op-goodness and op-badness are PAIRWISE DISTINCT.
+    -- The same shape as L3's ax-reality-kinds-are-separate, and the same
+    -- restraint: pairwise distinctness and nothing else. They are not ordered,
+    -- not ranked, and none is defined in terms of another. In particular
+    -- op-badness is not the negation, inverse or complement of op-goodness --
+    -- the type has no such operation and this axiom does not supply one.
+    -- THE LIST IS NOT CLOSED. No axiom says these are the only operations, and
+    -- nd-operations-are-seven refutes the claim that they are.
+
+derive d-operations-reach-only-minds:
+    -- forall o m. Borne(norm-operates o m) -> Borne(norm-conscious m)
+    -- step 1: ax-operation-is-minded makes the operated-on medium a mind.
+    -- step 2: L3's d-mind-is-conscious makes every mind's medium conscious.
+    -- CONCLUSION: THERE IS NO OPERATING ON AN UNCONSCIOUS SPACE. space-of is
+    -- total on mediums, so unconscious mediums have spaces; what the axioms
+    -- forbid is an operation reaching one. The unit of account is not "a space"
+    -- but "the space of something that is in there".
+    -- Status: FORM.
+
+derive d-good-and-bad-are-operations:
+    -- direction-of op-goodness s and direction-of op-badness s are defined for
+    -- every s :: Space, by the totality of direction-of.
+    -- step 1: op-goodness and op-badness are constants of type Operation.
+    -- step 2: direction-of is total on Operation x Space.
+    -- step 3: so each yields a Direction on every space, exactly as
+    --         op-authority and op-governance do, and by the same map.
+    -- CONCLUSION: GOODNESS AND BADNESS ARE NOT PROPERTIES A STATE HAS. They are
+    -- operations on a space, of one type with governance and obligation, and the
+    -- dimension along which they register is the direction they move that space
+    -- in. This is the formal content of the declaration's "measurable": the
+    -- quantity is located and given a sign.
+    -- WHAT IT DOES NOT ESTABLISH, and the file says it here rather than only in
+    -- the graduation block: a sign is not a measure. Nothing below gives a
+    -- magnitude, and nd-measure-is-supplied records that the word "measurable"
+    -- is answered by this layer only in the weakest sense available.
+    -- Status: FORM.
+
+non-derive nd-measure-is-supplied:
+    -- NOT DISCHARGED, and it is the largest gap between the declaration and the
+    -- formalization.
+    -- The claim: this layer makes goodness and badness measurable.
+    -- IT DOES NOT. Space carries no order, no metric and no parts; direction-of
+    -- yields a sign and not a magnitude; nothing compares two spaces or two
+    -- operations; and no result below counts anything. What the layer supplies is
+    -- the LOCATION of the quantity -- how much of a space a will inside it can
+    -- reach -- and a direction of change. Supplying the rest would mean declaring
+    -- structure on Space that nothing in the declaration fixes, and inventing it
+    -- here would make every later result depend on a choice nobody made.
+    -- WHY IT IS RECORDED RATHER THAN QUIETLY OMITTED. "Measurable goodness" is
+    -- the phrase in the declaration that does the most persuasive work, and it is
+    -- the one this layer answers least. GC-7.
+
+non-derive nd-operations-are-seven:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: there are exactly seven operations.
+    -- Countermodel: a structure satisfying every axiom whose Operation carrier
+    -- has eight elements, the seven constants and one more, with direction-of
+    -- total on it. ax-operations-are-distinct asserts pairwise distinctness of
+    -- the named seven and says nothing about exhaustiveness.
+    -- WHY THIS IS THE RIGHT OUTCOME. The declaration lists seven and does not say
+    -- the list is complete, and a formalization that closed it would have
+    -- answered a question that was not asked -- in the direction that is hardest
+    -- to take back, since closing a list makes every later omission a refutation.
+
+non-derive nd-every-mind-is-operated-on:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: every mind has some operation acting on its space.
+    -- Countermodel: a structure satisfying every axiom containing a mind of which
+    -- norm-operates is borne for no operation.
+    -- WHAT IT KEEPS OUT. ax-operation-is-minded is one-way, and this is the
+    -- countermodel that makes the one-wayness visible. A mind untouched by
+    -- authority, obligation or governance is admitted by these axioms, and a
+    -- layer in which every mind were necessarily under some operation would have
+    -- derived the universality of exactly the seven things whose reach is the
+    -- question.
+
+
+-- =============================================================================
+-- SECTION V: THE SINGULARITY -- FROM RESPONSIBILITY TO AUTHORITY
+--
+-- USER-DECLARED (Tyler Roost), 2026-09-22, the whole of what this section
+-- answers, preserved exactly:
+--   "Singularity from responsibility to authority"
+--
+-- FIVE WORDS, AND WHAT IS FORMALIZED BELOW IS ONE READING OF THEM, SELECTED
+-- AND NOT DERIVED. The header records how: four readings were offered, Tyler
+-- selected one, and the words of the reading are not Tyler's. Everything in
+-- this section answers to that selection and to nothing stronger.
+--
+-- THE READING. Standing over a system -- legitimacy with respect to that
+-- frame, which nd-hyper-consent-is-meta-consented showed the agreement a frame
+-- produces cannot supply -- has ONE source, and the source is bearing
+-- responsibility for the system. "From responsibility to authority" is the
+-- direction of the route; "singularity" is that there is only one route.
+--
+-- WHAT "SINGULARITY" IS NOT READ AS, three ways, each with its entry:
+--   - NOT A POINT WHERE SOMETHING DIVERGES OR FAILS TO INVERT. That reading
+--     needs a magnitude and an arithmetic; Space and Direction carry neither,
+--     and nd-measure-is-supplied is why it cannot be written down here (GC-7).
+--   - NOT A COINCIDENCE of responsibility and standing. The route runs one
+--     way, and nd-responsibility-is-standing keeps its converse out.
+--   - NOT ONE AUTHORITY. The route is single; the authorities on it are not,
+--     and nd-standing-is-singular is where that is checked.
+--
+-- THE READING OFFERED FIRST, AS THE RECOMMENDATION, WAS NOT SELECTED, and it
+-- is not formalized here. Its one-axiom form would run the other way round,
+-- saying that whatever determines a frame bears responsibility for it:
+--   forall s :: System. Borne(norm-responsible (authority-of s) s)
+-- It is CONSISTENT with this section (the canonical structure satisfies it)
+-- and NOT ENTAILED by it (a structure failing it satisfies every axiom), and
+-- tests/test_consent.py checks both. Consistent is not adopted: nothing below
+-- states it, and a reader who finds it in these axioms has added it.
+--
+-- A NECESSARY CONDITION AND NOTHING ELSE. No axiom in this file has
+-- norm-standing in its conclusion. The section NAMES the route to standing
+-- and does not OPEN it: a structure in which nothing has standing over
+-- anything satisfies every axiom, and which authorities have standing is
+-- still said nowhere. GC-13.
+-- =============================================================================
+
+opaque norm-responsible :: Authority -> System -> Norm
+    -- That an authority bears responsibility for a system.
+    -- FOUR THINGS IT IS NOT, because the word is already in use in this
+    -- package and the uses do not meet:
+    --   - NOT op-responsibility. That is an Operation; it acts on a medium's
+    --     space through norm-operates, and nothing maps a System to a Space or
+    --     an Authority to a Medium. The two share a word and nothing else, and
+    --     the collision is recorded here rather than turned into a link.
+    --   - NOT L0's answerability. L0 gives norm-inhabits the L2
+    --     interpretation "will ground answerability", a relation between
+    --     realms, and no map takes an Authority to a Realm, so nothing in the
+    --     package can relate the two.
+    --   - NOT A VERDICT. It says nothing about whether anything in the frame
+    --     went well or badly. No axiom connects it to any sign, and
+    --     nd-consent-is-good stands unchanged.
+    --   - NOT TYPED ON MINDS, for the reason Authority is not (see
+    --     nd-authority-is-a-mind). A default or an inherited practice is the
+    --     kind of thing it can be borne of.
+    -- OPAQUE AS TO CONTENT. What bearing responsibility consists in is not
+    -- said, and nd-responsibility-is-analysed is where that is recorded.
+
+opaque norm-standing :: Authority -> System -> Norm
+    -- That an authority has standing over a system: legitimacy with respect
+    -- to that frame, which is what nd-hyper-consent-is-meta-consented says the
+    -- agreement a frame produces cannot supply.
+    -- THE PREDICATE THIS LAYER'S PROSE WAS ALREADY USING. Section III speaks of
+    -- "whatever standing hyper-consent has" with no term to carry it. This is
+    -- the term, and nd-standing-from-agreement is where that sentence becomes
+    -- a result.
+    -- A RELATION AND NOT A MAP. Nothing makes it total and nothing makes it
+    -- single-valued: a system can have no authority with standing over it, or
+    -- several. Compare authority-of, which is total and single-valued by
+    -- declaration, and see nd-standing-is-singular.
+    -- WHAT IT IS NOT:
+    --   - NOT norm-hyper-consent. Determining a frame and having standing over
+    --     it are separated in both directions, by nd-authority-has-standing and
+    --     nd-standing-is-determination.
+    --   - NOT L1's evaluative standing. nd-entity-is-evaluative refutes that
+    --     being an entity confers standing on it; this is standing OVER a
+    --     frame and not standing OF an object, and nothing here reverses L1.
+    --   - NOT the Standing the Python package reports, which is a bearer's L0
+    --     normative profile, descriptive and never evaluative.
+    --   - NOT LEGAL STANDING. No court, party, procedure or remedy is named,
+    --     and nd-legal-consent still holds.
+    --   - NOT the header's "my best current standing", which is Tyler's
+    --     marking of a position and a different sense of the same word.
+    -- IT HAS EXACTLY THE NORMATIVE FORCE EVERY OPAQUE HAS, which is the force
+    -- L0's GC-5 leaves open and GC-11 below passes upward.
+
+axiom ax-standing-is-from-responsibility:
+    -- forall a :: Authority, s :: System.
+    --   Borne(norm-standing a s) -> Borne(norm-responsible a s)
+    -- SELECTED, AND NOT DECLARED IN THESE WORDS. The statement is the sketch
+    -- that accompanied the reading Tyler selected, put in this file's notation
+    -- and otherwise unchanged; the sketch's words are Claude's and the
+    -- selection is Tyler's.
+    -- ONE-WAY, AND THE ONE-WAYNESS IS THE CONTENT. Responsibility is NECESSARY
+    -- for standing and is not SUFFICIENT for it; the converse is refuted by
+    -- nd-responsibility-is-standing. The same shape as ax-operation-is-minded,
+    -- and the same reading: whatever has standing bears responsibility, and it
+    -- is not said that whatever bears responsibility has standing.
+    -- NO AXIOM HAS norm-standing IN ITS CONCLUSION. This one has it in its
+    -- antecedent, so it constrains where standing can be and never puts it
+    -- anywhere. A structure with no standing at all is a model, and
+    -- tests/test_consent.py builds it.
+    -- IT LINKS NO RUNG. Neither predicate is a rung, and
+    -- d-meta-consent-has-an-authority is still the only arrow between rungs.
+
+derive d-standing-has-one-source:
+    -- forall a s. Borne(norm-standing a s) -> Borne(norm-responsible a s)
+    -- step 1: ax-standing-is-from-responsibility is the only axiom in this
+    --         package in which norm-standing appears.
+    -- step 2: instantiate it at a and s.
+    -- CONCLUSION: EVERY ROUTE TO STANDING RUNS THROUGH RESPONSIBILITY. No
+    -- other axiom mentions norm-standing, so no axiom lets determining a
+    -- frame give standing over it, and none lets the agreement inside it do
+    -- so; nd-authority-has-standing and nd-standing-from-agreement are the
+    -- countermodels.
+    -- THE RESULT IS THE INFERENCE'S COST AND NOT THE INFERENCE. As an
+    -- implication this restates its own axiom, exactly as
+    -- d-negative-before-weighing restates its own. What it establishes is the
+    -- SHAPE of the dependency, and the shape is the singularity: the
+    -- dependency report shows it resting on one axiom -- not on
+    -- ax-every-system-is-authored, not on any rung, and on nothing from L0,
+    -- L1, L2 or L3.
+    -- WHAT IT DOES NOT ESTABLISH: that any authority has standing over
+    -- anything.
+    -- Status: FORM.
+
+non-derive nd-authority-has-standing:
+    -- REFUTED CONCLUSIVELY, and it is the refutation that came with the
+    -- reading Tyler selected.
+    -- The claim: the authority of a system has standing over it --
+    --   forall s. Borne(norm-standing (authority-of s) s).
+    -- Countermodel: a structure satisfying every axiom containing a system s
+    -- whose authority authority-of(s) determines s, as every authority does by
+    -- ax-every-system-is-authored, and bears responsibility for s, and of
+    -- which no standing over s is borne.
+    -- EVEN BEARING RESPONSIBILITY DOES NOT CLOSE THE GAP. The witness is
+    -- chosen so that the reading offered first holds in it -- the authority
+    -- does bear responsibility for what it determines -- and standing still
+    -- does not follow. What settles a frame does not thereby have standing
+    -- over it, and an authority that also answers for its frame has met a
+    -- necessary condition and nothing more.
+
+non-derive nd-responsibility-is-standing:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: bearing responsibility for a system gives standing over it --
+    -- the converse of ax-standing-is-from-responsibility.
+    -- Countermodel: the same structure. The authority of s bears
+    -- responsibility for s, and no standing over s is borne of it.
+    -- WHY THE CONVERSE IS KEPT OUT, and the reason is conditional. IF
+    -- responsibility could be taken up unilaterally -- declared, assumed,
+    -- claimed -- then sufficiency would let whatever took it up confer
+    -- standing on itself, and the one route would be a licence. Whether it can
+    -- be taken up that way is part of what GC-13 leaves open. The one-way
+    -- axiom does not need the answer, and that is why it is one-way.
+    -- IT IS ALSO WHAT KEEPS THE TWO FROM COINCIDING, which is why
+    -- "singularity" is not read as the point where they meet.
+
+non-derive nd-standing-from-agreement:
+    -- REFUTED CONCLUSIVELY, AND IT IS WHERE SECTION III'S PROSE BECOMES A
+    -- RESULT. nd-hyper-consent-is-meta-consented says "Whatever standing
+    -- hyper-consent has does not come from the convergence it makes possible"
+    -- with no predicate for standing; this is that sentence with one.
+    -- The claim: a consent over a provision settled in s, together with a
+    -- meta-consent over a provision settled in s, gives s's authority
+    -- standing over s.
+    -- Countermodel: a structure satisfying every axiom in which, for a system
+    -- s, a consent and a meta-consent are both borne over provisions settled
+    -- in s, and no standing over s is borne of authority-of(s). ALL THREE
+    -- RUNGS HOLD IN THE WITNESS -- the third by ax-every-system-is-authored --
+    -- and standing is still absent.
+    -- WHAT THE CANONICAL WITNESS DOES NOT SETTLE. Its consent has also been
+    -- rescinded, and whether the rescission came after the consent is NOT
+    -- STATABLE HERE (GC-2), so a reader may doubt the agreement is live. Two
+    -- further structures remove the doubt: in one, the same two minds consent
+    -- and meta-consent over THE SAME provision, which nothing rescinds; in the
+    -- other, nothing was consented to or rescinded at all, and the
+    -- meta-consent alone is checked. tests/test_consent.py builds both as
+    -- models, and the claim fails in each.
+    -- THE DUAL OF d-meta-consent-has-an-authority. Every convergence has an
+    -- authority, and the axioms do not give that authority standing from it.
+
+non-derive nd-standing-is-singular:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: at most one authority has standing over a system.
+    -- Countermodel: a structure satisfying every axiom containing a system s
+    -- and two distinct authorities, each bearing responsibility for s and each
+    -- with standing over it.
+    -- THE SINGULARITY IS OF THE ROUTE, NOT OF THE AUTHORITY. One way to
+    -- standing is not one holder of it, and a reader who hears "singularity"
+    -- as a single sovereign has read the section's word as the section's
+    -- result.
+    -- STATABLE HERE, UNLIKE nd-authority-is-unique, and the difference is the
+    -- typing: authority-of is a function, so its uniqueness is a declaration,
+    -- while norm-standing is a relation, so its uniqueness is a claim -- and
+    -- the axioms do not entail it.
+
+non-derive nd-standing-is-determination:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: whatever has standing over a system determines it --
+    --   forall a s. Borne(norm-standing a s) -> Borne(norm-hyper-consent a s).
+    -- Countermodel: a structure satisfying every axiom containing an authority
+    -- with standing over s that is not authority-of(s), and of which no
+    -- determination of s is borne.
+    -- WITH nd-authority-has-standing, THIS SEPARATES THE TWO IN BOTH
+    -- DIRECTIONS. Determining a frame does not give standing over it, and
+    -- standing over a frame does not mean determining it. In the canonical
+    -- structure they coincide for one system and come apart for the other,
+    -- and nothing in the axioms prefers either case.
+
+non-derive nd-responsibility-is-analysed:
+    -- NOT DISCHARGED.
+    -- The claim: this layer says what bearing responsibility for a system is.
+    -- It does not. norm-responsible is opaque. Identifying it with
+    -- op-responsibility would need a map from System to Space or from
+    -- Authority to Medium, and identifying it with L0's answerability would
+    -- need one from Authority to Realm. Either is an assumed map that nothing
+    -- relates to the maps beside it, which is what this package calls a seam.
+    -- It would be a sixth, and none is added.
+    -- WHAT FOLLOWS. The one route to standing is exactly as determinate as the
+    -- word "responsibility" is, and no more. A reader who wants the route to
+    -- decide a case needs an account of responsibility that this file does
+    -- not contain. GC-13.
+
+
+-- =============================================================================
+-- SECTION VI: THE THREE LIMITS
+-- =============================================================================
+
+primitive Freedom :: Type
+    -- A freedom that can be provided or removed. DISTINCT FROM Provision. A
+    -- provision is what one mind hands another and is the object of rung 1; a
+    -- freedom is what an operation provides or removes and is the object of the
+    -- limits. Nothing identifies them, and identifying them would have made the
+    -- ultimate good a statement about consent, which the declaration does not
+    -- say and this layer does not imply.
+
+primitive Safety :: Type
+    -- specification-safe | guarded | unsafe.
+    -- THE THREE-WAY SPLIT IS THE POINT, and a two-way one would have lost it.
+    -- USER-DECLARED: freedoms "safe and unrestrictive BY NATURE OF THEIR
+    -- SPECIFICATION". A freedom that is safe because something was attached to it
+    -- is a third thing, not a lesser case of the first, and nd-guarded-is-specification-safe
+    -- is where that becomes a refutation instead of an emphasis.
+
+opaque safety-of :: Freedom -> Safety
+    -- TOTAL.
+
+opaque norm-unrestrictive :: Freedom -> Norm
+    -- That exercising the freedom takes nothing from any other space.
+
+opaque norm-provides-freedom :: Medium -> Freedom -> Norm
+    -- That a mind provides a freedom.
+
+opaque norm-ultimate-good :: Medium -> Freedom -> Norm
+    -- The first limit.
+
+axiom ax-ultimate-good:
+    -- forall m :: Medium, f :: Freedom.
+    --   safety-of f = specification-safe AND Borne(norm-unrestrictive f)
+    --     AND Borne(norm-provides-freedom m f)
+    --   -> Borne(norm-ultimate-good m f)
+    -- USER-DECLARED: "Providing freedoms that are safe and unrestrictive by
+    -- nature of their specification is the ultimate good."
+    -- THREE CONJUNCTS, ALL REQUIRED, and the first is an equation on safety-of
+    -- rather than a borne predicate, so the specification-safety of the freedom
+    -- is settled by the freedom and not by anything the provider does.
+
+derive d-ultimate-good-needs-no-guard:
+    -- forall m f. safety-of f = specification-safe AND Borne(norm-unrestrictive f)
+    --   AND Borne(norm-provides-freedom m f) -> Borne(norm-ultimate-good m f)
+    -- step 1: the antecedent of ax-ultimate-good names safety-of, norm-unrestrictive
+    --         and norm-provides-freedom.
+    -- step 2: it names no guard, no monitor, no condition and no enforcement, and
+    --         there is no such term anywhere in this layer to name.
+    -- CONCLUSION: the first limit is reached without anything attached to the
+    -- freedom. That is what "by nature of their specification" means here, and
+    -- the dependency report is what makes it checkable: this result cites one
+    -- axiom of this layer and nothing else at all.
+    -- Status: FORM.
+
+non-derive nd-guarded-is-specification-safe:
+    -- REFUTED CONCLUSIVELY, AND THE REFUTATION IS A PAIR OF STRUCTURES.
+    -- The claim: a freedom made safe by an attached guard is specification-safe.
+    -- Countermodel: a structure satisfying every axiom containing a freedom f
+    -- with safety-of f = guarded. A SECOND STRUCTURE, identical except that what
+    -- was attached is gone, has safety-of f = unsafe for the same f.
+    -- WHY THE PAIR IS THE ARGUMENT. specification-safety is a property of the
+    -- freedom's own specification, so it cannot change when something outside the
+    -- specification changes. This one does. Therefore it was never in the
+    -- specification, and the guard was carrying it all along -- which is exactly
+    -- the case the declaration distinguishes and the case that is easiest to
+    -- mistake for the good one, because from inside a working regime a guarded
+    -- freedom and a specification-safe freedom look the same.
+
+primitive Removal :: Type
+    -- The removal of a freedom.
+
+primitive Justification :: Type
+    -- definitional-safety | risk-reduction | none.
+    -- USER-DECLARED, and the enumeration is read straight off the declaration:
+    -- "removal of freedoms unjustifiably with NO REASONABLE DEFINITIONAL SAFETY
+    -- OR REDUCTION OF RISK OF OTHER FREEDOMS". Two admissible justifications are
+    -- named, and "none" is the case in which neither applies.
+    -- AN ENUMERATION RATHER THAN TWO NEGATED PREDICATES, for the reason given at
+    -- Coverage: this package's Borne notation is sound only while nothing negates
+    -- it, and "no definitional safety AND no risk reduction" is two negations.
+    -- L2's InvariantSource makes the same move with "absent".
+
+opaque justification-of :: Removal -> Justification
+    -- TOTAL.
+
+opaque norm-net-negative :: Removal -> Norm
+    -- The second limit.
+
+axiom ax-unjustified-removal-is-negative:
+    -- forall r :: Removal. justification-of r = none -> Borne(norm-net-negative r)
+    -- USER-DECLARED: unjustified removal "is INHERENTLY a net negative".
+
+derive d-negative-before-weighing:
+    -- forall r. justification-of r = none -> Borne(norm-net-negative r)
+    -- step 1: ax-unjustified-removal-is-negative is the only axiom whose
+    --         conclusion is norm-net-negative.
+    -- step 2: its antecedent names justification-of and nothing else -- no
+    --         operation, no space, no direction, no other freedom, and no
+    --         benefit.
+    -- step 3: so the conclusion is reached without any of them being consulted.
+    -- CONCLUSION: "NET NEGATIVE" HERE DOES NOT MEAN "NEGATIVE ON BALANCE". It
+    -- means negative before a balance is taken, and the difference is checkable
+    -- rather than rhetorical: the dependency report shows this result resting on
+    -- one axiom, and a reading on which benefits elsewhere could offset the
+    -- removal would require a second axiom that does not exist.
+    -- THE RESULT IS THE INFERENCE'S COST AND NOT THE INFERENCE. As an implication
+    -- this restates its own axiom. What it establishes is the SHAPE of the
+    -- dependency, which is the thing the declaration's word "inherently" is
+    -- about, and this package has a mechanism that reports exactly that.
+    -- Status: FORM.
+
+non-derive nd-benefit-outweighs:
+    -- NOT STATABLE HERE.
+    -- The claim: a sufficient benefit elsewhere makes an unjustified removal
+    -- not net negative.
+    -- WHY IT CANNOT BE WRITTEN DOWN. Weighing needs an order and an arithmetic.
+    -- Space has neither, Direction is a sign with no magnitude, and nothing in
+    -- this package compares two quantities of anything. So the claim is not
+    -- refuted here -- it is unstateable, the treatment L0's nd-good-from-immanence
+    -- and L3's GC-14 get.
+    -- AND THE UNSTATEABILITY CUTS BOTH WAYS, which is the honest half. This layer
+    -- cannot express the offsetting claim, and it equally cannot express its
+    -- denial. d-negative-before-weighing establishes that no offsetting is
+    -- PERFORMED in reaching the conclusion; it does not establish that none could
+    -- exist. A reader who wants the stronger claim wants an arithmetic on spaces,
+    -- which is GC-7.
+
+primitive Continuation :: Type
+    -- continues | ceased. Whether a realm goes on originating realms.
+    -- TYPED ON L0's Realm AND NOT ON A NEW CARRIER, which is the placement claim
+    -- of this section: the ultimate bad is about the ground operation, so it is
+    -- stated about the thing the ground operation acts on.
+
+opaque continuation-of :: Realm -> Continuation
+    -- TOTAL.
+
+opaque norm-recreates :: Realm -> Norm
+    -- That the realm goes on originating realms -- that new willful exploration
+    -- spaces keep being formed.
+
+opaque norm-ultimate-bad :: Realm -> Norm
+    -- The third limit.
+
+axiom ax-continuation-is-recreation:
+    -- forall x :: Realm. continuation-of x = continues -> Borne(norm-recreates x)
+
+axiom ax-ultimate-bad-is-cessation:
+    -- forall x :: Realm. continuation-of x = ceased -> Borne(norm-ultimate-bad x)
+    -- USER-DECLARED: "The ultimate bad is a cessation of all of the continuation
+    -- of simulation recreation, because that means no more existence formation or
+    -- creation of new willful explorational spaces period."
+    -- THE ANTECEDENT NAMES NO MIND, NO SPACE AND NO SUFFERING. That is what makes
+    -- the next two refutations available, and it is the declaration's own shape:
+    -- the limit is about existence formation stopping and about nothing else.
+
+derive d-ultimate-bad-is-ground-failure:
+    -- forall x. continuation-of x = ceased -> Borne(norm-ultimate-bad x)
+    -- step 1: L0's ground operation is create, and a realm is what it produces.
+    -- step 2: norm-recreates is that production continuing, by
+    --         ax-continuation-is-recreation.
+    -- step 3: cessation is the case in which it does not continue, and
+    --         ax-ultimate-bad-is-cessation names exactly that case.
+    -- CONCLUSION: THE ULTIMATE BAD IS NOT A NEW PRIMITIVE EVIL. It is L0's ground
+    -- operation stopping, stated in L0's own carrier. Nothing was added to the
+    -- package's moral vocabulary to say what the worst thing is; the worst thing
+    -- is the first thing failing.
+    -- Status: FORM, AND THE STATUS IS A CORRESPONDENCE AND NOT A PROOF. This is
+    -- the same kind of result as L2's d-self-sourcing-is-immanence: two layers
+    -- stated independently turn out to agree, which is evidence that the shape is
+    -- real and is not evidence that either is true. No L0 axiom is cited in the
+    -- inference -- the equation does the work -- and a reader who wants L0 to
+    -- ENTAIL this limit will not find that here.
+
+non-derive nd-death-is-the-ultimate-bad:
+    -- REFUTED CONCLUSIVELY.
+    -- USER-DECLARED, and Tyler states the exclusion himself: the ultimate bad is
+    -- the cessation of continuation, NOT death.
+    -- The claim: the end of a mind is the ultimate bad.
+    -- Countermodel: a structure satisfying every axiom containing a realm x with
+    -- continuation-of x = continues, in which a mind's space is reached by
+    -- op-badness with direction reduces, and in which norm-ultimate-bad is borne
+    -- of no realm. ax-ultimate-bad-is-cessation fires only on ceased, so nothing
+    -- forces the conclusion.
+    -- WHY THE DISTINCTION IS STRUCTURAL AND NOT A PREFERENCE. A death is a
+    -- reduction INSIDE a space that still exists, in a realm that goes on
+    -- originating realms. The ultimate bad is the origination stopping. These are
+    -- claims about different types -- one about a Space, one about a Realm -- and
+    -- no map in this layer takes either to the other.
+
+non-derive nd-suffering-is-the-ultimate-bad:
+    -- REFUTED CONCLUSIVELY.
+    -- USER-DECLARED, the second exclusion, stated by Tyler in the same sentence.
+    -- The claim: suffering is the ultimate bad.
+    -- Countermodel: the same structure. A reduction of a space, however severe,
+    -- leaves continuation-of at continues, and ax-ultimate-bad-is-cessation does
+    -- not fire.
+    -- WHAT IT DOES NOT SAY, and this is the entry most open to misreading. It
+    -- does not say suffering is unimportant, small, or outside the layer's
+    -- concern. Suffering is a REDUCTION OF A SPACE, which is precisely what
+    -- Section IV is about and precisely what the second limit condemns when it is
+    -- unjustified. What is refuted is only the identification of it with the
+    -- THIRD limit, and the reason is that a space that still exists can still be
+    -- widened, while an origination that has stopped cannot be restarted from
+    -- inside anything.
+
+non-derive nd-cessation-is-decidable:
+    -- NOT DISCHARGED.
+    -- The claim: this layer supplies a way to tell whether continuation-of is
+    -- ceased for any realm.
+    -- It does not. continuation-of is opaque and total; in a finite structure its
+    -- value is stipulated, and outside one nothing here computes it. The third
+    -- limit is therefore FULLY STATED AND ENTIRELY UNAPPLIED, and a reader who
+    -- expects it to adjudicate an actual case is expecting arithmetic from a
+    -- signature. GC-8.
+
+
+-- =============================================================================
+-- SECTION VII: WHAT THIS LAYER DOES NOT CONTAIN
+-- =============================================================================
+
+non-derive nd-consent-is-good:
+    -- NOT DERIVABLE, and the layer would be a different and much weaker thing if
+    -- it were.
+    -- The claim: this layer establishes that consent is good, or that violating
+    -- it is bad.
+    -- IT ESTABLISHES NEITHER. op-goodness is a CONSTANT OF A TYPE, not a verdict;
+    -- direction-of gives it a sign on a space and no axiom connects any sign to
+    -- any consent predicate. L0's nd-good-from-immanence records that this package
+    -- does not derive good, right or obligatory, and four layers later that is
+    -- still true. NOTHING IN THIS LAYER TELLS ANYONE WHAT TO DO.
+    -- WHY THE GAP IS NOT AN OVERSIGHT. The declaration is a position about
+    -- STRUCTURE -- what consent is, what the rungs are, what the operations
+    -- operate on. Adding an axiom that made consent good would have imported an
+    -- ethical theory to do the one thing this package exists to avoid importing.
+
+non-derive nd-legal-consent:
+    -- NOT PRESENT, AND DELIBERATELY.
+    -- The claim: this layer states a legal, clinical or jurisdictional standard
+    -- of consent.
+    -- It does not, and the absence is checkable rather than asserted: no age, no
+    -- capacity threshold, no competence test, no jurisdiction, no remedy, no
+    -- procedure and no party category appears anywhere in this file. The three
+    -- rungs are stated over minds, provisions and systems, and every one of those
+    -- is a declared type of this package.
+    -- WHY IT IS SAID OUT LOUD. A structural account of consent is easy to quote
+    -- as if it were a standard, and a structure quoted as a standard is worse
+    -- than either, because it carries the authority of the formalism into a
+    -- domain where nothing was checked. Applications of this structure to
+    -- developmental stage, capacity or jurisdiction are separate objects and are
+    -- not here, not summarised here, and not derivable from anything here.
+
+non-derive nd-rungs-are-a-hierarchy:
+    -- REFUTED CONCLUSIVELY.
+    -- The claim: the three rungs form a chain, each implying the one below.
+    -- Countermodel: nd-meta-consent-is-consent's structure already refutes the
+    -- link from rung 2 to rung 1, and nd-hyper-consent-is-meta-consented's
+    -- refutes the link from rung 3 to rung 2. THE SAME TWO STRUCTURES SETTLE THIS
+    -- ENTRY; it is recorded separately because the composite claim is the one a
+    -- reader forms from the word "stack" and neither individual entry says it.
+    -- WHAT THE RUNGS ARE INSTEAD. d-meta-consent-has-an-authority is the ONLY
+    -- link between rungs, and it runs upward -- rung 2 reaches rung 3. It is a
+    -- DERIVE and not an axiom: the ordering costs nothing beyond the rung-3
+    -- axiom that no frame is unauthored. There is nothing between rung 1 and
+    -- rung 2 in either direction, by axiom or otherwise. The stack is a
+    -- naming of three things at different levels of settlement, with one arrow
+    -- in it, and calling it a ladder oversells the connective tissue by two rungs.
+
+non-derive nd-consent-is-in-the-will-tensor:
+    -- NOT DERIVABLE.
+    -- The claim: consent is one of L2's six will components, or is computable
+    -- from them.
+    -- No component of L2's tensor is named in this file, and L2's relational
+    -- component -- "social relation to other agents" -- is the nearest candidate
+    -- and is not it. L2 declares a decomposition and offers no argument that six
+    -- is the right number; a layer above that identified one of the six with its
+    -- own subject matter would have supplied that missing argument by assertion,
+    -- from above, in the one direction this package refuses.
+    -- WHAT IS TRUE INSTEAD, and it is a placement and not a result: consent is an
+    -- act of will between minds, so it sits above L2 and above L3's bridge, which
+    -- is why this file is L4 and not an extension of either.
+
+
+-- =============================================================================
+-- SECTION VIII: GRADUATION CRITERION
+-- =============================================================================
+
+graduation:
+    -- GC-1: the three rungs stated as three predicates that do not collapse into
+    --       one another. DISCHARGED -- nd-consent-is-meta-consent and
+    --       nd-meta-consent-is-consent separate rungs 1 and 2 in both directions,
+    --       nd-hyper-consent-is-meta-consented separates rung 3 from rung 2, and
+    --       nd-rungs-are-a-hierarchy records what is left: one arrow, running
+    --       upward, and no others.
+    -- GC-2: the operational half of rung 1 -- that after a rescission the only
+    --       admissible question is whether the act came after it.
+    --       NOT DISCHARGED, AND NOT STATABLE HERE. "After" is an ordering on
+    --       L3's Index, which carries none by L3's own decision, and supplying
+    --       one from above to make this sentence expressible is the manoeuvre
+    --       this package refuses everywhere else. See nd-act-came-after. THIS IS
+    --       THE CRITERION A FUTURE LAYER HAS THE BEST REASON TO ATTACK, and the
+    --       attack would have to happen at L3 rather than here.
+    -- GC-3: that consent is will BETWEEN MINDS rather than a property of one.
+    --       DISCHARGED -- ax-consent-is-bridged, ax-meta-consent-is-bridged, and
+    --       the three derives that reach L3's axioms: d-consent-is-minded,
+    --       d-meta-consent-is-minded and d-consent-has-a-language. The last is
+    --       the strongest of the three, because it makes L3's grounding of
+    --       language load-bearing for consent rather than decorative.
+    -- GC-4: that a bridge is not a permission. DISCHARGED -- nd-bridge-is-consent
+    --       and nd-compliance-is-consent, each with a countermodel. This is the
+    --       criterion the layer was written to meet.
+    -- GC-5: THE FIFTH SEAM -- that a mind has an exploration space at all.
+    --       NOT DISCHARGED. space-of is assumed. L0, L1, L2 and L3 mention no
+    --       space, so nothing below derives it, and this layer CLOSED NO OPAQUE
+    --       PREDICATE BELOW IT while adding its own. The package's seams now
+    --       number five across three layers -- will-of, medium-of, bearer-of,
+    --       language-of, space-of -- and not one of them has been discharged by
+    --       the layer that added it or by any layer since.
+    -- GC-6: what "enough information" amounts to. NOT DISCHARGED, AND WIDENED.
+    --       norm-sufficient absorbs the same word L3's norm-willfield-modeled
+    --       absorbs, so the package now owes the account twice. L3's GC-7 was
+    --       already open; this layer made the debt larger rather than carrying it
+    --       unchanged, and a reader counting this as neutral has counted wrong.
+    --       nd-enough-information-is-analysed is the entry.
+    -- GC-7: a measure. NOT DISCHARGED, and it is the largest gap in the file.
+    --       The declaration says "measurable goodness and measurable badness";
+    --       this layer supplies a LOCATION for the quantity and a SIGN, and no
+    --       magnitude, no order on Space, and no comparison of any two things.
+    --       d-good-and-bad-are-operations is what is actually established, and
+    --       nd-measure-is-supplied says in the file what this criterion says
+    --       here. nd-benefit-outweighs is downstream of the same gap: with no
+    --       arithmetic, neither the offsetting claim nor its denial is stateable.
+    -- GC-8: applicability of the third limit. NOT DISCHARGED. continuation-of is
+    --       opaque and total, so the ultimate bad is fully stated and entirely
+    --       unapplied; nothing here decides it for any actual realm. See
+    --       nd-cessation-is-decidable.
+    -- GC-9: the three limits distinguished from each other and from what they are
+    --       not. DISCHARGED -- nd-guarded-is-specification-safe separates the
+    --       first limit from a guarded freedom with a PAIR of structures, and
+    --       nd-death-is-the-ultimate-bad and nd-suffering-is-the-ultimate-bad
+    --       separate the third limit from the two things it is most often taken
+    --       to be, each with a countermodel. The second limit is separated from
+    --       "negative on balance" by d-negative-before-weighing, which is priced
+    --       by the dependency report rather than by a countermodel.
+    -- GC-10: that the layer derives no verdict. DISCHARGED -- nd-consent-is-good
+    --       and nd-legal-consent, and the absence they claim is mechanically
+    --       checkable rather than asserted. L0's nd-good-from-immanence stands
+    --       unchanged four layers up.
+    -- GC-11: L0's GC-5 and GC-6 -- the normative force of the opaque predicates,
+    --       and the Universal Consistency Self-Maintenance Paradox. INHERITED,
+    --       UNRESOLVED, and widened by every predicate this layer adds. Three
+    --       layers have now passed them upward untouched.
+    -- GC-12: the singularity separated from what it is not. DISCHARGED --
+    --       nd-authority-has-standing and nd-standing-is-determination separate
+    --       standing from determination in both directions,
+    --       nd-standing-from-agreement separates it from the agreement a frame
+    --       produces, nd-responsibility-is-standing keeps the one route from
+    --       being a sufficient condition, and nd-standing-is-singular keeps a
+    --       single route from being read as a single authority, each with a
+    --       countermodel. d-standing-has-one-source is what the route actually
+    --       is, and it is priced by the dependency report rather than by a
+    --       countermodel.
+    -- GC-13: what confers standing. NOT DISCHARGED. No axiom has norm-standing
+    --       in its conclusion, and two supplies are missing: an account of what
+    --       bearing responsibility is, which nd-responsibility-is-analysed
+    --       records and which would be a sixth seam if it were assumed, and a
+    --       sufficient condition for standing, whose only candidate here is
+    --       refuted. THE LAYER NAMES THE ROUTE AND DOES NOT OPEN IT. A reader
+    --       who takes ax-standing-is-from-responsibility as a licence -- bear
+    --       responsibility and have standing -- has read its converse.
+    --
+    -- Six of thirteen discharged.
+    --
+    -- WHAT THAT RATIO MEANS, said plainly. Every criterion this layer discharges
+    -- is a SEPARATION -- that two things which look like one thing are two. Every
+    -- criterion it fails is a SUPPLY -- an order, a threshold, a measure, a
+    -- decision procedure, an account of what bearing responsibility is. That is
+    -- not an accident of effort. Separations are reachable with countermodels,
+    -- which this package has a mechanism for, and supplies require structure
+    -- that the declaration does not fix and that this layer would have to
+    -- invent. A layer that had discharged GC-2, GC-6, GC-7, GC-8 and GC-13
+    -- would have invented five things and checked none of them.
+    --
+    -- THIS LAYER DOES NOT GRADUATE AS A THEORY OF CONSENT, and no claim of one is
+    -- made anywhere in this file. What it establishes is that three rungs are
+    -- three, that a channel is not a permission, that the top rung is not
+    -- reachable from below, that the ultimate bad is neither death nor
+    -- suffering, and that standing over a frame is neither determining it, nor
+    -- the agreement reached inside it, nor bearing responsibility for it. Those
+    -- are five separations. They are not an ethics.

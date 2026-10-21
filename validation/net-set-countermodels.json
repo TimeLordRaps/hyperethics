@@ -1,0 +1,192 @@
+{
+  "classification": "FORM finite set model; ethical directions FRAME",
+  "profiles": 16,
+  "profile_order": [
+    {
+      "corruption": [],
+      "opportunity": []
+    },
+    {
+      "corruption": [],
+      "opportunity": [
+        1
+      ]
+    },
+    {
+      "corruption": [],
+      "opportunity": [
+        0
+      ]
+    },
+    {
+      "corruption": [],
+      "opportunity": [
+        0,
+        1
+      ]
+    },
+    {
+      "corruption": [
+        1
+      ],
+      "opportunity": []
+    },
+    {
+      "corruption": [
+        1
+      ],
+      "opportunity": [
+        1
+      ]
+    },
+    {
+      "corruption": [
+        1
+      ],
+      "opportunity": [
+        0
+      ]
+    },
+    {
+      "corruption": [
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ]
+    },
+    {
+      "corruption": [
+        0
+      ],
+      "opportunity": []
+    },
+    {
+      "corruption": [
+        0
+      ],
+      "opportunity": [
+        1
+      ]
+    },
+    {
+      "corruption": [
+        0
+      ],
+      "opportunity": [
+        0
+      ]
+    },
+    {
+      "corruption": [
+        0
+      ],
+      "opportunity": [
+        0,
+        1
+      ]
+    },
+    {
+      "corruption": [
+        0,
+        1
+      ],
+      "opportunity": []
+    },
+    {
+      "corruption": [
+        0,
+        1
+      ],
+      "opportunity": [
+        1
+      ]
+    },
+    {
+      "corruption": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0
+      ]
+    },
+    {
+      "corruption": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ]
+    }
+  ],
+  "candidate_valuations": 65536,
+  "monotone_valuations": 168,
+  "ordered_pairs_checked": 256,
+  "robust_order_mismatches": [],
+  "crossing_indices": [
+    10,
+    0
+  ],
+  "left_witness": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "right_witness": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tie_witness": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "limits": [
+    "Exhaustive only for these two two-member set domains.",
+    "No uncertainty, causal effect, ethical direction or cardinal magnitude inferred."
+  ]
+}
