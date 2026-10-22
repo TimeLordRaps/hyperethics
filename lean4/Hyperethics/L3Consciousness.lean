@@ -452,7 +452,14 @@ Structureless here too, for a different reason: the structure exists and lives i
 grounded-hypercalculi's language calculus. -/
 axiom Language : Type
 
-/-- The abstract artificial reality -- the kind a thought's reality has. -/
+/-- The abstract artificial reality -- the kind a thought's reality has.
+
+**The taxonomy these four kinds belong to is owned by `hyperreality`.** The
+user-declared architecture of 2026-10-22 moves the kind declarations there, and
+that field is canonical. What stays here is the axiom that *names* a kind,
+because `ax-thought-is-areal` is about thought and thought is this field's
+subject. The move is a citation and not an import: this package imports no
+field, so it cites `hyperreality` by name rather than importing it. -/
 axiom areality : RealityKind
 
 /-- The dream reality. -/

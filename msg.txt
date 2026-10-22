@@ -1,0 +1,23 @@
+Cite hyperreality for the kind taxonomy it now owns
+
+The user-declared architecture (2026-10-22) moves the reality-kind declarations
+to hyperreality, which is now canonical. This records the citation on the two
+surfaces that name the kinds.
+
+What stays here is ax-thought-is-areal, the axiom saying a thought's reality is
+an areality. That axiom is about thought, and thought is this field's subject;
+it names one kind of the taxonomy rather than restating the taxonomy.
+
+The move is a citation and not an import. This package declares
+dependencies = [] and imports no field, so it cannot import hyperreality. It
+cites that field by name and by the kind names declared there -- the same
+discipline hyperlogic uses to cite hypermath.
+
+REALITY_KINDS is unchanged at the four kinds this field's axioms name.
+hyperreality declares six, including oreality and a proposed
+hypergeometric-reality; the comment now says so, so the difference between the
+two lists is visible rather than looking like drift.
+
+validation/source-manifest.json is regenerated because consciousness.py changed.
+
+Gates: 1787 pytest PASS; ruff 1 error, pre-existing in __main__.py, untouched.
