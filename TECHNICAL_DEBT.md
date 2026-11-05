@@ -4,6 +4,24 @@ This register covers the formation increment. Existing layer obligations remain
 in their `.hm` graduation blocks, `DESIGN.md`, and `lean4/Hyperethics/OpenObligations.lean`.
 It does not supersede them or claim a repository-wide debt inventory.
 
+## Dated correction, 2026-11-04 — premise of FAMILY-HYPERMATH-LINK-159
+
+Live git refutes the "untracked" premise of the checkpoint 159 finding for the
+current checkouts. In the hypermath checkout, `docs/research/CLAUSE_INDEPENDENCE.md`
+is tracked in the primary checkout's index and has no uncommitted change. It is in
+the tree of `origin/main` at `1db85b3`, the commit that introduced it. The README
+link on line 47 resolves both on disk and on `origin/main`. The on-disk file is
+295,362 bytes, not the 291 KB recorded in checkpoint 159.
+
+The checkpoint 159 entry does not record which checkout the audit inspected, so
+this correction does not establish whether the file was untracked there. It
+supersedes the premise for the current primary checkout and for `origin/main`.
+On `origin/main` the route is not broken, because that publication includes the
+note. A source selection that omits the note would still break the route, so the
+release gate on the exact selected publication tree remains OPEN. The author and
+proof review of the note also remains OPEN. This correction discharges neither
+gate. The original checkpoint 159 text is retained below as the record.
+
 ## Checkpoint 159 — scheduled publication-link and claim-boundary audit
 
 The risk hotspot was the new Hyperphysics first-screen scope wording. Its
