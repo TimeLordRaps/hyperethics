@@ -1825,11 +1825,11 @@ manifest, so this was a change to what was checked and not a documentation edit.
   0.13.0, and those were two interpreters on one host, not a change to either.
   (This bullet gave only the `PATH` versions until 2026-09-23, and called the
   older numbers unexplained.)
-- Lean 4 **v4.14.0**, pinned by `lean4/lean-toolchain` and resolved by elan inside
-  the project, with Lake 5.0.0. The host's *default* toolchain is 4.34.0, so a
-  reader who runs `lean --version` outside `lean4/` will see a different number
-  than the one that built this. **No Lean dependencies, not even Mathlib**,
-  matching the Python side's commitment rather than describing it.
+- Lean 4 **v4.35.0**, pinned by `lean4/lean-toolchain` and resolved by elan inside
+  the project. The host's *default* toolchain is the same 4.35.0, so a reader who
+  runs `lean --version` outside `lean4/` sees the number that built this.
+  **No Lean dependencies, not even Mathlib**, matching the Python side's
+  commitment rather than describing it.
 - **No runtime dependencies.** The package imports only the standard library, so
   there are no dependency pins to record and no dependency source to trust. This
   is a design commitment stated in `DESIGN.md`, not an incidental fact. The
@@ -3511,8 +3511,8 @@ about whether the translation reads the sources correctly.
 
 - `OS_CAPABILITY_GUARD`: Linux and macOS execution and cross-platform build
   comparison were not run on this Windows host. The Lean build was run on one
-  toolchain, `leanprover/lean4:v4.14.0`, and no other was exercised — including
-  the 4.34.0 the host defaults to outside the project.
+  toolchain, `leanprover/lean4:v4.35.0`, and no other was exercised — including
+  the 4.35.0 the host defaults to outside the project.
 - `PERFORMANCE_OR_DURATION_EXCLUSION`: no exhaustive search over models was
   performed at any layer, except over the structures on one realm. There every
   structure was checked, eight in Python, and Lean proves the result for all of

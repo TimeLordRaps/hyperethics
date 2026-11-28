@@ -107,6 +107,17 @@ INDICES = ("past", "present", "future")
 
 #: The four kinds in Tyler's taxonomy of realities.
 #:
+#: **The taxonomy is owned by `hyperreality`.** The user-declared architecture
+#: of 2026-10-22 moves the kind declarations there, and that field is now
+#: canonical. This tuple is hyperethics' *reading* of the four kinds it needs
+#: in order to state `ax-thought-is-areal`, not a second declaration of the
+#: taxonomy.
+#:
+#: The move is a citation and not an import. This package declares
+#: `dependencies = []` and imports no field, so it cannot import `hyperreality`;
+#: it cites that field by name and by the kind names declared there. The same
+#: discipline `hyperlogic` uses to cite `hypermath`.
+#:
 #: PAIRWISE DISTINCT BY CONSTRUCTION, which is this module's rendering of
 #: ax-reality-kinds-are-separate: four distinct strings, and nothing else said
 #: about them. THEY CARRY NO ORDER AND NO DEGREE. Nothing compares two kinds,
@@ -115,7 +126,9 @@ INDICES = ("past", "present", "future")
 #:
 #: THE LIST IS NOT CLOSED in the spec: no axiom says these are the only kinds. A
 #: finite structure has to fix a carrier, so this tuple is a choice of structure
-#: and not a claim that the taxonomy ends here.
+#: and not a claim that the taxonomy ends here. `hyperreality` declares six,
+#: including `oreality` and a proposed `hypergeometric-reality`; hyperethics
+#: needs the four that its own axioms name.
 REALITY_KINDS = ("areality", "surreality", "preality", "base-reality")
 
 

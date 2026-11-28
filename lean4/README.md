@@ -73,7 +73,7 @@ Useful flags: `--inventory-only` skips Lean entirely and just counts what is
 declared, `--details` lists every declared name, `--timeout N` bounds each
 subprocess, `--lake PATH` points at a specific Lake.
 
-The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.14.0`,
+The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.35.0`,
 matching hypermath's. There are **no dependencies, not even Mathlib**: the
 package this translates commits to being dependency-free, and a translation that
 pulled in a library to state a foundation would not be translating that

@@ -18,7 +18,7 @@
     "src/hyperethics/capacity_outcome.py": "48bdc7c88673e0e34be66ff385212381761862cdc499f616710ba62d10497deb",
     "src/hyperethics/capture.py": "135190a967b201e31eda599e2419d54b483b3a43605d3fa69b0d3b52753239c1",
     "src/hyperethics/causal_protocol.py": "0de587421aaae04c57554b258ab881b7201dbe7af3c2553f1152d823c9cd507b",
-    "src/hyperethics/consciousness.py": "a2bbc60eff83101593431575ab764cf4b594103256b0bb2917ddd1ed1d576f2d",
+    "src/hyperethics/consciousness.py": "fa19f1ca67345aed5bbc7042ce486061a2a4c058e6f2a3aca9e6fe0358c58f34",
     "src/hyperethics/consent.py": "dfde132c4eb5ac1371a5536e468807b7abf3f35bea12b86046e35f94a382cf75",
     "src/hyperethics/constitutions.py": "f76922c2f5078fb9ef4136dd5ca635029a986266ed91f7bc2cc52da368c548e7",
     "src/hyperethics/controlled_mediator.py": "55277a8aa6ced65e41f4c5126d3e3b2016552df39c5ef41e644609718fcb1ff9",
@@ -143,5 +143,5 @@
     "tests/test_will_dynamics.py": "56aeb670307d098dbb04dfab881ad7c4509d49cfc8f6489d1288cb764a13aef3",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "0047c9fe0c954f38b04185cc63ff924260e1f9b80189bf21df35a63206120089"
+  "manifest_sha256": "33e891757592e15996149b55a7e3badca84794bd639b6370cfda11c89829d132"
 }
