@@ -25,10 +25,10 @@ class World:
     capacity: positive raises, negative lowers, absent means no change.
     ``consents`` holds (b, a) when b consents to a's encounter.
 
-    ASSUMPTION (the assistant's, not declared): an entity's lifts scale with its
-    own capacity. Raising an entity's capacity by a factor raises the
-    proportions it gives others by the same factor. Without this, raising a
-    capacity could never change what that capacity does for others.
+    USER-DECLARED direction (2026-12-02): one who receives love can more easily
+    provide it, so an entity's lifts rise with its capacity. The FORM used here,
+    lifts in direct proportion to capacity, is the assistant's choice and is
+    unbounded; see docs/love_operator.md for what it does under repetition.
     """
 
     name: str
@@ -250,7 +250,7 @@ def run_experiment() -> dict[str, object]:
             "readings_disagree": report(disagreeing_balances_world(), "small", "large"),
         },
         "not_established": [
-            "That an entity's lifts scale with its own capacity; this is the assistant's assumption.",
+            "The form in which lifts rise with capacity; direct proportion is the assistant's choice.",
             "Whether raising power sums over others or is compared entity by entity.",
             "Any link to L1_entity.hm or L4_consent.hm; no layer file is changed.",
             "Any claim about a person, a measurement procedure, or a moral ranking.",

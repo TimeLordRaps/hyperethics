@@ -22,6 +22,11 @@ and every definition below are worded by the assistant.
 - Asked whether balance is measured by what each side gives relative to its own
   weight, or by how much capacity each actually adds to the other (2026-12-02):
   "By receiver is what I meant though"
+- Asked whether an entity's capacity to give rises when its capacity rises
+  (2026-12-02), given with two open questions of his own, whether that capacity
+  is bounded and whether it plateaus or keeps growing: "I think the general
+  statement of one who receives love from others can more easily provide it to
+  others."
 
 ## What they say, plainly
 
@@ -53,10 +58,20 @@ lowers. b either **consents** to a's encounter or does not.
 | Contribution order | which of two entities adds more to the other |
 | Balance | what a adds to b less what b adds to a; zero is balance |
 
-[FRAME] One assumption is the assistant's: an entity's lifts scale with its own
-capacity, so raising an entity's capacity by some factor raises the proportions
-it gives others by the same factor. Without some such link, raising a capacity
-could never change what it does for others, and absolute love would be empty.
+**Receiving raises giving.** Declared above: one who receives love can more
+easily provide it. So an entity's lifts rise when its capacity rises. Without
+some such link, raising a capacity could never change what it does for others,
+and absolute love would be empty.
+
+[OPEN] How the lifts rise is not declared. The script uses the simplest form,
+lifts in direct proportion to the giver's capacity, and that choice is the
+assistant's. OBSERVED with the script: under that form, two entities that raise
+each other by half every round, both starting at capacity 1, reach 1.75, 4.21,
+22.6, 1237 and about 41 million in five rounds. The continuous version,
+growth equal to a constant times capacity times capacity, reaches infinity in
+finite time. A form with a ceiling, lift equal to a maximum times
+capacity / (capacity + k), does not: the same pair grows by a steady factor
+near 1.5 per round.
 
 ## What the finite cases show
 
@@ -110,8 +125,9 @@ value, and this reading leaves those sentences true.
 
 ## What this does not establish
 
-- [FRAME] That lifts scale with the giver's capacity. It is the assistant's
-  assumption, above.
+- [OPEN] The form in which lifts rise with the giver's capacity: in direct
+  proportion (as coded, and unbounded), toward a ceiling, or otherwise. The
+  direction is declared; the form and any bound are not.
 - [OPEN] Whether raising power is a sum over others or is compared entity by
   entity. A sum lets many small raises equal one large one.
 - [OPEN] The link to `L1_entity.hm` and `L4_consent.hm`. Consent here is one
