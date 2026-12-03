@@ -5,7 +5,8 @@ synthetic: a handful of named entities with exact rational weights. Nothing is
 an observation of a person, and nothing here is an axiom of any layer file.
 
 The seeds are USER-DECLARED and recorded verbatim in ``docs/love_operator.md``.
-The definitions below are the assistant's reading of them.
+The definitions below are the assistant's reading of them. Balance is measured
+by receiver, as declared on 2026-12-02.
 """
 
 from __future__ import annotations
@@ -20,9 +21,14 @@ class World:
     """Entities with a weighted capacity and what one encounter does to another.
 
     ``weight[e]`` is e's capacity, a positive rational. ``lift[(a, b)]`` is the
-    proportion by which a's encounter changes b's capacity: positive raises,
-    negative lowers, absent means no change. ``consents`` holds (b, a) when b
-    consents to a's encounter.
+    proportion by which a's encounter changes b's capacity at a's present
+    capacity: positive raises, negative lowers, absent means no change.
+    ``consents`` holds (b, a) when b consents to a's encounter.
+
+    ASSUMPTION (the assistant's, not declared): an entity's lifts scale with its
+    own capacity. Raising an entity's capacity by a factor raises the
+    proportions it gives others by the same factor. Without this, raising a
+    capacity could never change what that capacity does for others.
     """
 
     name: str
@@ -60,15 +66,19 @@ def base_love(world: World, agent: str, patient: str) -> bool:
     return keeps_floor(world, agent, patient) and consented(world, agent, patient)
 
 
-def raising_power(world: World, entity: str) -> F:
-    """The object of love: an entity's capacity to raise capacity in others.
+def contribution(world: World, agent: str, patient: str) -> F:
+    """The capacity the agent actually adds to the patient: measured at the receiver."""
+    return world.weight[patient] * world.lift_of(agent, patient)
 
-    Its weight times the proportions by which it raises each other entity,
-    counted only where the base case holds. A raise given without consent, or
-    by an entity that lowers that same patient, is not counted.
+
+def raising_power(world: World, entity: str) -> F:
+    """The object of love: the capacity an entity actually adds to others.
+
+    Summed over the others it raises where the base case holds. A raise given
+    without consent, or to a patient it lowers, is not counted.
     """
-    return world.weight[entity] * sum(
-        (world.lift_of(entity, other) for other in world.weight
+    return sum(
+        (contribution(world, entity, other) for other in world.weight
          if other != entity and base_love(world, entity, other)),
         F(0),
     )
@@ -76,9 +86,14 @@ def raising_power(world: World, entity: str) -> F:
 
 def after(world: World, agent: str, patient: str) -> World:
     """The world once the agent's encounter with the patient has happened."""
+    factor = 1 + world.lift_of(agent, patient)
     weight = dict(world.weight)
-    weight[patient] = weight[patient] * (1 + world.lift_of(agent, patient))
-    return World(world.name, weight, world.lift, world.consents)
+    weight[patient] = weight[patient] * factor
+    lift = {
+        pair: value * factor if pair[0] == patient else value
+        for pair, value in world.lift.items()
+    }
+    return World(world.name, weight, lift, world.consents)
 
 
 def absolute_love(world: World, agent: str, patient: str) -> bool:
@@ -111,31 +126,37 @@ def heavier(world: World, left: str, right: str) -> bool:
     return world.weight[left] > world.weight[right]
 
 
-def raises_more(world: World, left: str, right: str) -> bool:
-    """The raising order: left grows right proportionately more than right grows left."""
+def proportionately_more(world: World, left: str, right: str) -> bool:
+    """Left grows right by a larger proportion than right grows left."""
     return world.lift_of(left, right) > world.lift_of(right, left)
 
 
+def adds_more(world: World, left: str, right: str) -> bool:
+    """The contribution order: left adds more capacity to right than right adds to left."""
+    return contribution(world, left, right) > contribution(world, right, left)
+
+
 def orders_oppose(world: World, left: str, right: str) -> bool:
-    """One entity is heavier while the other raises proportionately more."""
-    return (heavier(world, left, right) and raises_more(world, right, left)) or (
-        heavier(world, right, left) and raises_more(world, left, right)
+    """One entity is heavier while the other adds more."""
+    return (heavier(world, left, right) and adds_more(world, right, left)) or (
+        heavier(world, right, left) and adds_more(world, left, right)
     )
 
 
-def balance_by_giver(world: World, left: str, right: str) -> F:
-    """Candidate A: each side's own weight times the proportion it raises the other.
+def balance(world: World, left: str, right: str) -> F:
+    """Balance by receiver, as declared: what left adds to right less what right adds to left.
 
-    Zero means balanced; positive means left gives more. Under this reading a
-    smaller capacity balances a larger one exactly when its proportional raise
-    is larger by the inverse ratio of the weights.
+    Zero means balanced; positive means left adds more.
+    """
+    return contribution(world, left, right) - contribution(world, right, left)
+
+
+def balance_by_giver(world: World, left: str, right: str) -> F:
+    """The reading NOT meant: each side's own weight times the proportion it raises the other.
+
+    Kept only so the case where the two readings disagree stays visible.
     """
     return world.weight[left] * world.lift_of(left, right) - world.weight[right] * world.lift_of(right, left)
-
-
-def balance_by_receiver(world: World, left: str, right: str) -> F:
-    """Candidate B: the amount of capacity each side actually adds to the other."""
-    return world.weight[right] * world.lift_of(left, right) - world.weight[left] * world.lift_of(right, left)
 
 
 def sign(value: F) -> int:
@@ -143,7 +164,7 @@ def sign(value: F) -> int:
 
 
 def opposite_orders_world() -> World:
-    """A small capacity that grows a large one proportionately more, in balance."""
+    """A small capacity that grows a large one proportionately more."""
     return World(
         "opposite-orders",
         {"small": F(2), "large": F(8), "third": F(3)},
@@ -152,8 +173,18 @@ def opposite_orders_world() -> World:
     )
 
 
+def balanced_world() -> World:
+    """A small capacity that balances a large one while growing it proportionately less."""
+    return World(
+        "balanced",
+        {"small": F(2), "large": F(8)},
+        {("small", "large"): F(1, 16), ("large", "small"): F(1, 4)},
+        frozenset({("large", "small"), ("small", "large")}),
+    )
+
+
 def unconsented_world() -> World:
-    """The same raises with the larger entity's consent withheld."""
+    """The opposite-orders raises with the larger entity's consent withheld."""
     base = opposite_orders_world()
     return World("raise-without-consent", base.weight, base.lift,
                  base.consents - {("large", "small")})
@@ -180,9 +211,9 @@ def lowering_world() -> World:
 
 
 def disagreeing_balances_world() -> World:
-    """A pair the two balance candidates judge in opposite directions."""
+    """A pair the receiver and giver readings judge in opposite directions."""
     return World(
-        "balance-candidates-disagree",
+        "readings-disagree",
         {"small": F(2), "large": F(8)},
         {("small", "large"): F(1, 4), ("large", "small"): F(1, 8)},
         frozenset({("large", "small"), ("small", "large")}),
@@ -195,28 +226,31 @@ def report(world: World, left: str, right: str) -> dict[str, object]:
         "pair": [left, right],
         "weights": [str(world.weight[left]), str(world.weight[right])],
         "lifts": [str(world.lift_of(left, right)), str(world.lift_of(right, left))],
+        "contributions": [str(contribution(world, left, right)), str(contribution(world, right, left))],
         "base_love": [base_love(world, left, right), base_love(world, right, left)],
         "absolute_love": [absolute_love(world, left, right), absolute_love(world, right, left)],
         "love_depth": [love_depth(world, left, right), love_depth(world, right, left)],
         "raising_power": [str(raising_power(world, left)), str(raising_power(world, right))],
         "orders_oppose": orders_oppose(world, left, right),
-        "balance_by_giver": str(balance_by_giver(world, left, right)),
-        "balance_by_receiver": str(balance_by_receiver(world, left, right)),
+        "balance": str(balance(world, left, right)),
+        "balance_by_giver_not_meant": str(balance_by_giver(world, left, right)),
     }
 
 
 def run_experiment() -> dict[str, object]:
     return {
         "classification": "FRAME",
+        "balance_reading": "receiver (USER-DECLARED 2026-12-02)",
         "cases": {
             "opposite_orders": report(opposite_orders_world(), "small", "large"),
+            "balanced": report(balanced_world(), "small", "large"),
             "raise_without_consent": report(unconsented_world(), "small", "large"),
             "dead_end": report(dead_end_world(), "giver", "receiver"),
             "consented_lowering": report(lowering_world(), "agent", "patient"),
-            "balance_candidates_disagree": report(disagreeing_balances_world(), "small", "large"),
+            "readings_disagree": report(disagreeing_balances_world(), "small", "large"),
         },
         "not_established": [
-            "Which balance candidate is intended; they disagree on a named case.",
+            "That an entity's lifts scale with its own capacity; this is the assistant's assumption.",
             "Whether raising power sums over others or is compared entity by entity.",
             "Any link to L1_entity.hm or L4_consent.hm; no layer file is changed.",
             "Any claim about a person, a measurement procedure, or a moral ranking.",
