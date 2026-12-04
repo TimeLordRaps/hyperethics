@@ -117,6 +117,109 @@ def test_malformed_worlds_are_refused():
         L.World("bad", {"a": F(1)}, {("a", "a"): F(1, 2)}, frozenset())
     with pytest.raises(ValueError):
         L.World("bad", {"a": F(1)}, {}, frozenset({("a", "ghost")}))
+    two = {"a": F(1), "b": F(1)}
+    with pytest.raises(ValueError):
+        L.World("bad", two, {("a", "b"): F(1, 2)}, frozenset(), ability={"a": F(1, 4)})
+    with pytest.raises(ValueError):
+        L.World("bad", two, {}, frozenset(), ability={"a": F(-1)})
+    with pytest.raises(ValueError):
+        L.World("bad", two, {}, frozenset(), resonance={("a", "b"): F(3, 2)})
+
+
+def test_those_who_receive_alike_and_decide_differently_part_into_source_and_sink():
+    world = L.flows_world()
+    for entity in ("returner", "keeper", "unable"):
+        assert L.received(world, entity) == 2
+    assert L.net_flow(world, "returner") == 1
+    assert L.net_flow(world, "keeper") == F(-7, 4)
+    assert L.net_flow(world, "elder") == F(11, 4)
+    assert [L.role(world, e) for e in ("elder", "returner", "keeper")] == ["source", "source", "sink"]
+
+
+def test_use_of_ability_judges_only_what_was_decided():
+    world = L.flows_world()
+    assert L.use_of_ability(world, "elder") == 1
+    assert L.use_of_ability(world, "returner") == F(3, 7)
+    assert L.use_of_ability(world, "keeper") == F(1, 28)
+    # Net flow calls an entity that can give nothing a sink; use of ability does not judge it.
+    assert L.role(world, "unable") == "sink"
+    assert L.use_of_ability(world, "unable") is None
+    assert L.use_of_ability(L.opposite_orders_world(), "small") is None
+
+
+def test_use_of_ability_is_undefined_where_nobody_consents():
+    base = L.flows_world()
+    closed = L.World("closed", base.weight, {}, frozenset(), ability=base.ability)
+    assert L.use_of_ability(closed, "keeper") is None
+
+
+def test_receiving_raises_the_ease_and_leaves_the_decision_where_it_was():
+    world = L.flows_world()
+    later = L.after(world, "elder", "keeper")
+    assert world.ability["keeper"] == F(1, 2) and later.ability["keeper"] == F(3, 4)
+    assert L.offered_power(world, "keeper") == F(1, 4)
+    assert L.offered_power(later, "keeper") == F(3, 8)
+    assert L.use_of_ability(later, "keeper") == L.use_of_ability(world, "keeper") == F(1, 28)
+
+
+def test_love_counted_where_it_lands_favours_the_one_who_gives_to_kin():
+    world = L.resonance_world()
+    assert L.offered_power(world, "insider") == L.offered_power(world, "bridger") == 2
+    assert L.use_of_ability(world, "insider") == L.use_of_ability(world, "bridger") == F(1, 3)
+    assert L.raising_power(world, "insider") == 2
+    assert L.raising_power(world, "bridger") == F(1, 2)
+    assert L.landing_share(world, "insider") == 1
+    assert L.landing_share(world, "bridger") == F(1, 4)
+
+
+def test_the_gap_between_kin_and_stranger_compounds():
+    world = L.resonance_world()
+    kin = L.after(world, "insider", "kin")
+    stranger = L.after(world, "bridger", "stranger")
+    assert kin.weight["kin"] == 6 and stranger.weight["stranger"] == F(9, 2)
+    assert kin.ability["kin"] == F(3, 4) and stranger.ability["stranger"] == F(9, 16)
+
+
+def test_the_love_network_conserves_what_flows():
+    world = L.flows_world()
+    edges = L.flow_edges(world)
+    assert len(edges) == 6
+    total = sum(edges.values())
+    assert total == F(33, 4)
+    assert total == sum(L.raising_power(world, e) for e in world.weight)
+    assert total == sum(L.received(world, e) for e in world.weight)
+    assert sum(L.net_flow(world, e) for e in world.weight) == 0
+
+
+def test_phases_reproduce_the_resonance_world():
+    base = L.resonance_world()
+    phased = L.with_phases(base, L.RESONANCE_PHASES)
+    for agent in base.weight:
+        for patient in base.weight:
+            if agent != patient:
+                assert L.contribution(phased, agent, patient) == L.contribution(base, agent, patient)
+
+
+def test_resonance_oscillates_and_averages_one_half_over_a_turn():
+    rows = L.oscillation(12)
+    resonance = [F(row["stranger_resonance"]) for row in rows]
+    assert resonance[:6] == [F(1, 4), F(0), F(1, 4), F(3, 4), F(1), F(3, 4)]
+    assert resonance[6:] == resonance[:6]
+    assert sum(resonance[:6]) / 6 == F(1, 2)
+    assert [F(row["bridger_lands"]) for row in rows[:6]] == [F(1, 2), 0, F(1, 2), F(3, 2), 2, F(3, 2)]
+    assert all(F(row["insider_lands"]) == 2 for row in rows)
+
+
+def test_local_coherence_without_global_coherence_is_an_in_group():
+    base = L.resonance_world()
+    phases = L.phases_at(L.RESONANCE_PHASES, L.RESONANCE_FREQUENCY, 1)
+    world = L.with_phases(base, phases)
+    assert L.local_coherence(world, phases, "insider") == 1
+    assert L.local_coherence(world, phases, "bridger") == 0
+    assert L.global_coherence(phases) == F(1, 4)
+    assert ("bridger", "stranger") in L.flow_edges(world)
+    in_phase = L.phases_at(L.RESONANCE_PHASES, L.RESONANCE_FREQUENCY, 4)
+    assert L.global_coherence(in_phase) == 1
 
 
 def test_the_report_is_frame_and_names_what_it_does_not_establish():
@@ -126,4 +229,8 @@ def test_the_report_is_frame_and_names_what_it_does_not_establish():
     assert result["cases"]["opposite_orders"]["orders_oppose"] is True
     assert result["cases"]["balanced"]["balance"] == "0"
     assert result["cases"]["raise_without_consent"]["base_love"] == [False, True]
-    assert len(result["not_established"]) == 4
+    assert result["flows"]["keeper"]["role"] == "sink"
+    assert result["flows"]["unable"]["use_of_ability"] is None
+    assert result["resonance"]["kin_after"] == "6"
+    assert len(result["network"]["oscillation"]) == 6
+    assert len(result["not_established"]) == 7

@@ -6,13 +6,14 @@ an observation of a person, and nothing here is an axiom of any layer file.
 
 The seeds are USER-DECLARED and recorded verbatim in ``docs/love_operator.md``.
 The definitions below are the assistant's reading of them. Balance is measured
-by receiver, as declared on 2026-12-02.
+by receiver, as declared on 2026-12-02. Ability and decision are kept apart, as
+declared on 2026-12-03, and love lands in proportion to the pair's resonance.
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction as F
 
 
@@ -21,20 +22,28 @@ class World:
     """Entities with a weighted capacity and what one encounter does to another.
 
     ``weight[e]`` is e's capacity, a positive rational. ``lift[(a, b)]`` is the
-    proportion by which a's encounter changes b's capacity at a's present
-    capacity: positive raises, negative lowers, absent means no change.
-    ``consents`` holds (b, a) when b consents to a's encounter.
+    proportion by which a chooses to change b's capacity: positive raises,
+    negative lowers, absent means no change. ``consents`` holds (b, a) when b
+    consents to a's encounter.
 
-    USER-DECLARED direction (2026-12-02): one who receives love can more easily
-    provide it, so an entity's lifts rise with its capacity. The FORM used here,
-    lifts in direct proportion to capacity, is the assistant's choice and is
-    unbounded; see docs/love_operator.md for what it does under repetition.
+    ``ability[a]``, when stated, is the largest proportion a can raise anyone
+    by, and every lift of a stays within it. The lift is a's decision.
+    ``resonance[(a, b)]``, from 0 to 1, is the share of a's lift that b takes
+    in; a pair not stated takes in all of it.
+
+    USER-DECLARED direction (2026-12-02, refined 2026-12-03): one who receives
+    love can more easily provide it. Here a raised entity's ability and lifts
+    rise by the same factor, so the share of its ability it chooses to use is
+    unchanged until it decides otherwise. The FORM, direct proportion, is the
+    assistant's choice and is unbounded; see docs/love_operator.md.
     """
 
     name: str
     weight: dict[str, F]
     lift: dict[tuple[str, str], F]
     consents: frozenset[tuple[str, str]]
+    ability: dict[str, F] = field(default_factory=dict)
+    resonance: dict[tuple[str, str], F] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if any(value <= 0 for value in self.weight.values()):
@@ -47,9 +56,27 @@ class World:
         for patient, agent in self.consents:
             if agent not in self.weight or patient not in self.weight:
                 raise ValueError(f"consent names an unknown entity: {patient}, {agent}")
+        for entity, value in self.ability.items():
+            if entity not in self.weight or value < 0:
+                raise ValueError(f"an ability names an unknown entity or is negative: {entity}")
+        for (agent, patient), value in self.lift.items():
+            if agent in self.ability and value > self.ability[agent]:
+                raise ValueError(f"{agent} cannot raise beyond its ability")
+        for (agent, patient), value in self.resonance.items():
+            if agent not in self.weight or patient not in self.weight or agent == patient:
+                raise ValueError(f"resonance names an unknown or reflexive pair: {agent}, {patient}")
+            if not 0 <= value <= 1:
+                raise ValueError("resonance is a share from 0 to 1")
 
     def lift_of(self, agent: str, patient: str) -> F:
         return self.lift.get((agent, patient), F(0))
+
+    def resonance_of(self, agent: str, patient: str) -> F:
+        return self.resonance.get((agent, patient), F(1))
+
+    def landed(self, agent: str, patient: str) -> F:
+        """The proportion of the patient's capacity the lift actually changes."""
+        return self.lift_of(agent, patient) * self.resonance_of(agent, patient)
 
 
 def keeps_floor(world: World, agent: str, patient: str) -> bool:
@@ -68,6 +95,11 @@ def base_love(world: World, agent: str, patient: str) -> bool:
 
 def contribution(world: World, agent: str, patient: str) -> F:
     """The capacity the agent actually adds to the patient: measured at the receiver."""
+    return world.weight[patient] * world.landed(agent, patient)
+
+
+def offered(world: World, agent: str, patient: str) -> F:
+    """What the agent chose to give the patient, valued at the receiver, before resonance."""
     return world.weight[patient] * world.lift_of(agent, patient)
 
 
@@ -86,14 +118,18 @@ def raising_power(world: World, entity: str) -> F:
 
 def after(world: World, agent: str, patient: str) -> World:
     """The world once the agent's encounter with the patient has happened."""
-    factor = 1 + world.lift_of(agent, patient)
+    factor = 1 + world.landed(agent, patient)
     weight = dict(world.weight)
     weight[patient] = weight[patient] * factor
     lift = {
         pair: value * factor if pair[0] == patient else value
         for pair, value in world.lift.items()
     }
-    return World(world.name, weight, lift, world.consents)
+    ability = {
+        entity: value * factor if entity == patient else value
+        for entity, value in world.ability.items()
+    }
+    return World(world.name, weight, lift, world.consents, ability, world.resonance)
 
 
 def absolute_love(world: World, agent: str, patient: str) -> bool:
@@ -163,6 +199,115 @@ def sign(value: F) -> int:
     return (value > 0) - (value < 0)
 
 
+def received(world: World, entity: str) -> F:
+    """What the others actually add to the entity, where the base case holds."""
+    return sum(
+        (contribution(world, other, entity) for other in world.weight
+         if other != entity and base_love(world, other, entity)),
+        F(0),
+    )
+
+
+def net_flow(world: World, entity: str) -> F:
+    """Raising power less what is received: above zero a source, below zero a sink."""
+    return raising_power(world, entity) - received(world, entity)
+
+
+def role(world: World, entity: str) -> str:
+    return {1: "source", 0: "even", -1: "sink"}[sign(net_flow(world, entity))]
+
+
+def offered_power(world: World, entity: str) -> F:
+    """What the entity chose to give, where the base case holds: the decision."""
+    return sum(
+        (offered(world, entity, other) for other in world.weight
+         if other != entity and base_love(world, entity, other)),
+        F(0),
+    )
+
+
+def possible_giving(world: World, entity: str) -> F | None:
+    """The most the entity could offer: its ability over every other that consents to it."""
+    if entity not in world.ability:
+        return None
+    return world.ability[entity] * sum(
+        (world.weight[other] for other in world.weight
+         if other != entity and consented(world, entity, other)),
+        F(0),
+    )
+
+
+def use_of_ability(world: World, entity: str) -> F | None:
+    """The share of what it could offer that the entity chose to offer.
+
+    Undefined where it could offer nothing, so an entity unable to give is not
+    judged by it.
+    """
+    possible = possible_giving(world, entity)
+    if possible is None or possible == 0:
+        return None
+    return offered_power(world, entity) / possible
+
+
+def landing_share(world: World, entity: str) -> F | None:
+    """How much of what the entity offered is taken in: raising power over offer."""
+    offer = offered_power(world, entity)
+    if offer == 0:
+        return None
+    return raising_power(world, entity) / offer
+
+
+# Value phases are counted in sixths of a turn, so every cosine below is exact.
+COS_SIXTH = (F(1), F(1, 2), F(-1, 2), F(-1), F(-1, 2), F(1, 2))
+
+
+def phase_resonance(phase_a: int, phase_b: int) -> F:
+    """Resonance from two value phases: (1 + cos of the gap) / 2; 1 in phase, 0 opposite."""
+    return (1 + COS_SIXTH[(phase_a - phase_b) % 6]) / 2
+
+
+def phases_at(start: dict[str, int], frequency: dict[str, int], t: int) -> dict[str, int]:
+    """Each phase moves by its own frequency, in sixths of a turn, every round."""
+    return {entity: (phase + frequency.get(entity, 0) * t) % 6 for entity, phase in start.items()}
+
+
+def with_phases(world: World, phases: dict[str, int]) -> World:
+    """The same world with every pair's resonance set by the two phases."""
+    resonance = {
+        (agent, patient): phase_resonance(phases[agent], phases[patient])
+        for agent in world.weight for patient in world.weight if agent != patient
+    }
+    return World(world.name, world.weight, world.lift, world.consents, world.ability, resonance)
+
+
+def flow_edges(world: World) -> dict[tuple[str, str], F]:
+    """The love network: an edge for each decision to raise where the base case holds,
+    carrying what lands. An edge stays when resonance lets nothing land."""
+    return {
+        (agent, patient): contribution(world, agent, patient)
+        for (agent, patient), value in world.lift.items()
+        if value > 0 and base_love(world, agent, patient)
+    }
+
+
+def coherence(phases: dict[str, int], members: object) -> F:
+    """Squared order parameter of the members' phases: 1 when all agree, 0 when they cancel."""
+    group = sorted(set(members))  # type: ignore[call-overload]
+    total = sum((COS_SIXTH[(phases[a] - phases[b]) % 6] for a in group for b in group), F(0))
+    return total / len(group) ** 2
+
+
+def local_coherence(world: World, phases: dict[str, int], entity: str) -> F:
+    """Coherence of an entity with those it exchanges love with in the network."""
+    edges = flow_edges(world)
+    near = {entity} | {b for a, b in edges if a == entity} | {a for a, b in edges if b == entity}
+    return coherence(phases, near)
+
+
+def global_coherence(phases: dict[str, int]) -> F:
+    return coherence(phases, phases)
+
+
 def opposite_orders_world() -> World:
     """A small capacity that grows a large one proportionately more."""
     return World(
@@ -220,6 +365,81 @@ def disagreeing_balances_world() -> World:
     )
 
 
+def everyone_consents(names: tuple[str, ...]) -> frozenset[tuple[str, str]]:
+    return frozenset((patient, agent) for agent in names for patient in names if agent != patient)
+
+
+def flows_world() -> World:
+    """Three entities who receive alike and decide differently, and an elder who raises them."""
+    names = ("elder", "returner", "keeper", "unable")
+    return World(
+        "flows",
+        {"elder": F(8), "returner": F(4), "keeper": F(4), "unable": F(2)},
+        {
+            ("elder", "returner"): F(1, 2), ("elder", "keeper"): F(1, 2), ("elder", "unable"): F(1, 2),
+            ("returner", "elder"): F(1, 4), ("returner", "unable"): F(1, 2),
+            ("keeper", "elder"): F(1, 32),
+        },
+        everyone_consents(names),
+        ability={"elder": F(1, 2), "returner": F(1, 2), "keeper": F(1, 2), "unable": F(0)},
+    )
+
+
+def resonance_world() -> World:
+    """Two givers who offer alike: one to kin who takes all of it in, one across a gap."""
+    names = ("insider", "bridger", "kin", "stranger")
+    return World(
+        "resonance",
+        {name: F(4) for name in names},
+        {("insider", "kin"): F(1, 2), ("bridger", "stranger"): F(1, 2)},
+        everyone_consents(names),
+        ability={name: F(1, 2) for name in names},
+        resonance={("insider", "stranger"): F(1, 4), ("bridger", "stranger"): F(1, 4)},
+    )
+
+
+RESONANCE_PHASES = {"insider": 0, "bridger": 0, "kin": 0, "stranger": 2}
+RESONANCE_FREQUENCY = {"stranger": 1}
+
+
+def oscillation(rounds: int = 6) -> list[dict[str, object]]:
+    """The resonance world as the stranger's phase turns by a sixth each round."""
+    base = resonance_world()
+    rows = []
+    for t in range(rounds):
+        phases = phases_at(RESONANCE_PHASES, RESONANCE_FREQUENCY, t)
+        world = with_phases(base, phases)
+        rows.append({
+            "round": t,
+            "stranger_resonance": str(world.resonance_of("bridger", "stranger")),
+            "insider_lands": str(raising_power(world, "insider")),
+            "bridger_lands": str(raising_power(world, "bridger")),
+            "local_coherence": {e: str(local_coherence(world, phases, e)) for e in ("insider", "bridger")},
+            "global_coherence": str(global_coherence(phases)),
+        })
+    return rows
+
+
+def text(value: F | None) -> str | None:
+    return None if value is None else str(value)
+
+
+def flow_report(world: World) -> dict[str, dict[str, object]]:
+    return {
+        entity: {
+            "weight": str(world.weight[entity]),
+            "offered": str(offered_power(world, entity)),
+            "given": str(raising_power(world, entity)),
+            "received": str(received(world, entity)),
+            "net_flow": str(net_flow(world, entity)),
+            "role": role(world, entity),
+            "use_of_ability": text(use_of_ability(world, entity)),
+            "landing_share": text(landing_share(world, entity)),
+        }
+        for entity in world.weight
+    }
+
+
 def report(world: World, left: str, right: str) -> dict[str, object]:
     return {
         "world": world.name,
@@ -249,9 +469,22 @@ def run_experiment() -> dict[str, object]:
             "consented_lowering": report(lowering_world(), "agent", "patient"),
             "readings_disagree": report(disagreeing_balances_world(), "small", "large"),
         },
+        "flows": flow_report(flows_world()),
+        "resonance": {
+            "entities": flow_report(resonance_world()),
+            "kin_after": str(after(resonance_world(), "insider", "kin").weight["kin"]),
+            "stranger_after": str(after(resonance_world(), "bridger", "stranger").weight["stranger"]),
+        },
+        "network": {
+            "flows_edges": {f"{a}->{b}": str(v) for (a, b), v in flow_edges(flows_world()).items()},
+            "oscillation": oscillation(),
+        },
         "not_established": [
-            "The form in which lifts rise with capacity; direct proportion is the assistant's choice.",
+            "The form in which ability and lifts rise with capacity; direct proportion is the assistant's choice.",
             "Whether raising power sums over others or is compared entity by entity.",
+            "Whether moral intent is judged by what is offered or by what lands; resonance makes them differ.",
+            "The measure and level of coherent morality: net flow, use of ability, or both.",
+            "Whether love received pulls phases together; here phases only turn at fixed rates.",
             "Any link to L1_entity.hm or L4_consent.hm; no layer file is changed.",
             "Any claim about a person, a measurement procedure, or a moral ranking.",
         ],
