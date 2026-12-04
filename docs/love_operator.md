@@ -111,6 +111,14 @@ Asked later the same day (2026-12-04):
 > nature of the group you fit yourself into. Does any other system evolve out
 > that we could possibly regulate around.
 
+Answered the same day (2026-12-04), when asked whether what one can give
+doubles, more than doubles or less than doubles when one's capacity doubles:
+
+> capacity less than doubles if they are narcissistic because some of the love
+> capacity is used on themselves, if not then more than double because love is
+> compounding, love equalling exactly double would probably be a very self aware
+> and self conscious individual
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -175,6 +183,13 @@ of those one has chosen? If so, love and morals are relative to the group one
 places oneself in. And is there something else, not relative in that way, that
 could be regulated around?
 
+Answered the same day: how giving follows capacity is not one law for everyone.
+It is a trait of the person. Double a narcissistic person's capacity and what
+they give to others less than doubles, because part of it goes to themselves.
+Double anyone else's and what they give more than doubles, because love
+compounds. A person whose giving exactly doubles stands on the line between the
+two, and is probably someone very aware of themselves.
+
 ## Definitions
 
 A finite world has named entities. Each has a **weight**, a positive number:
@@ -210,6 +225,8 @@ lowers. b either **consents** to a's encounter or does not.
 | Return ratio | what an entity gives over what it receives, both where they land |
 | Value-rhythm | a phase for each of the six components of a will |
 | Care | what lands; when it lands it moves the receiver's present and variable will toward the giver's |
+| Disposition | how an entity's giving follows a rise in its capacity: by less (narcissistic), by the same (self-aware), by more (compounding) |
+| Used on oneself | the part of a capacity that does not reach others because the entity spends it on itself |
 
 **Receiving raises giving.** Declared above: one who receives love can more
 easily provide it. So when an entity is raised, its ability and its lifts rise
@@ -590,7 +607,8 @@ each using all of its ability:
   over the group's, not one's capacity over the group's.
 - Where ability rises faster than capacity, the larger are sources, as asked.
   Where it rises slower, the smaller are. The exponent of the declared power
-  law of love and power decides it, and the exponent is not declared.
+  law of love and power decides it. It was not declared when this was written.
+  It was declared afterwards as a trait of each person: see the next section.
 
 **Capacity as a record.** Three entities start equal and give at different
 rates. Under the plain reading the one who gives most ends below its group,
@@ -626,6 +644,119 @@ them is not declared.
   tells the two groups above apart.
 - **Evenness of landing**: the separation factor of 1, at which groups stay
   level however large the giver. Below it they part without bound.
+
+## When capacity doubles: three dispositions
+
+Declared on 2026-12-04 and recorded above, in answer to the question the
+section before this one left open. The arithmetic is in the love calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi), on synthetic entities. No one's disposition has been
+measured. The worlds built in this repository still give every entity an
+ability in step with its capacity.
+
+**The test, as declared.** Watch one entity while its capacity rises, and
+compare how much its giving rose.
+
+| Capacity goes from 1 to 2, and giving goes from 1 to | Disposition |
+|---|---|
+| 3/2, less than double | narcissistic |
+| 2, exactly double | self-aware |
+| 3, more than double | compounding |
+
+The names are the declaration's, shortened: "narcissistic", "a very self aware
+and self conscious individual", and for the one that is neither, "compounding".
+The test reads only how the giving moved. It does not say why.
+
+**What the test asks of the part kept.** Write giving as capacity less what is
+used on oneself. The declared reason then has an exact consequence.
+
+- Giving rises less than capacity exactly when what is kept grows by more than
+  the capacity did, or appears where nothing was kept. Checked for every pair
+  on a grid of capacities, rises and amounts kept.
+- One who keeps the same share of whatever it has is exactly in step, whatever
+  the share: a tenth, a half or nine tenths. By the declared test it is
+  self-aware, not narcissistic.
+- One who keeps the same amount, a fixed need, more than doubles its giving
+  when its capacity doubles. From 2 to 4 with 1 kept, giving goes from 1 to 3.
+  By the declared test it is compounding.
+- So the declaration places narcissism in a share kept that grows as capacity
+  grows, and not in keeping something for oneself. The second and third lines
+  are what the arithmetic shows. They are not declared. [OPEN]
+
+**A form for the three.** To put the three in one group the calculus gives each
+entity an exponent: giving is capacity to that power. One half stands for
+narcissistic, 1 for self-aware, 2 for compounding. The form and the three
+numbers are the assistant's.
+
+| Capacity | narcissistic gives | self-aware gives | compounding gives |
+|---|---|---|---|
+| 1/4 | 1/2 | 1/4 | 1/16 |
+| 1 | 1 | 1 | 1 |
+| 4 | 2 | 4 | 16 |
+
+At capacity 4 the narcissistic entity uses 2 on itself, and the compounding one
+gives 12 beyond its capacity. At capacity 1 the three cannot be told apart.
+Below 1 the form reverses: the narcissistic entity gives more than it has,
+which is not what was declared. The form is used here only from 1 up, and what
+a narcissistic entity of small capacity gives is not settled. [OPEN]
+
+**Does above the group mean source?** The table in the section before this one
+was written as three possible laws. They are now three kinds of entity. Take
+capacities 1, 4 and 16, everyone giving all it can, and compare each one's
+share of what is given with its share of capacity: above zero a source, below
+zero a sink.
+
+| A group of | the 1 | the 4 | the 16 |
+|---|---|---|---|
+| the narcissistic | +2/21 | +2/21 | −4/21 |
+| the self-aware | 0 | 0 | 0 |
+| the compounding | −4/91 | −12/91 | +16/91 |
+
+Among the compounding the rule asked about holds: above the group marks a
+source. Among the narcissistic it is reversed, and the largest is the sink.
+Among the self-aware size says nothing and only the decision counts, as before.
+The same capacity reads in opposite ways according to disposition.
+
+**One of each.** Three entities of capacity 4, each giving all it can.
+
+| | narcissistic | self-aware | compounding |
+|---|---|---|---|
+| Gives | 1/4 | 1/2 | 2 |
+| Receives | 5/4 | 9/8 | 3/8 |
+| Net flow | −1 | −5/8 | +13/8 |
+| Capacity a round later | 21/4 | 41/8 | 35/8 |
+
+- The compounding one is the only source. The self-aware one gives all it can
+  and is still a sink beside it.
+- A round later the one that gave least holds the most, and the one that gave
+  most holds the least. Capacity again records being loved, not loving.
+- If what is used on oneself lands the way love from another does, the
+  narcissistic one is further ahead, at 43/8. Whether it does is not declared.
+  [OPEN]
+- The multiplicative reading, as coded, changes nothing here. It scales what an
+  entity takes in by the share of its ability it uses, and all three use all of
+  theirs.
+
+**What "love is compounding" would need.** In the model a giver is raised only
+by what others give back. Giving adds nothing to the giver by itself. As a
+candidate, let a share of what an entity gives be added to its own capacity.
+The table gives each one's capacity a round later.
+
+| Share of the gift returned to the giver | narcissistic | self-aware | compounding |
+|---|---|---|---|
+| none | 21/4 | 41/8 | 35/8 |
+| a half | 43/8 | 43/8 | 43/8 |
+| all | 11/2 | 45/8 | 51/8 |
+
+At a half the three end level. The half is one over the number of others in
+this group, not a constant. Above it the compounding one ends ahead, and
+capacity records giving. This return is the assistant's candidate for the
+declared reason. It is not declared. [OPEN]
+
+**A fourth thing that does not move with the group.** A disposition is read
+from one entity at two times, against itself. It needs no group, and choosing
+one's company does not change it. It joins use of ability, growth of the whole
+and evenness of landing as a candidate to regulate around.
 
 ## Declared here and built elsewhere
 
@@ -693,7 +824,8 @@ read.
 
 - [OPEN] The form in which ability and lifts rise with the giver's capacity: in
   direct proportion (as coded, and unbounded), toward a ceiling, or otherwise.
-  The direction is declared; the form and any bound are not.
+  The direction is declared, and on 2026-12-04 so was its difference by
+  disposition; the form and any bound are not.
 - [OPEN] Whether moral intent is read from what is offered or from what lands.
   Resonance makes the two differ, and only the offer leaves love across a gap
   at full count.
@@ -711,10 +843,19 @@ read.
   components of a will, and whether the pull of care runs both ways.
 - [OPEN] Whether love that is felt lands differently from love that only
   functions. Nothing here models what is felt.
-- [OPEN] How love capacity is in fact spread across people, and the exponent by
-  which the ability to give rises with capacity. Nothing here is measured.
+- [OPEN] How love capacity is in fact spread across people. Nothing here is
+  measured.
+- [OPEN] How giving follows capacity is declared as a disposition of each
+  person. Not declared: how large the difference is, whether a disposition can
+  change, and what a narcissistic entity below the middle gives. The power form
+  is the assistant's.
+- [OPEN] Whether keeping a fixed share or a fixed amount for oneself is
+  narcissistic. By the declared test it is not.
+- [OPEN] Whether love used on oneself raises one's own capacity, and whether
+  giving raises the giver apart from what others return. Both are computed as
+  candidates.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
-  evenness of landing, or another.
+  evenness of landing, disposition, or another.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
   [metamathethicology](https://github.com/TimeLordRaps/metamathethicology), not
   here: the informational theory of love, love fluid dynamics and love
@@ -764,3 +905,8 @@ Nearest classical cross-references. The match is loose in every row.
 | capacity spread by ratio | the law of proportionate effect (Gibrat, 1931); the log-normal distribution |
 | standing relative to one's group | reference groups (Hyman, 1942); social comparison (Festinger, 1954) |
 | growth of the whole against relative standing | absolute against positional measures of welfare |
+| narcissistic, self-aware, compounding | elasticity below, at and above one (Marshall, *Principles of Economics*, 1890); decreasing, constant and increasing returns |
+| love used on oneself | narcissism and love for others (Campbell, Foster and Finkel, 2002) |
+| the self-aware disposition | objective self-awareness (Duval and Wicklund, 1972) |
+| a fixed need kept and the rest given | a hierarchy of needs (Maslow, 1943) |
+| love is compounding | upward spirals of positive emotion (Fredrickson and Joiner, 2002); compound interest |
