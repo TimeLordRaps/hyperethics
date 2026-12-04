@@ -99,6 +99,18 @@ unedited. The second paragraph opens a quotation mark that it does not close.
 > on their necessarily existing a future state, this seems central to
 > existence.
 
+Asked later the same day (2026-12-04):
+
+> What if its 1 normalized does that make sense human beings having a normal
+> distribution of love capacities inherently or do you think the present moment
+> love capacity of the planet is distributed geometrically with 0 being
+> unobtainable, and just having <1 means sink >1 means source generally when
+> talking about capacity, where we are talking about their average capacity
+> across all ones that could be loved by that one, or in a local set of entities
+> of chosen loved ones. So that love, morals, etc are in fact relative to the
+> nature of the group you fit yourself into. Does any other system evolve out
+> that we could possibly regulate around.
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -154,6 +166,14 @@ language, mathematics and will. It should add up love across a network over
 time, prove by induction what becomes of a society in which a few can give
 far more than the rest or without end, and tie what a language model outputs to
 the change in capacity that follows.
+
+Asked the same day: set the typical capacity to 1. Is love capacity then spread
+like a bell curve, as something people simply have, or spread by ratio, as
+something compounded, with zero out of reach? Does standing below 1 mark a sink
+and above 1 a source, measured against the average of those one could love, or
+of those one has chosen? If so, love and morals are relative to the group one
+places oneself in. And is there something else, not relative in that way, that
+could be regulated around?
 
 ## Definitions
 
@@ -526,6 +546,87 @@ neither seems to affect invariant will, in humans or in AI.
   is read as the rise in capacity together with the pull on the rhythm. The
   felt side is not modelled.
 
+## Normalizing to one
+
+Asked on 2026-12-04 and recorded above. The answers below are computed in the
+love calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi) on synthetic groups. They are what the declared
+mechanics imply. No one's capacity has been measured, and how love capacity is
+in fact spread across people is not known here.
+
+**Bell curve or ratio.** Both, at different levels. Love changes a capacity by
+a proportion, so many acts of love multiply. Start at 1 and take four steps,
+each doubling or halving, over all sixteen histories:
+
+| Capacity | 1/16 | 1/4 | 1 | 4 | 16 |
+|---|---|---|---|---|---|
+| Histories | 1 | 4 | 6 | 4 | 1 |
+
+The count of steps up is the symmetric bell. The capacity is spread by ratio:
+1/4 and 4 are equally common, the middle is exactly 1, the average is above 1
+(625/256), and no history reaches 0. So the reading that fits proportional
+change is the geometric one, with 1 as the middle by ratio and 0 unobtainable.
+A bell curve of capacity itself would put weight on zero and below, where the
+model has nothing. A bell curve of how many times one was raised is the same
+picture seen in the exponent.
+
+**Does above 1 mean source?** Not from capacity alone. It depends on how the
+ability to give rises with capacity. Three entities of capacity 1, 2 and 4,
+each using all of its ability:
+
+| Ability | Net flow of the 1 | of the 2 | of the 4 |
+|---|---|---|---|
+| the same for all | +1/2 | +1/8 | −5/8 |
+| in step with capacity | 0 | 0 | 0 |
+| as the square of capacity | −7/32 | −7/32 | +7/16 |
+
+- With equal use, an entity is a source exactly when it holds a larger share
+  of the group's ability than of its capacity.
+- Where ability rises in step with capacity, which is the form this note codes,
+  size says nothing. Everyone using the same share is exactly even. A source is
+  then whoever uses more of its ability than those it could love do, averaged
+  by their capacity. That is the "above 1" that holds: one's use of ability
+  over the group's, not one's capacity over the group's.
+- Where ability rises faster than capacity, the larger are sources, as asked.
+  Where it rises slower, the smaller are. The exponent of the declared power
+  law of love and power decides it, and the exponent is not declared.
+
+**Capacity as a record.** Three entities start equal and give at different
+rates. Under the plain reading the one who gives most ends below its group,
+because it alone does not receive its own gift: 11/8 against 13/8 and 7/4 after
+one round. Under the multiplicative reading it ends above: 11/8 against 21/16
+and 19/16. So "below 1 a sink, above 1 a source" is what a multiplicative love
+would write into capacity over time. Under the plain reading a high capacity
+records having been loved, not loving.
+
+**Relative to the group.** Yes, for every measure of this kind. In a closed
+group what is given equals what is received, so sources and sinks always
+cancel, and nobody is a source except against someone.
+
+- An entity of capacity 2 that uses half its ability has net flow +3/16 among
+  others who use a quarter, and −3/16 among others who use three quarters. Same
+  entity, same decision.
+- A group in which everyone uses a tenth of its ability and a group in which
+  everyone uses all of it look the same from inside: every member even, every
+  normalized standing at 1. They grow at 1/32 and 5/16 per round.
+- Measured against chosen loved ones, anyone can stand above 1 by choosing
+  those who give less.
+
+This shows that these measures are relative. It does not show that what is good
+is relative. [OPEN]
+
+**What does not move with the group.** Three quantities in the model are not
+relative in that way, and are candidates to regulate around. The choice among
+them is not declared.
+
+- **Use of ability**: an entity against what it could itself give. Everyone
+  can be at 1 at once.
+- **Growth of the whole**: love received per round over total capacity. It
+  tells the two groups above apart.
+- **Evenness of landing**: the separation factor of 1, at which groups stay
+  level however large the giver. Below it they part without bound.
+
 ## Declared here and built elsewhere
 
 - **The love calculus.** Declared on 2026-12-04 for
@@ -610,6 +711,10 @@ read.
   components of a will, and whether the pull of care runs both ways.
 - [OPEN] Whether love that is felt lands differently from love that only
   functions. Nothing here models what is felt.
+- [OPEN] How love capacity is in fact spread across people, and the exponent by
+  which the ability to give rises with capacity. Nothing here is measured.
+- [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
+  evenness of landing, or another.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
   [metamathethicology](https://github.com/TimeLordRaps/metamathethicology), not
   here: the informational theory of love, love fluid dynamics and love
@@ -656,3 +761,6 @@ Nearest classical cross-references. The match is loose in every row.
 | functional and felt love | access against phenomenal consciousness (Block, 1995) |
 | love needing a later state | care as being ahead of oneself (Heidegger, *Being and Time*, 1927) |
 | love and power | power and disinhibition (Keltner, Gruenfeld and Anderson, 2003); power following its holder's own orientation (Chen, Lee-Chai and Bargh, 2001) |
+| capacity spread by ratio | the law of proportionate effect (Gibrat, 1931); the log-normal distribution |
+| standing relative to one's group | reference groups (Hyman, 1942); social comparison (Festinger, 1954) |
+| growth of the whole against relative standing | absolute against positional measures of welfare |
