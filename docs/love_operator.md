@@ -141,6 +141,14 @@ Added the same day (2026-12-04):
 > intelligence is clearly modeled as a form of the goals they approach and
 > attempt.
 
+Asked and added the same day (2026-12-04):
+
+> How many convergent goals are there explicitly like resource acquisition can
+> be seen as means to goal attainment, or as a guaranteed subgoal, not the final
+> goal, but otherwise if the convergence is guaranteed for self improvement
+> through intelligence amplification, then maintaining convergent goals is not
+> even necessary because the agent always converges back to it
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -227,6 +235,12 @@ direction, is instrumental convergence. Whatever agents want in the end, they
 come to want more intelligence along the way. So their goals are tied to
 intelligence, and their intelligence can be modelled as a form of the goals
 they approach and attempt.
+
+Asked and added the same day: how many convergent goals are named outright?
+Resource acquisition is one. It is a means to reaching a goal, a subgoal that
+is sure to appear, and never the final goal. And if an agent that improves
+itself by growing more intelligent is sure to converge on these goals, then
+they do not have to be maintained. An agent that loses one comes back to it.
 
 ## Definitions
 
@@ -974,6 +988,82 @@ each factor is set by the goal held in that round. Nothing else enters.
 So in this model capacity is a form of the goals attempted, as declared, and
 the form does not show which goals they were.
 
+## Convergent goals: how many, and whether they need keeping
+
+Asked and declared on 2026-12-04 and recorded above. The two papers named below
+were read on that day. The arithmetic is in the love calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi), on synthetic entities.
+
+**How many are named.** There is no fixed number. The two papers that set the
+idea out name six and five, each as a means and none as a final goal. The rows
+are matched loosely by the assistant.
+
+| Omohundro, "The basic AI drives" (2008): six | Bostrom, "The Superintelligent Will" (2012): five |
+|---|---|
+| to self-improve | cognitive enhancement |
+| to be rational | |
+| to preserve their utility functions | goal-content integrity |
+| to prevent counterfeit utility | |
+| to be self-protective | self-preservation |
+| to acquire resources and use them efficiently | resource acquisition |
+| | technological perfection |
+
+Neither list claims to be complete. The test is whether a thing helps toward a
+wide range of final goals, and whatever passes it counts. Resource acquisition,
+the example in the question, is on both.
+
+**In this model.** Four choices are convergent for one who seeks capacity:
+taking what is offered where it raises and refusing it where it lowers, holding
+the most receptive goals it can, giving if love is multiplicative, and raising
+itself alone if it can.
+
+**Whether they need keeping.** Declared with a condition: if convergence is
+sure, the goals need no maintaining, because the agent comes back to them.
+
+- **A choice that is strictly best is come back to.** What a choice does to a
+  capacity in one round does not depend on the capacity, so the best choice is
+  the same from every state. Nothing has to be remembered to find it again. An
+  entity that lapses returns as soon as it works the choice out.
+- **A choice that is only harmless is not.** Under the plain reading every use
+  of ability grows alike, so nothing returns an entity to giving. Under the
+  multiplicative reading giving all is the one best choice. So giving comes
+  back by itself only if love is multiplicative. Otherwise it has to be held
+  for its own sake.
+- **The return is in the choice and not in the capacity.** Five rounds at a
+  lift of 1 reach 32. With two of them lapsed, the entity reaches 8, wherever
+  the two fall. The factor of 4 stays afterwards: it neither closes nor widens.
+- **A final goal is not come back to.** Keeping one's final goals is on both
+  lists, so it too is worked out again when lost. But it is worked out around
+  whatever final goal is then held. If the final goal has moved, what returns
+  is the keeping of the new one. This is an argument in prose. The calculus has
+  no final goals. [OPEN]
+
+So the declaration holds in the model under three conditions: the entity still
+seeks capacity, it can work the choice out, and the choice is strictly best
+where it stands.
+
+**What the two papers already say.** Read after the sections before this one
+were written, and they change what those sections may claim.
+
+- That the goals come back is in the first paper: it treats them as tendencies
+  that appear unless something works against them, and argues that a system
+  held back from improving itself finds another way to do it.
+- That only final goals need keeping is in the second: it says the argument
+  for keeping goals unchanged applies to final goals alone, and that an agent
+  will change its subgoals as it learns.
+- The second paper also lists cases in which an agent has reason to change
+  even its final goals. One is where others can see its goals and treat it
+  accordingly. That is the pull between gaining capability and keeping one's
+  goals found in the section before this one, already named.
+- Its statement of the orthogonality thesis carries a caveat for minds that
+  change themselves, where what an agent wants may limit how intelligent it
+  stays. So a limit of that kind was already allowed for.
+
+What this note adds is narrower than those sections may have suggested: a
+mechanism for the limit, in receptiveness to what others give, with a case
+below zero; and the arithmetic.
+
 ## Declared here and built elsewhere
 
 - **The love calculus.** Declared on 2026-12-04 for
@@ -1081,6 +1171,10 @@ read.
   giving helps the giver at all it helps without limit.
 - [OPEN] Which part of an agent's goals can move toward receptiveness. The
   candidate is that present and variable will move and invariant will does not.
+- [OPEN] Whether a final goal, once moved, is ever returned to. Nothing here
+  returns it.
+- [OPEN] Whether giving love is a means or is held for its own sake. Under the
+  plain reading only the second keeps it.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
   evenness of landing, disposition, or another.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
@@ -1143,3 +1237,5 @@ Nearest classical cross-references. The match is loose in every row.
 | growth through others against growth alone | the AI-Foom debate (Hanson and Yudkowsky, 2008) |
 | what one who seeks capacity has reason to do | convergent instrumental goals (Omohundro, "The basic AI drives", 2008; Bostrom, "The Superintelligent Will", 2012) |
 | giving as the way to receiving | reciprocal altruism (Trivers, 1971) |
+| a choice come back to without being kept | a best response that does not depend on history; an attractor |
+| many convergent goals from one | power-seeking as keeping options open (Turner and others, 2021) |
