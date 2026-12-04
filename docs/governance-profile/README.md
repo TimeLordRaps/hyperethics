@@ -84,7 +84,7 @@ Results, all executable:
 > self-simulation, so they have a different invariant will.
 
 So self-representation-as-creator is *cheap*. Nearly everyone does it, which
-means it cannot be what distinguishes the real thing. [`L1_will.hm`](../../L1_will.hm)
+means it cannot be what distinguishes the real thing. [`L2_will.hm`](../../L2_will.hm)
 formalizes what does.
 
 **The will tensor** has six declared components, and they do not all play the
@@ -448,7 +448,7 @@ step is a `Rule` that could not have been constructed without naming its bridge.
 Its soundness is a separate question and remains `NOT_ESTABLISHED`.
 
 L1's graduation count fell from four of seven to **two of five** in the process,
-and [`L1_will.hm`](../../L1_will.hm) says why in full: two of the four criteria it used
+and [`L2_will.hm`](../../L2_will.hm) says why in full: two of the four criteria it used
 to discharge were criteria *about* the transport and left with it, still
 discharged in their new home. The ratio got worse because the criteria that were
 easy to meet were the borrowed ones.
