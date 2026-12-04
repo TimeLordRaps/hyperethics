@@ -222,6 +222,123 @@ def test_local_coherence_without_global_coherence_is_an_in_group():
     assert L.global_coherence(in_phase) == 1
 
 
+def test_something_over_nothing_and_nothing_over_nothing_are_kept_apart():
+    assert L.ratio(F(1), F(0)) == L.UNDEFINED
+    assert L.ratio(F(0), F(0)) == L.INDETERMINATE
+    assert L.ratio(F(0), F(2)) == 0
+    world = L.unrequited_world()
+    assert L.return_ratio(world, "admirer") == L.UNDEFINED
+    assert L.return_ratio(world, "beloved") == 0
+    assert L.return_ratio(world, "stranger") == L.INDETERMINATE
+    # One who can offer nothing offered nothing: nothing over nothing, not zero.
+    assert L.ability_case(L.flows_world(), "unable") == L.INDETERMINATE
+    assert L.ability_case(L.flows_world(), "keeper") == F(1, 28)
+    assert L.ability_case(L.opposite_orders_world(), "small") is None
+
+
+def test_unrequited_and_unconditional_love_each_have_a_separate_non_consensual_kind():
+    world = L.unrequited_world()
+    assert L.love_kinds(world, "admirer", "beloved") == ("unconditional", "unrequited")
+    assert L.love_kinds(world, "admirer", "stranger") == (
+        "non-consensual unconditional", "non-consensual unrequited")
+    assert L.love_kinds(L.opposite_orders_world(), "small", "large") == ("unconditional", "requited")
+    assert L.love_kinds(L.lowering_world(), "agent", "patient") == ()
+    # Only the consented kind counts: 4 * 1/4 for the beloved, nothing for the stranger.
+    assert L.raising_power(world, "admirer") == 1
+    assert L.received(world, "stranger") == 0
+
+
+def test_the_nine_combinations_of_giving_and_receiving_each_have_a_witness():
+    world = L.types_world()
+    assert len(L.TYPE_NAMES) == len(L.GIVING) * len(L.RECEIVING) == 9
+    assert {L.love_type(world, e) for e in world.weight} == set(L.TYPE_NAMES.values())
+    expected = {
+        "partner": "provider and receiver", "admirer": "unrequited giver",
+        "sealed": "giver love cannot reach", "keeper": "keeper", "withdrawn": "withdrawn",
+        "closed": "closed", "dependent": "dependent", "neglected": "neglected", "apart": "out of reach",
+    }
+    for entity, name in expected.items():
+        assert L.love_type(world, entity) == name
+    assert L.return_ratio(world, "admirer") == L.UNDEFINED
+    assert L.return_ratio(world, "withdrawn") == L.INDETERMINATE
+    assert L.return_ratio(world, "keeper") == 0
+
+
+def test_under_the_multiplicative_reading_whoever_gives_nothing_cannot_receive():
+    world = L.multiplicative(L.types_world())
+    assert {L.love_type(world, e) for e in world.weight} == {
+        "provider and receiver", "unrequited giver", "giver love cannot reach", "closed", "out of reach"}
+    assert L.love_type(world, "keeper") == "closed"
+    assert L.love_type(world, "dependent") == "out of reach"
+    # A first gift to one who has not yet given lands nowhere; a returned one lands.
+    pair, half = {"giver": F(4), "receiver": F(4)}, {"giver": F(1, 2), "receiver": F(1, 2)}
+    consents = frozenset({("giver", "receiver"), ("receiver", "giver")})
+    first = L.World("first", pair, {("giver", "receiver"): F(1, 4)}, consents, ability=half)
+    assert L.contribution(first, "giver", "receiver") == 1
+    assert L.contribution(L.multiplicative(first), "giver", "receiver") == 0
+    returned = L.World("returned", pair, {("giver", "receiver"): F(1, 4), ("receiver", "giver"): F(1, 4)},
+                       consents, ability=half)
+    assert L.contribution(L.multiplicative(returned), "giver", "receiver") == F(1, 2)
+    with pytest.raises(ValueError):
+        L.multiplicative(L.opposite_orders_world())
+
+
+def test_counted_where_it_lands_the_multiplicative_reading_makes_the_most_generous_a_sink():
+    plain = L.flows_world()
+    strict = L.multiplicative(plain)
+    assert L.role(plain, "elder") == "source" and L.role(plain, "keeper") == "sink"
+    assert L.net_flow(strict, "elder") == F(-37, 28) and L.role(strict, "elder") == "sink"
+    assert L.net_flow(strict, "keeper") == F(5, 28) and L.role(strict, "keeper") == "source"
+    # The decisions did not change: the elder still offers everything, the keeper a 28th.
+    assert L.offered_power(strict, "elder") == 5
+    assert L.use_of_ability(strict, "elder") == 1 and L.use_of_ability(strict, "keeper") == F(1, 28)
+    assert L.received(strict, "unable") == 0
+    assert L.return_ratio(strict, "unable") == L.INDETERMINATE
+    assert sum(L.net_flow(strict, e) for e in strict.weight) == 0
+    spared = L.multiplicative(plain, spare_the_unable=True)
+    assert L.received(spared, "unable") == 2
+    assert L.role(spared, "elder") == "sink"
+
+
+def test_love_is_a_difference_between_a_state_and_the_one_after_it():
+    for world in (L.flows_world(), L.resonance_world(), L.unrequited_world()):
+        for agent in world.weight:
+            for patient in world.weight:
+                if agent != patient:
+                    assert L.change_made(world, agent, patient) == L.contribution(world, agent, patient)
+
+
+def test_the_rhythm_components_are_the_six_components_of_a_will():
+    from hyperethics.will import Component
+
+    assert L.WILL_COMPONENTS == tuple(component.value for component in Component)
+    assert set(L.MOVED_BY_LOVE) < set(L.WILL_COMPONENTS)
+    assert "invariant" not in L.MOVED_BY_LOVE
+
+
+def test_a_rhythm_at_one_shared_phase_reproduces_the_single_phase_resonance():
+    for gap in range(6):
+        left = {component: 0 for component in L.WILL_COMPONENTS}
+        right = {component: gap for component in L.WILL_COMPONENTS}
+        assert L.rhythm_resonance(left, right) == L.phase_resonance(0, gap)
+
+
+def test_care_closes_the_gap_in_present_and_variable_will_and_leaves_invariant_will():
+    rows = L.rhythm_report(4)
+    assert [F(row["drifted_resonance"]) for row in rows] == [F(3, 4), F(11, 12), 1, 1, 1]
+    assert [F(row["opposed_resonance"]) for row in rows] == [F(7, 12), F(3, 4), F(5, 6), F(5, 6), F(5, 6)]
+    assert all(row["opposed_invariant"] == 3 for row in rows)
+    # Where nothing is given, nothing is pulled.
+    base = L.rhythm_world()
+    silent = L.World("silent", base.weight, {}, base.consents, base.ability)
+    assert L.care_rounds(silent, L.RHYTHMS, 3)[-1] == L.RHYTHMS
+
+
+def test_a_romantic_love_reads_a_component_that_a_love_without_one_does_not():
+    assert L.dimension_reading() == {
+        "neither": "1", "romantic": "6/7", "romantic_and_sexual": "7/8", "sexual": "1"}
+
+
 def test_the_report_is_frame_and_names_what_it_does_not_establish():
     result = L.run_experiment()
     assert result["classification"] == "FRAME"
@@ -233,4 +350,10 @@ def test_the_report_is_frame_and_names_what_it_does_not_establish():
     assert result["flows"]["unable"]["use_of_ability"] is None
     assert result["resonance"]["kin_after"] == "6"
     assert len(result["network"]["oscillation"]) == 6
-    assert len(result["not_established"]) == 7
+    assert result["kinds"]["admirer->stranger"] == ["non-consensual unconditional", "non-consensual unrequited"]
+    assert result["types"]["plain"]["keeper"] == "keeper"
+    assert result["types"]["multiplicative"]["keeper"] == "closed"
+    assert result["multiplicative"]["strict"]["elder"]["role"] == "sink"
+    assert result["flows"]["unable"]["ability_case"] == "indeterminate"
+    assert result["rhythms"]["care"][2]["opposed_resonance"] == "5/6"
+    assert len(result["not_established"]) == 10

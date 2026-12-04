@@ -8,6 +8,9 @@ The seeds are USER-DECLARED and recorded verbatim in ``docs/love_operator.md``.
 The definitions below are the assistant's reading of them. Balance is measured
 by receiver, as declared on 2026-12-02. Ability and decision are kept apart, as
 declared on 2026-12-03, and love lands in proportion to the pair's resonance.
+The kinds of love, the nine combinations of giving and receiving, the
+multiplicative reading and the rhythms made of will components follow the
+declarations of 2026-12-04.
 """
 
 from __future__ import annotations
@@ -240,8 +243,8 @@ def possible_giving(world: World, entity: str) -> F | None:
 def use_of_ability(world: World, entity: str) -> F | None:
     """The share of what it could offer that the entity chose to offer.
 
-    Undefined where it could offer nothing, so an entity unable to give is not
-    judged by it.
+    None where it could offer nothing, so an entity unable to give is not
+    judged by it. That case is nothing over nothing; ``ability_case`` names it.
     """
     possible = possible_giving(world, entity)
     if possible is None or possible == 0:
@@ -306,6 +309,205 @@ def local_coherence(world: World, phases: dict[str, int], entity: str) -> F:
 
 def global_coherence(phases: dict[str, int]) -> F:
     return coherence(phases, phases)
+
+
+# Something over nothing is undefined; nothing over nothing is indeterminate.
+UNDEFINED = "undefined"
+INDETERMINATE = "indeterminate"
+
+
+def ratio(numerator: F, denominator: F) -> F | str:
+    """A share that keeps the two empty cases apart.
+
+    USER-DECLARED (2026-12-04): "Giving nothing often comes with receiving
+    nothing though, so Im considering both the undefined and indeterminate
+    cases." Neither case is zero, and they are not each other.
+    """
+    if denominator == 0:
+        return INDETERMINATE if numerator == 0 else UNDEFINED
+    return numerator / denominator
+
+
+def return_ratio(world: World, entity: str) -> F | str:
+    """What an entity gives over what it receives, both counted where they land."""
+    return ratio(raising_power(world, entity), received(world, entity))
+
+
+def ability_case(world: World, entity: str) -> F | str | None:
+    """Use of ability with its empty case named. None only where no ability is stated.
+
+    An entity that could offer nothing offered nothing: nothing over nothing.
+    """
+    possible = possible_giving(world, entity)
+    if possible is None:
+        return None
+    return ratio(offered_power(world, entity), possible)
+
+
+def love_kinds(world: World, agent: str, patient: str) -> tuple[str, ...]:
+    """The named kinds the agent's encounter with the patient falls under.
+
+    USER-DECLARED names (2026-12-04). Unconditional: the floor holds, so the
+    encounter does not lower the other. Unrequited: a raise the other does not
+    return. Each is one thing where the other consents and a separate thing
+    where they do not. Only the consented kinds are the base case, and only
+    they count toward raising power.
+    """
+    lift = world.lift_of(agent, patient)
+    if lift < 0:
+        return ()
+    prefix = "" if consented(world, agent, patient) else "non-consensual "
+    kinds = [prefix + "unconditional"]
+    if lift > 0:
+        returned = world.lift_of(patient, agent) > 0
+        kinds.append(prefix + ("requited" if returned else "unrequited"))
+    return tuple(kinds)
+
+
+GIVING = ("gives", "gives nothing", "cannot give")
+RECEIVING = ("receives", "receives nothing", "cannot receive")
+
+# The names are the assistant's labels for the nine combinations.
+TYPE_NAMES = {
+    ("gives", "receives"): "provider and receiver",
+    ("gives", "receives nothing"): "unrequited giver",
+    ("gives", "cannot receive"): "giver love cannot reach",
+    ("gives nothing", "receives"): "keeper",
+    ("gives nothing", "receives nothing"): "withdrawn",
+    ("gives nothing", "cannot receive"): "closed",
+    ("cannot give", "receives"): "dependent",
+    ("cannot give", "receives nothing"): "neglected",
+    ("cannot give", "cannot receive"): "out of reach",
+}
+
+
+def giving_side(world: World, entity: str) -> str:
+    """Gives, could give and gives nothing, or cannot give. Giving counts where the base case holds."""
+    if offered_power(world, entity) > 0:
+        return "gives"
+    if world.ability.get(entity) == 0:
+        return "cannot give"
+    return "gives nothing"
+
+
+def receiving_side(world: World, entity: str) -> str:
+    """Receives, could receive and receives nothing, or takes nothing in from anyone."""
+    if received(world, entity) > 0:
+        return "receives"
+    if all(world.resonance_of(other, entity) == 0 for other in world.weight if other != entity):
+        return "cannot receive"
+    return "receives nothing"
+
+
+def love_type(world: World, entity: str) -> str:
+    return TYPE_NAMES[(giving_side(world, entity), receiving_side(world, entity))]
+
+
+def multiplicative(world: World, spare_the_unable: bool = False) -> World:
+    """The reading in which what one takes in is multiplied by what one gives.
+
+    USER-DECLARED as a doubt (2026-12-04): "Im not sure someone who provides 0
+    love has capacity to receive love, as love feels at least to my knowledge
+    multiplicative". FORM, the assistant's: each pair's resonance is multiplied
+    by the receiver's use of ability, so one who gives nothing takes in
+    nothing. An entity that could offer nothing has no use of ability; it takes
+    in nothing too, unless ``spare_the_unable`` leaves it unjudged and open.
+    """
+    def openness(entity: str) -> F:
+        case = ability_case(world, entity)
+        if case is None:
+            raise ValueError("the multiplicative reading needs every ability stated")
+        if isinstance(case, str):
+            return F(1) if spare_the_unable else F(0)
+        return case
+
+    resonance = {
+        (agent, patient): world.resonance_of(agent, patient) * openness(patient)
+        for agent in world.weight for patient in world.weight if agent != patient
+    }
+    return World(world.name + "-multiplicative", world.weight, world.lift, world.consents,
+                 world.ability, resonance)
+
+
+def change_made(world: World, agent: str, patient: str) -> F:
+    """What the next state holds that this one does not.
+
+    Love is read here as a difference between a state and the one after it, so
+    it has nothing to be where no later state exists (USER-DECLARED 2026-12-04:
+    love's description "depends on their necessarily existing a future state").
+    """
+    return after(world, agent, patient).weight[patient] - world.weight[patient]
+
+
+# The six components of a will, cited by name from hyperethics.will.Component.
+WILL_COMPONENTS = ("past", "present", "future", "relational", "invariant", "variable")
+# USER-DECLARED (2026-12-04): love impacts "the present, and variational will,
+# seemingly with no effect on invariant will".
+MOVED_BY_LOVE = ("present", "variable")
+# USER-DECLARED (2026-12-04): "love has romantic and sexual component dimensions".
+LOVE_DIMENSIONS = ("romantic", "sexual")
+
+
+def rhythm_resonance(left: dict[str, int], right: dict[str, int],
+                     components: tuple[str, ...] = WILL_COMPONENTS) -> F:
+    """Resonance of two value-rhythms: the mean, over the components read, of each one's agreement.
+
+    A rhythm gives a phase for every component. The mean is the assistant's
+    form. With every component at one shared phase it is the single-phase
+    resonance above.
+    """
+    return sum((phase_resonance(left[c], right[c]) for c in components), F(0)) / len(components)
+
+
+def with_rhythms(world: World, rhythms: dict[str, dict[str, int]],
+                 dimensions: dict[tuple[str, str], tuple[str, ...]] | None = None) -> World:
+    """The same world with each pair's resonance read from the two rhythms.
+
+    A love with romantic or sexual dimensions also reads those components.
+    """
+    extra = dimensions or {}
+    resonance = {
+        (agent, patient): rhythm_resonance(
+            rhythms[agent], rhythms[patient], WILL_COMPONENTS + extra.get((agent, patient), ()))
+        for agent in world.weight for patient in world.weight if agent != patient
+    }
+    return World(world.name, world.weight, world.lift, world.consents, world.ability, resonance)
+
+
+def step_toward(phase: int, target: int) -> int:
+    """One sixth of a turn toward the target by the nearer side; exactly opposite moves forward."""
+    gap = (target - phase) % 6
+    if gap == 0:
+        return phase
+    return (phase + 1) % 6 if gap <= 3 else (phase - 1) % 6
+
+
+def care_pull(receiver: dict[str, int], giver: dict[str, int]) -> dict[str, int]:
+    """Care that lands moves the receiver's present and variable will toward the giver's.
+
+    USER-DECLARED direction (2026-12-04): valence improvements "shape the
+    underlying field that love can flow across". The step and the direction of
+    the pull, receiver toward giver, are the assistant's form. Invariant will
+    does not move.
+    """
+    return {
+        component: step_toward(phase, giver[component]) if component in MOVED_BY_LOVE else phase
+        for component, phase in receiver.items()
+    }
+
+
+def care_rounds(world: World, rhythms: dict[str, dict[str, int]], rounds: int) -> list[dict[str, dict[str, int]]]:
+    """The rhythms round by round, each landing of love pulling its receiver once."""
+    states = [rhythms]
+    for _ in range(rounds):
+        current = states[-1]
+        landing = flow_edges(with_rhythms(world, current))
+        following = dict(current)
+        for (agent, patient), value in sorted(landing.items()):
+            if value > 0:
+                following[patient] = care_pull(following[patient], current[agent])
+        states.append(following)
+    return states
 
 
 def opposite_orders_world() -> World:
@@ -402,6 +604,93 @@ RESONANCE_PHASES = {"insider": 0, "bridger": 0, "kin": 0, "stranger": 2}
 RESONANCE_FREQUENCY = {"stranger": 1}
 
 
+def unrequited_world() -> World:
+    """One who raises a beloved who consents and gives nothing back, and a stranger who has not consented."""
+    return World(
+        "unrequited",
+        {"admirer": F(4), "beloved": F(4), "stranger": F(4)},
+        {("admirer", "beloved"): F(1, 4), ("admirer", "stranger"): F(1, 4)},
+        frozenset({("beloved", "admirer")}),
+        ability={"admirer": F(1, 2), "beloved": F(1, 2), "stranger": F(1, 2)},
+    )
+
+
+TYPE_WITNESSES = ("partner", "mate", "admirer", "sealed", "keeper", "withdrawn",
+                  "closed", "dependent", "neglected", "apart")
+
+
+def types_world() -> World:
+    """One witness for each of the nine combinations of giving and receiving."""
+    takes_nothing_in = ("sealed", "closed", "apart")
+    cannot_give = ("dependent", "neglected", "apart")
+    quarter = F(1, 4)
+    return World(
+        "types",
+        {name: F(4) for name in TYPE_WITNESSES},
+        {
+            ("partner", "mate"): quarter, ("mate", "partner"): quarter,
+            ("admirer", "partner"): quarter, ("sealed", "partner"): quarter,
+            ("partner", "sealed"): quarter, ("partner", "keeper"): quarter,
+            ("partner", "closed"): quarter, ("partner", "dependent"): quarter,
+            ("partner", "apart"): quarter,
+        },
+        everyone_consents(TYPE_WITNESSES),
+        ability={name: F(0) if name in cannot_give else F(1, 2) for name in TYPE_WITNESSES},
+        resonance={(other, name): F(0) for name in takes_nothing_in
+                   for other in TYPE_WITNESSES if other != name},
+    )
+
+
+def rhythm_world() -> World:
+    """One giver and two receivers: one out of step in what love moves, one also in what it does not."""
+    names = ("bridger", "drifted", "opposed")
+    return World(
+        "rhythms",
+        {name: F(4) for name in names},
+        {("bridger", "drifted"): F(1, 2), ("bridger", "opposed"): F(1, 2)},
+        everyone_consents(names),
+        ability={name: F(1, 2) for name in names},
+    )
+
+
+def _rhythm(**phases: int) -> dict[str, int]:
+    return {component: phases.get(component, 0) for component in WILL_COMPONENTS}
+
+
+RHYTHMS = {
+    "bridger": _rhythm(),
+    "drifted": _rhythm(present=2, variable=2),
+    "opposed": _rhythm(present=2, variable=2, invariant=3),
+}
+
+
+def rhythm_report(rounds: int = 3) -> list[dict[str, object]]:
+    """Resonance with the bridger as care lands round after round."""
+    world = rhythm_world()
+    rows = []
+    for t, rhythms in enumerate(care_rounds(world, RHYTHMS, rounds)):
+        landing = with_rhythms(world, rhythms)
+        rows.append({
+            "round": t,
+            "drifted_resonance": str(landing.resonance_of("bridger", "drifted")),
+            "opposed_resonance": str(landing.resonance_of("bridger", "opposed")),
+            "opposed_invariant": rhythms["opposed"]["invariant"],
+        })
+    return rows
+
+
+def dimension_reading() -> dict[str, str]:
+    """Two rhythms that agree in all six will components and are opposite romantically."""
+    left = {**_rhythm(), "romantic": 0, "sexual": 0}
+    right = {**_rhythm(), "romantic": 3, "sexual": 0}
+    return {
+        "neither": str(rhythm_resonance(left, right)),
+        "romantic": str(rhythm_resonance(left, right, WILL_COMPONENTS + ("romantic",))),
+        "romantic_and_sexual": str(rhythm_resonance(left, right, WILL_COMPONENTS + LOVE_DIMENSIONS)),
+        "sexual": str(rhythm_resonance(left, right, WILL_COMPONENTS + ("sexual",))),
+    }
+
+
 def oscillation(rounds: int = 6) -> list[dict[str, object]]:
     """The resonance world as the stranger's phase turns by a sixth each round."""
     base = resonance_world()
@@ -420,7 +709,7 @@ def oscillation(rounds: int = 6) -> list[dict[str, object]]:
     return rows
 
 
-def text(value: F | None) -> str | None:
+def text(value: F | str | None) -> str | None:
     return None if value is None else str(value)
 
 
@@ -434,6 +723,9 @@ def flow_report(world: World) -> dict[str, dict[str, object]]:
             "net_flow": str(net_flow(world, entity)),
             "role": role(world, entity),
             "use_of_ability": text(use_of_ability(world, entity)),
+            "ability_case": text(ability_case(world, entity)),
+            "return_ratio": str(return_ratio(world, entity)),
+            "love_type": love_type(world, entity),
             "landing_share": text(landing_share(world, entity)),
         }
         for entity in world.weight
@@ -479,12 +771,28 @@ def run_experiment() -> dict[str, object]:
             "flows_edges": {f"{a}->{b}": str(v) for (a, b), v in flow_edges(flows_world()).items()},
             "oscillation": oscillation(),
         },
+        "kinds": {
+            f"{a}->{b}": list(love_kinds(unrequited_world(), a, b))
+            for a, b in (("admirer", "beloved"), ("admirer", "stranger"), ("beloved", "admirer"))
+        },
+        "types": {
+            "plain": {e: love_type(types_world(), e) for e in TYPE_WITNESSES},
+            "multiplicative": {e: love_type(multiplicative(types_world()), e) for e in TYPE_WITNESSES},
+        },
+        "multiplicative": {
+            "strict": flow_report(multiplicative(flows_world())),
+            "sparing_the_unable": flow_report(multiplicative(flows_world(), spare_the_unable=True)),
+        },
+        "rhythms": {"care": rhythm_report(), "dimensions": dimension_reading()},
         "not_established": [
             "The form in which ability and lifts rise with capacity; direct proportion is the assistant's choice.",
             "Whether raising power sums over others or is compared entity by entity.",
             "Whether moral intent is judged by what is offered or by what lands; resonance makes them differ.",
             "The measure and level of coherent morality: net flow, use of ability, or both.",
-            "Whether love received pulls phases together; here phases only turn at fixed rates.",
+            "The form in which care moves a rhythm; one sixth of a turn per landing, receiver toward giver, is the assistant's choice.",
+            "Whether one who gives nothing takes love in; the plain and the multiplicative readings are both computed.",
+            "How love's romantic and sexual dimensions and the six will components combine.",
+            "Whether a non-consensual kind is love or only named beside it; here it is named and never counts.",
             "Any link to L1_entity.hm or L4_consent.hm; no layer file is changed.",
             "Any claim about a person, a measurement procedure, or a moral ranking.",
         ],

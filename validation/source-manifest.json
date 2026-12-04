@@ -110,7 +110,7 @@
     "tests/test_joint_conduct.py": "ad39e2145ad04dc5848da3b6275fbda508903ac085714d0a59b014614244bc6d",
     "tests/test_joint_responsibility.py": "355a5f1a6ad605e536a8bd5550795e097da4dc93e8b6017da0c30c3744406437",
     "tests/test_laws.py": "420ee628c599e21979ee00a784b0579d279a26c700ef6254ff1f3a8bd59f0b17",
-    "tests/test_love_operator_countermodels.py": "4fafe80f9d57ccaa902c04cc362998f0fab2d2db62269e8728f8e0459d15b6a2",
+    "tests/test_love_operator_countermodels.py": "b44be185b0abb40a37584dcc79c7e62e25f34d0b9c6d1fec7b556dff325f1a86",
     "tests/test_manifest.py": "1e0f196f3370aaf7ac47af90f86a6cd93cd04a38e30c9eefc5bcfb3482ae5e51",
     "tests/test_measure_proof_audit.py": "1ca7c546cb3c78702638ec13db48f3a34ec984d7d6c62997e564f9f1717168ef",
     "tests/test_measurement_countermodels.py": "f40bb4d377138f9c29fe1a090a7ff83b841d66bf9cfe4351e63255bcc73cba0d",
@@ -144,5 +144,5 @@
     "tests/test_will_dynamics.py": "56aeb670307d098dbb04dfab881ad7c4509d49cfc8f6489d1288cb764a13aef3",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "ac67e403d592fc7f6d7694d39735c9565ac8a29e023598d121d6a13cc58237af"
+  "manifest_sha256": "e9c61776934d974de0b3ecedf14f1cb24c437a4d27cebc5e735dce7cd3952f18"
 }

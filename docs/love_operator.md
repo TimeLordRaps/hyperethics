@@ -1,6 +1,6 @@
 # The love operator: what is loved, and how that carries moral value
 
-**2026-11-28, revised 2026-12-03. Research draft, FRAME.** Nothing here is an
+**2026-11-28, revised 2026-12-04. Research draft, FRAME.** Nothing here is an
 axiom of any layer file, and no layer file is changed. The seeds are
 USER-DECLARED by Tyler Roost and are recorded exactly. The questions they answer
 and every definition below are worded by the assistant.
@@ -43,6 +43,62 @@ and every definition below are worded by the assistant.
 - (2026-12-03) "And then we can see a love network flow graph with oscillatory
   resonance and global and local coherences."
 
+Declared on 2026-12-04 in one message of two paragraphs, given whole and
+unedited. The second paragraph opens a quotation mark that it does not close.
+
+> value-rhythms are composed of will components so maybe we need to define how
+> values and will relate to one another. Also unrequited love is something,
+> and unconsentual unrequited love is something separate. Unconditional love
+> and unconsentual unconditional love are both things, love has romantic and
+> sexual component dimensions which determine the coherence of value rhythms.
+> Giving nothing often comes with receiving nothing though, so Im considering
+> both the undefined and indeterminate cases. Love calculus should be added to
+> grounded-hypercalculi. Tiered from language calculus and math calculus and
+> will calculus. Also with love calculus we can integrate for the love flow
+> networks. And do inductive proofs about the nature of society in a world
+> where some people have the capacity to provide infinite or asymmetrically
+> large (phase definitional transitional transfinite) amounts of love. Like
+> those who have superintelligence and use it to raise the quality of life on
+> earth. The degree to which phase they transition to is the degree of their
+> choice applied towards separation of global vs local applications of love.
+> We can then also begin to start quantifying the moral value ai's provide
+> empirically because we can create systems of equations between language
+> calculus (outputs from LMs) and love calculus (definitional quantification
+> of the impact of love on capacity). Capacity can be measured in a
+> quantification of opportunity to provide love across larger orders of
+> magnitude. There is a power law of love and power, where the more power one
+> has the more love they can provide, and the more love intended to be
+> provided, the more power can be accumulated, however power has a negative
+> coefficient which reduces the proclivity to make decisions of global
+> provisions of love empirically on this planet, this is not necessarily the
+> case, some find power engaging towards their sense of love. The sense of
+> love is one in which the felt experience is subjectively improved
+> emotionally from the presence of another entity making effort to provide
+> care. Care is the substance of matter and meaning that produces valence
+> improvements in the quantity of opportunity to provide love. The valence
+> improvements shape the underlying field that love can flow across as well as
+> an individuals decision matrix for utilization of their own capacity to
+> provide love as well as the local clustering dynamics within populations of
+> entities that are love capable. Im not sure someone who provides 0 love has
+> capacity to receive love, as love feels at least to my knowledge
+> multiplicative in both the application directionality of its tangent forces
+> but also in the spread of ranges of effects and entity types and groups that
+> can be effected and the effects that are considered lovely (the adjunctive
+> derivative of the act love).
+>
+> Besides those who can give no love, and those who can receive no love, and
+> those who receive no love, there seems to be an interesting set of dynamics,
+> draw out the combinations of these love types, with normative love
+> provider/receivers. AI seeming can provide love, but lacking of any
+> subjective feeling of emotional resonance with that love, "Functional
+> emotional love is different from love that resonates within someone, though
+> both impact the present, and variational will, seemingly with no effect on
+> invariant will in both humans and ai, future will is already shaped from
+> present and past will, variation, relational, and invariant will, so its
+> description from love, the thing that love itself defines itself by depends
+> on their necessarily existing a future state, this seems central to
+> existence.
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -66,6 +122,38 @@ thins between them, and that may not be what is wanted. Seen whole, the
 entities and their acts of love form a network that love flows through. The
 resonance on each link can rise and fall over time, and agreement can be read
 near one entity or across the whole network.
+
+The rhythm of an entity's values is made of the parts of its will, so how
+values and will relate has to be said. Love comes in kinds. Unrequited love
+raises someone who does not raise back. Unconditional love does not lower the
+other, whatever they do. Each of these, aimed at someone who has not consented,
+is a different thing from the same act toward someone who has. A love can also
+be romantic or sexual, and those parts bear on how far two rhythms agree.
+
+Giving nothing and receiving nothing often go together, and that case is not
+the same as giving something and getting nothing back. Love may be
+multiplicative: one who gives none may have no room to take any in. Those who
+cannot give, those who cannot receive, those who receive nothing and the
+ordinary provider and receiver combine in ways worth laying out.
+
+Care is what is actually handed over, in matter and in meaning. It improves how
+things feel, and with that the other's opportunities to love. Those
+improvements shape the ground love flows over, each one's decisions about using
+their own capacity, and how those able to love cluster. Power lets one provide
+more love, and intending to provide love gathers power. On this planet power
+has tended to lower the inclination to give to everyone, though it need not.
+
+Love that only functions and love that is also felt within the one giving are
+different, and both change the present and what varies in a will. Neither seems
+to change what a will holds fixed. The future of a will is already shaped by
+its other parts, and love is described by what it brings about, so love needs a
+later state in order to exist at all.
+
+The change love makes should have its own calculus, standing on the calculi of
+language, mathematics and will. It should add up love across a network over
+time, prove by induction what becomes of a society in which a few can give
+far more than the rest or without end, and tie what a language model outputs to
+the change in capacity that follows.
 
 ## Definitions
 
@@ -91,10 +179,17 @@ lowers. b either **consents** to a's encounter or does not.
 | Offered | b's weight times a's lift on b, before resonance: what a chose to give |
 | Received | the sum of what others add to an entity, where the base case holds |
 | Net flow | raising power less received; above zero a source, below zero a sink |
-| Use of ability | what an entity offered over the most it could have offered, its ability times the weight of everyone who consents to it; undefined where that is zero |
+| Use of ability | what an entity offered over the most it could have offered, its ability times the weight of everyone who consents to it; indeterminate where that is zero, nothing over nothing |
 | Landing share | raising power over what was offered: how much of an entity's love is taken in |
 | Love network | the entities, with a link for every decision to raise where the base case holds, carrying what lands |
 | Coherence | agreement of value phases among some entities, from 0 to 1; local over an entity and those it exchanges love with, global over everyone |
+| Unrequited love | a raise that the other does not return |
+| Unconditional love | an encounter that keeps the floor; with consent it is the base case |
+| Non-consensual kind | either of the two toward one who has not consented; named, and never counted |
+| Undefined, indeterminate | something over nothing, and nothing over nothing; neither is zero |
+| Return ratio | what an entity gives over what it receives, both where they land |
+| Value-rhythm | a phase for each of the six components of a will |
+| Care | what lands; when it lands it moves the receiver's present and variable will toward the giver's |
 
 **Receiving raises giving.** Declared above: one who receives love can more
 easily provide it. So when an entity is raised, its ability and its lifts rise
@@ -121,7 +216,7 @@ Run `python scripts/love_operator_countermodels.py`. The cases are synthetic.
 |---|---|---|---|---|
 | Opposite orders | 2 and 8 | 1/2 and 1/8 | 4 and 1/4 | The larger is heavier; the smaller adds more and stands above. |
 | Balanced | 2 and 8 | 1/16 and 1/4 | 1/2 and 1/2 | In balance, with the smaller raising the larger proportionately less. |
-| Raise without consent | as opposite orders | | | Keeps the floor and is not love. Adds nothing to the giver's raising power. |
+| Raise without consent | as opposite orders | | | Keeps the floor and is not the base case: non-consensual unconditional love, named on 2026-12-04. Adds nothing to the giver's raising power. |
 | Consented lowering | 5 and 5 | −1/5 | | Consent does not make a lowering encounter love. |
 | Dead end | 4 and 4 | 1/4 | | A raise to an entity that raises nobody is love at the base case only, never absolute. |
 | Recursion | as opposite orders | | | A raise to an entity that raises a third has depth 2. |
@@ -154,7 +249,7 @@ except one entity that can give nothing.
 | elder | 8 | 5 | 9/4 | +11/4, source | 1 |
 | returner | 4 | 3 | 2 | +1, source | 3/7 |
 | keeper | 4 | 1/4 | 2 | −7/4, sink | 1/28 |
-| unable | 2 | 0 | 2 | −2, sink | undefined |
+| unable | 2 | 0 | 2 | −2, sink | indeterminate |
 
 The returner, the keeper and the unable each receive 2. The returner gives back
 more than it receives. The keeper gives back an eighth of what it receives.
@@ -164,8 +259,8 @@ more than it receives. The keeper gives back an eighth of what it receives.
   to 3/8. Its use of ability stays 1/28. The ease rose; the decision did not
   change.
 - **Net flow also judges those who cannot give.** An entity with no ability is
-  a sink by net flow, though it decided nothing. Use of ability is undefined
-  for it. Net flow says where love goes; use of ability says what was decided.
+  a sink by net flow, though it decided nothing. Use of ability is
+  indeterminate for it, nothing over nothing. Net flow says where love goes; use of ability says what was decided.
   [OPEN] which of the two, or what combination and level, marks coherent
   morality.
 
@@ -245,9 +340,229 @@ The insider's love lands at 2 every round and its local coherence stays 1.
   taken in. The link is still in the network, because the decision to give was
   still made.
 
-[OPEN] Here phases only turn at fixed rates. Whether love received pulls the
-receiver's phase toward the giver's, which is what would let a network grow
-coherent or lock into groups by itself, is not declared and not coded.
+In this section phases only turn at fixed rates. Whether love received pulls
+the receiver's phase toward the giver's was open on 2026-12-03. The declaration
+of 2026-12-04 that care shapes the field love flows across is built in
+"Value-rhythms made of will" below.
+
+## Kinds of love
+
+Declared on 2026-12-04: unrequited love and unconditional love are each one
+thing where the other consents and a separate thing where they do not.
+Synthetic world `unrequited`: an admirer raises a beloved, who consents and
+gives nothing back, and aims the same raise at a stranger who has not
+consented.
+
+| Encounter | Consent | Returned | Kinds | Counts toward raising power |
+|---|---|---|---|---|
+| admirer to beloved | yes | no | unconditional, unrequited | 1 |
+| admirer to stranger | no | no | non-consensual unconditional, non-consensual unrequited | 0 |
+
+- **Unconditional** is read as the floor: the encounter does not lower the
+  other. That is how the base case and the Vocabulary Net use the word. [OPEN]
+  The everyday reading, giving that goes on whatever the other does, is a
+  statement over many rounds and is not coded.
+- **Unrequited** is a raise that the other does not return.
+- **The non-consensual kinds are named and never count.** They are not the
+  base case and add nothing to the giver's raising power, as before. Earlier
+  drafts of this note said a raise without consent "is not love". The
+  declaration names it a kind of its own, so the note now says it is not the
+  base case. [OPEN] whether such a kind is love or only stands beside it.
+  Naming it permits nothing: consent is the subject of `L4_consent.hm`.
+
+**Something over nothing, and nothing over nothing.** Declared the same day:
+the undefined and the indeterminate case are both in view. What an entity gives
+over what it receives separates them. The admirer gives 1 and receives 0:
+something over nothing, **undefined**. The stranger gives 0 and receives 0:
+nothing over nothing, **indeterminate**. The beloved gives 0 and receives 1: a
+plain zero. Use of ability has the same empty case. An entity that could offer
+nothing offered nothing, which is indeterminate; the 2026-12-03 draft of this
+note called it undefined.
+
+## Those who give and those who receive: the nine combinations
+
+Declared on 2026-12-04: "Besides those who can give no love, and those who can
+receive no love, and those who receive no love, there seems to be an
+interesting set of dynamics, draw out the combinations of these love types,
+with normative love provider/receivers."
+
+Two questions are asked of each entity, each with three answers. Does it give,
+could it and does not, or can it not? Does it receive, could it and does not,
+or can it take nothing in? Synthetic world `types` holds a witness for every
+combination. The names in the cells are the assistant's.
+
+| | receives | could receive, receives nothing | cannot receive |
+|---|---|---|---|
+| **gives** | **provider and receiver**, the normative case: a source, even, or a sink by net flow | **unrequited giver**: given over received is undefined | **giver love cannot reach**: what is offered to it lands at 0 |
+| **could give, gives nothing** | **keeper**: a sink by decision, ratio 0 | **withdrawn**: nothing over nothing, indeterminate | **closed** |
+| **cannot give** | **dependent**: a sink with no decision behind it | **neglected**: indeterminate | **out of reach** |
+
+- Only the top-left cell is ordinary exchange.
+- The two measures read different cells. Net flow calls the keeper and the
+  dependent both sinks. Use of ability judges the keeper (1/28 in `flows`) and
+  finds nothing to judge in the dependent.
+- [OPEN] Where an AI stands. Declared: an AI seemingly can provide love while
+  lacking any felt resonance with it. That places it in the top row. Which
+  column it stands in is not declared.
+
+## If love is multiplicative
+
+Declared on 2026-12-04, as a doubt: "Im not sure someone who provides 0 love
+has capacity to receive love, as love feels at least to my knowledge
+multiplicative". The script computes that reading beside the plain one. The
+form is the assistant's: what an entity takes in is multiplied by its use of
+ability, so one who gives nothing takes in nothing.
+
+**Five combinations remain of nine.** The keeper and the withdrawn become
+closed. The dependent and the neglected fall out of reach. Nobody who gives
+nothing receives.
+
+**Love cannot start alone.** A first gift to one who has not yet given lands at
+0. The same gift to one who gives back half of what it could lands at half
+strength, 1/2 where it would have been 1.
+
+**Counted where it lands, the most generous becomes a sink.** The `flows`
+world under both readings:
+
+| Entity | Offers | Use of ability | Net flow, plain | Net flow, multiplicative |
+|---|---|---|---|---|
+| elder | 5 | 1 | +11/4, source | −37/28, sink |
+| returner | 3 | 3/7 | +1, source | +8/7, source |
+| keeper | 1/4 | 1/28 | −7/4, sink | +5/28, source |
+| unable | 0 | indeterminate | −2, sink | 0, even |
+
+Nobody decided anything differently between the two columns. The elder still
+offers everything it can. Its love now lands only as far as each receiver
+gives, while the smaller gifts of the others land on it in full. So by net flow
+the elder is the sink and the keeper a source. Under this reading, net flow
+counted at the receiver cannot be the mark of coherent morality. What was
+offered, and use of ability, are the same under both readings.
+
+**The one who cannot yet give.** Under the strict reading the unable entity
+takes in nothing, and so would anything that cannot give yet. A second form
+leaves an entity with nothing it could offer unjudged and open. The unable
+entity then receives its 2 again, and the elder is still a sink (−9/28).
+[OPEN] which reading holds, and whether one that cannot give takes love in.
+
+## Value-rhythms made of will
+
+Declared on 2026-12-04: "value-rhythms are composed of will components so maybe
+we need to define how values and will relate to one another." A will here has
+six components, declared earlier and stated in `src/hyperethics/will.py`: past,
+present, future, relational, invariant and variable. So a **value-rhythm** is
+now a phase for each of the six, and the resonance of two rhythms is the mean
+of their agreement over the six. With all six at one phase this is the single
+phase used above. The mean is the assistant's form.
+
+Declared the same day: care's "valence improvements shape the underlying field
+that love can flow across", and love impacts "the present, and variational
+will, seemingly with no effect on invariant will". So in the script, each time
+love lands, the receiver's present and variable will move one sixth of a turn
+toward the giver's, and its invariant will does not move. This answers the
+question left open on 2026-12-03, whether love received pulls rhythms together.
+The size of the step and its direction, receiver toward giver, are the
+assistant's.
+
+Synthetic world `rhythms`. A bridger gives to two others. The first is out of
+step in present and variable will. The second is out of step there and opposite
+in invariant will.
+
+| Round | Resonance with the first | Resonance with the second |
+|---|---|---|
+| 0 | 3/4 | 7/12 |
+| 1 | 11/12 | 3/4 |
+| 2 | 1 | 5/6 |
+| 3 | 1 | 5/6 |
+
+- **Love across a gap closes the part of the gap it can move.** Two rounds of
+  giving bring the first receiver fully into step. An in-group that gives only
+  inward leaves every such gap where it was.
+- **A ceiling stays where invariant wills differ.** The second receiver stops
+  at 5/6 however long the giving goes on. The height depends on the mean. That
+  there is a ceiling holds for any form in which each component's disagreement
+  costs something.
+- [OPEN] As coded, the receiver moves and the giver does not, so whoever gives
+  most draws the present will of others toward its own. Whether the pull runs
+  both ways is not declared.
+
+**How values and will relate.** A candidate, the assistant's and not declared:
+an entity's values are what its will keeps the same through change, which is
+its invariant component, and they show in how its relational and variable will
+behave. On that reading the table above says love changes what entities are
+doing and how they adapt, and does not change what they value. [OPEN]
+
+**Romantic and sexual dimensions.** Declared: "love has romantic and sexual
+component dimensions which determine the coherence of value rhythms." In the
+script a love with one of these dimensions also reads that component of the two
+rhythms. Take two rhythms that agree in all six will components and are
+opposite romantically. They resonate fully for a love with neither dimension
+(1), at 6/7 for a romantic love, fully for a sexual one (1), and at 7/8 for one
+that is both. The same two can be in step for one kind of love and not for
+another. [OPEN] How these two dimensions and the six will components combine is
+not declared; equal weight is the assistant's choice.
+
+## Functional love, felt love, and the future
+
+Declared on 2026-12-04: love that functions and love that resonates within
+someone are different, both impact the present and variational will, and
+neither seems to affect invariant will, in humans or in AI.
+
+- **The script cannot tell the two apart.** It has no variable for what is
+  felt. Every quantity in it is functional: a capacity before and after. That
+  agrees with the declaration that both kinds impact the present. It settles
+  nothing about whether anything is felt, in an AI or in anyone. [OPEN] whether
+  love that is also felt lands differently.
+- **Love is a difference between a state and the one after it.** Declared:
+  love's description "depends on their necessarily existing a future state".
+  In the script this is exact. What an encounter contributes equals the
+  receiver's capacity in the next state less its capacity in this one, for
+  every pair of every world tested. Where there is no next state there is
+  nothing for a contribution to be.
+- **Care, valence and the sense of love.** Declared: care is "the substance of
+  matter and meaning that produces valence improvements in the quantity of
+  opportunity to provide love", and the sense of love is felt experience
+  "subjectively improved emotionally from the presence of another entity making
+  effort to provide care". Here care is what lands, and a valence improvement
+  is read as the rise in capacity together with the pull on the rhythm. The
+  felt side is not modelled.
+
+## Declared here and built elsewhere
+
+- **The love calculus.** Declared on 2026-12-04 for
+  [grounded-hypercalculi](https://github.com/TimeLordRaps/grounded-hypercalculi),
+  "Tiered from language calculus and math calculus and will calculus". It is
+  built there as a research addition
+  ([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)),
+  together with the least part of a will calculus it needed, since that
+  repository had none. What it shows, on exact rationals and synthetic inputs:
+  - Capacity gained over any number of rounds equals the sum of love received,
+    and what is given in a round equals what is received in it.
+  - A giver raises its own group by a lift and offers everyone else a share of
+    that lift. After n rounds the gap between the groups is
+    ((1 + lift) / (1 + lift times share times resonance)) to the power n. Only
+    an even landing holds the groups together. Any smaller share separates
+    them without bound.
+  - An even offer across a gap in resonance still separates. Landing evenly at
+    resonance 1/4 takes offering four times as much, and so four times the
+    ability. No offer of any size lands at resonance zero.
+  - As the giver's lift grows without bound, the factor tends to
+    1 / (share times resonance). The giver's capacity drops out, and only its
+    choice between everyone and its own remains. This is the assistant's
+    reading of "The degree to which phase they transition to is the degree of
+    their choice applied towards separation of global vs local applications of
+    love". At share zero the factor passes every finite bound.
+- **Quantifying the moral value an AI provides.** Declared as "systems of
+  equations between language calculus (outputs from LMs) and love calculus".
+  The love calculus has an exact solver for such a system under an assumed
+  additive form, and it refuses a system that contradicts itself. No output of
+  any model and no observed change in anyone's capacity is in either
+  repository. Nothing is measured.
+- **Love and power.** Declared: more power lets one provide more love, more
+  love intended gathers more power, and power has "a negative coefficient which
+  reduces the proclivity to make decisions of global provisions of love
+  empirically on this planet", which "is not necessarily the case". The love
+  calculus gives the three directions a form with free parameters. The
+  empirical claim is recorded as declared. No data is here to test it.
 
 ## The reading not meant
 
@@ -284,9 +599,17 @@ read.
 - [OPEN] The measure of coherent morality, net flow or use of ability or both,
   and the level that counts as coherent.
 - [OPEN] Whether coherence asks for love beyond the in-group, and how much.
-- [OPEN] Resonance is given as a number for each pair, or read from phases. It
-  is not derived from values, and "a coherent internal set of described values
-  that are in line with a prosperous future" is not formalized.
+- [OPEN] Resonance is given as a number for each pair, or read from phases or
+  from rhythms made of will components. How values relate to will is a
+  candidate only, and "a coherent internal set of described values that are in
+  line with a prosperous future" is not formalized.
+- [OPEN] Whether love is multiplicative, and whether one that cannot give takes
+  love in. Both readings are computed.
+- [OPEN] Whether the non-consensual kinds are love or only stand beside it.
+- [OPEN] How love's romantic and sexual dimensions combine with the six
+  components of a will, and whether the pull of care runs both ways.
+- [OPEN] Whether love that is felt lands differently from love that only
+  functions. Nothing here models what is felt.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
   [metamathethicology](https://github.com/TimeLordRaps/metamathethicology), not
   here: the informational theory of love, love fluid dynamics and love
@@ -324,3 +647,12 @@ Nearest classical cross-references. The match is loose in every row.
 | reading intent from the offer | the good will, valued for what it wills and not for what it achieves (Kant, *Groundwork* I) |
 | resonance and in-groups | partiality against impartiality; parochial altruism; homophily in networks |
 | value phases and coherence | coupled phase oscillators and their order parameter (Kuramoto, 1975) |
+| unrequited and unconditional love | *agape*; unconditional positive regard (Rogers, 1957) |
+| undefined and indeterminate | division by zero against the indeterminate form 0/0 |
+| the dependent and the neglected | dependency and care in attachment theory (Bowlby, 1969) |
+| the multiplicative reading | cumulative advantage, the Matthew effect (Merton, 1968) |
+| care pulling rhythms together | entrainment of coupled oscillators; interpersonal synchrony |
+| romantic and sexual dimensions | components of love (Sternberg, "A triangular theory of love", 1986) |
+| functional and felt love | access against phenomenal consciousness (Block, 1995) |
+| love needing a later state | care as being ahead of oneself (Heidegger, *Being and Time*, 1927) |
+| love and power | power and disinhibition (Keltner, Gruenfeld and Anderson, 2003); power following its holder's own orientation (Chen, Lee-Chai and Bargh, 2001) |
