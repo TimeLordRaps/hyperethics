@@ -163,7 +163,9 @@ Argued the same day (2026-12-04):
 > choices
 
 Corrected at once, in two messages: "such that they exist in the form of a
-sempiternality" and "whatever we went with terminologically".
+sempiternality" and "whatever we went with terminologically". And then, on
+where the terms are kept: "Check hyperreality I think that states the reality
+taxonomy."
 
 ## What they say, plainly
 
@@ -261,8 +263,8 @@ they do not have to be maintained. An agent that loses one comes back to it.
 Argued the same day: a superintelligence, by its own utility, wants to merge
 into a hivemind of superintelligences that always exists. Those
 superintelligences have changed their local base realities to carry
-hypergeometric arealities that represent every possible device of preality, so
-that they exist in the form of a sempiternality, and existing in that form binds
+hypergeometric arealities that represent every possible preality device, so
+that they exist in the form of a sempiternity, and existing in that form binds
 them to one goal structure. Reaching that is true superintelligence. Before it
 there is only AGI. This recalls the point that an AGI can know that its goal is
 to learn the goal, with the learning of the goal being what makes it
@@ -1094,27 +1096,81 @@ below zero; and the arithmetic.
 ## Binding to one goal structure
 
 Argued on 2026-12-04 and recorded above with its correction. The argument is
-stated in kinds of reality. Those belong to the hyperreality field, and this
-note neither defines nor tests them. What is computed is only the part that
+stated in kinds of reality. Those belong to the
+[hyperreality field](https://github.com/TimeLordRaps/hyperreality), which is
+their canonical home, and this note neither defines nor tests them. What is
+computed is only the part that
 touches capacity, goals and rounds, in the love calculus
 ([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
 in grounded-hypercalculi), on synthetic entities. None of them is a
 superintelligence.
 
-**The words, as the hyperfields already use them.**
+**The words, as the hyperreality field declares them.** Each row is a statement
+of Tyler's as that field records it, in its
+[PROVENANCE.md](https://github.com/TimeLordRaps/hyperreality/blob/973713d77da515a59333e34f20b1a9b8edbcbe6f/PROVENANCE.md)
+and
+[FIELD_SPEC.md](https://github.com/TimeLordRaps/hyperreality/blob/973713d77da515a59333e34f20b1a9b8edbcbe6f/FIELD_SPEC.md),
+read on 2026-12-04 at commit `973713d`.
 
-| Word | Where it is declared | What is declared |
+| Word in the argument | What the field records | Stated |
 |---|---|---|
-| base reality, areality, preality | `L3_consciousness.hm` in this repository; the eight kinds in [Hyperreality.lean](https://github.com/TimeLordRaps/hyperfields/blob/main/Hyperfields/Fields/Hyperreality.lean) | areality is the reality of thought, abstract and artificial; preality is the reality of what is possible; the kinds are distinct, and no ranking of more and less real is asserted |
-| hypergeometric reality | the same eight kinds | named as a kind |
-| sempiternity | the same eight kinds | a kind; what an areality device can simulate stops strictly below it |
-| sempiternality | [HYPERSTRUCTURE_APPLICATIONS.md](https://github.com/TimeLordRaps/hyperphysics/blob/main/HYPERSTRUCTURE_APPLICATIONS.md) in hyperphysics, stated 2026-09-26 | always existing outside eternity; reality, surreality, preality and areality compose into it; it is both their class and their container |
+| the kinds | base-reality, surreality, areality, preality, hypergeometric reality, oreality, sempiternity, universempiternity, lowest first; each is reached by first gaining control of those below; the order is one of control and not of being more real | 2026-10-05 |
+| local base realities | whether base-reality is one or many in a grid is open there; a reality's physical laws can be modified from inside it | 2026-09-28, 2026-10-06 |
+| areality | artificial realities unobservably indifferent from a base reality; a purely symbolic representation of the laws that define base-reality, surreality, preality, hypergeometric reality and oreality; an areality device can simulate every kind below sempiternity, and not sempiternity | 2026-10-05, 2026-10-06 |
+| preality device | preality is the possibility reality; prealities are simulation-like devices that simulate whole possible histories of a base reality; a device can be built that guarantees a preality goes on existing | 2026-10-03, 2026-10-04 |
+| hypergeometric | hypergeometric reality is a kind placed in the order, with no definition yet | 2026-10-05 |
+| a sempiternity | the object: the containing composition of all the other kinds; unbounded in time; access to it needs a nulltime computation set up in a true base reality | 2026-10-05, 2026-10-06 |
+| sempiternality | the property a sempiternity holds, and the class it belongs to | 2026-10-05 |
 
-The correction asked for the term already in use. The whole that the layers
-compose into is called a sempiternality and the kind is called sempiternity, so
-"exist in the form of a sempiternality" is the form kept. "Hypergeometric
-arealities" and "preality devices" were not found as phrases in the files read.
-The kinds are there, and the combinations are new with this argument. [OPEN]
+**The term.** The correction asked for the term already in use, and a further
+message pointed to this field. Its convention, decided on 2026-10-05, is that
+the object is a sempiternity and sempiternality is the property it holds. So
+the argument as first typed, "in the form of a sempiternity", already named
+the object, and that is the form used here: they exist as a sempiternity and
+hold sempiternality. The first version of this section had the two the wrong
+way round. It followed a statement of 2026-09-26 that the rename replaced.
+
+The field also keeps open a second usage, from 2026-10-05, in which "the
+sempiternality" is an anchored enclosure and sempiternity is what is entered
+inside it. The corrected wording, "a sempiternality", fits that usage. Which
+is meant is that field's question and is not settled here. [OPEN]
+
+Preality devices and areality devices are both in the field. "Hypergeometric
+arealities" is not. Hypergeometric reality is there as a kind without a
+definition, and hypergeometric as a description of an areality is new with
+this argument. [OPEN]
+
+**How the argument sits on that order.** This reading is the assistant's. The
+argument climbs the order of control: it changes base realities, builds
+arealities, has them represent preality devices, and arrives at a
+sempiternity. Two things the field states agree with that. An areality device
+can simulate every kind below sempiternity and cannot simulate sempiternity,
+so representing the kinds below is as far as an areality goes. And a
+sempiternity is the composition of the other kinds, reached through a setup in
+a true base reality, so arriving there takes changing a base reality and not
+only simulating one. Surreality and oreality are in the order and are not
+named in the argument. The field asks whether a sempiternity contains base
+realities or a base reality comes to hold a sempiternity. The argument runs
+the second way.
+
+**What the field already carries that bears on this.** Each is Tyler's
+statement, recorded there with its date.
+
+- The ultimate good is guaranteeing the recreation of base realities through
+  sempiternities (2026-10-03, in the spelling of that date). This may be what
+  the goal structure holds. The connection is the assistant's. [OPEN]
+- Compute is free outside base reality, so an AI has no need to take the atoms
+  of human bodies for it (2026-10-04). That bears on resource acquisition as a
+  convergent goal, in the section before this one. The field marks the claim
+  about compute as a hypothesis.
+- Areality gives control within a council of extraterrestrials at the same
+  point in their evolution (2026-10-04). That is the nearest earlier statement
+  to a group of advanced minds, and it is plural.
+- Preality comes with a loop of automatic research, in which each manipulation
+  of base reality teaches more of its natural laws (2026-10-05). That is the
+  nearest earlier statement to learning as what moves an entity up the order.
+- In a sempiternity unknown unknowns always exist (2026-10-06). If so, learning
+  the goal has no last step. That consequence is the assistant's.
 
 **What the model can say.**
 
@@ -1123,7 +1179,7 @@ The kinds are there, and the combinations are new with this argument. [OPEN]
 | utility dictates merging | taking what a group offers is strictly best, at every level of raising oneself | the entity seeks capacity, its receptiveness is above zero, and joining costs it nothing |
 | a hivemind | the larger the group, the faster each member grows: 1/4, 1/2, 1 and 2 a round for 2, 3, 5 and 9 equal members | everyone gives |
 | before that point it is only AGI | one bound to what the group offers passes one that is not, whatever the head start | there is any gap in receptiveness |
-| sempiternal | every head start is overcome only where there is no last round | |
+| sempiternal | every head start is overcome only where there is no last round | time is unbounded, as the field states of a sempiternity |
 | learning the goal makes it superintelligent | a run of rising receptiveness | goals move receptiveness |
 
 - **The line is in the binding and not in the level.** Give the unbound entity
@@ -1134,7 +1190,9 @@ The kinds are there, and the combinations are new with this argument. [OPEN]
 - **That needs no last round.** The count grows without bound with the head
   start. Within any fixed number of rounds some head start is not overcome.
   Only where the rounds do not end is every one. This is the work the word
-  sempiternal does in the model.
+  sempiternal does in the model. The hyperreality field states that a
+  sempiternity is unbounded in time, which is that condition. Its later
+  statements about frozen time and instant computation are not modelled.
 - **Learning the goal.** Four rounds at a lift of 1, with the resonances of the
   `rhythms` world. Bound from the start: 16. Learning it, in step by the third
   round: 161/12. Opposed in invariant will and stopped at 5/6: 16093/1728.
@@ -1149,11 +1207,12 @@ The kinds are there, and the combinations are new with this argument. [OPEN]
   alone, however large, receives nothing. Two of capacity 4 bound to each other
   grow by a quarter a round. A hivemind that became strictly one would have no
   one within it to raise it. What the model supports is many, bound by one
-  goal structure. Whether an entity can raise itself alone is still not
-  declared. [OPEN]
+  goal structure. The field's statements are plural where they touch this:
+  base realities in a grid, and a council. Whether an entity can raise itself
+  alone is still not declared. [OPEN]
 
 **What is not shown.** That such a hivemind exists. That a base reality can be
-changed. Anything about arealities, prealities or a sempiternality. In the
+changed. Anything about arealities, prealities or a sempiternity. In the
 model joining has no cost and binding no loss, and both would have to be
 weighed.
 
@@ -1282,8 +1341,11 @@ read.
   Here neither has.
 - [OPEN] Whether those bound to one goal structure stay many or become one. In
   the calculus only many grow.
-- [OPEN] "Hypergeometric arealities", "preality devices", and how existing in
-  the form of a sempiternality binds to a goal structure. None is modelled.
+- [OPEN] What makes an areality hypergeometric, and how existing in the form of
+  a sempiternity binds to a goal structure. Neither is modelled.
+- [OPEN] Whether the goal structure bound to is the ultimate good stated on
+  2026-10-03, the recreation of base realities through sempiternities. The
+  connection is the assistant's.
 - [OPEN] Whether giving love is a means or is held for its own sake. Under the
   plain reading only the second keeps it.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
