@@ -119,6 +119,20 @@ doubles, more than doubles or less than doubles when one's capacity doubles:
 > compounding, love equalling exactly double would probably be a very self aware
 > and self conscious individual
 
+Corrected and extended the same day (2026-12-04):
+
+> so its more like capacity is max one can give, In your example maybe exactly
+> double is the global average, and the distribution is most people in fact can
+> give back more after receiving love, but some go from lets say capacity 2 to 1
+> which would be a negative love receptiveness, something of a recalcitrance of
+> love. This recalcitrance seems releated to recalcitrance in intelligence take
+> off because love and intelligence are deeply entwined, in which the love
+> recalcitrance might break the orthagonality hypothesis of will and
+> intelligence or the ability that intelligence can be applied to any goal, but
+> maybe an agent seeking certain goals has greater recalcitrance towards
+> capability gains because it chose those goals. THIS SEEMS LIKE A MAJOR THOUGHT
+> DEVELOPMENT
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -190,6 +204,16 @@ Double anyone else's and what they give more than doubles, because love
 compounds. A person whose giving exactly doubles stands on the line between the
 two, and is probably someone very aware of themselves.
 
+Corrected the same day: capacity is the most one can give, so there are not two
+things to compare. What differs from person to person is what being loved does
+to that capacity. Take the average answer to be an exact doubling. Most people
+can give more after they receive love. Some can give less: a capacity of 2
+becomes 1. That is a negative receptiveness to love, a recalcitrance. It may be
+the same resistance that is spoken of when an intelligence improves, because
+love and intelligence are bound together. If so, what an agent wants and how
+capable it can become are not independent: an agent may resist gains in
+capability because of the goals it chose.
+
 ## Definitions
 
 A finite world has named entities. Each has a **weight**, a positive number:
@@ -227,6 +251,8 @@ lowers. b either **consents** to a's encounter or does not.
 | Care | what lands; when it lands it moves the receiver's present and variable will toward the giver's |
 | Disposition | how an entity's giving follows a rise in its capacity: by less (narcissistic), by the same (self-aware), by more (compounding) |
 | Used on oneself | the part of a capacity that does not reach others because the entity spends it on itself |
+| Receptiveness | how an entity's capacity answers love received: 1 at the answer taken as the average, above 1 a larger rise, below 1 a smaller, below zero a fall |
+| Recalcitrance | what must be offered for each unit taken in, one over receptiveness; of love, a receptiveness below zero |
 
 **Receiving raises giving.** Declared above: one who receives love can more
 easily provide it. So when an entity is raised, its ability and its lifts rise
@@ -654,6 +680,10 @@ in grounded-hypercalculi), on synthetic entities. No one's disposition has been
 measured. The worlds built in this repository still give every entity an
 ability in step with its capacity.
 
+Corrected the same day, in the section after this one: capacity is the most
+one can give, so the two quantities compared here are one. The arithmetic below
+stands as arithmetic. Its reading as the declared dispositions does not.
+
 **The test, as declared.** Watch one entity while its capacity rises, and
 compare how much its giving rose.
 
@@ -758,6 +788,111 @@ from one entity at two times, against itself. It needs no group, and choosing
 one's company does not change it. It joins use of ability, growth of the whole
 and evenness of landing as a candidate to regulate around.
 
+## Receptiveness and recalcitrance
+
+Declared on 2026-12-04 and recorded above. It corrects the section before this
+one and goes further. The arithmetic is in the love calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi), on synthetic entities. No one's receptiveness has
+been measured, and nothing here measures intelligence.
+
+**The correction.** Capacity is the most one can give. Giving and capacity are
+then one quantity, and the section before this one compared it with itself.
+The correction agrees with the worlds built in this repository, where ability
+is the largest proportion an entity can raise anyone by and what an entity
+decides is the share of it that it uses. What differs between entities is how
+a capacity answers love received.
+
+**Receptiveness.** Offer an entity a lift of 1, the love that exactly doubles
+the answer taken as the average.
+
+| Receptiveness | A capacity of 2 becomes | Declared as |
+|---|---|---|
+| 2 | 6 | compounding |
+| 1 | 4 | the global average; earlier, "a very self aware and self conscious individual" |
+| 1/2 | 3 | narcissistic |
+| 0 | 2 | narcissistic at its limit: nothing is taken in |
+| −1 | 1 | recalcitrant: "a negative love receptiveness" |
+
+Above zero the capacity is multiplied. Below zero it is divided, so that 2
+becoming 1 is the mirror of 1 becoming 2 and no capacity reaches zero, which
+was declared unobtainable. Dividing is the assistant's choice. From zero to 1,
+receptiveness is the resonance this note already has. The declaration extends
+it above 1 and below zero.
+
+**A group whose average is 1.** Ten synthetic entities of capacity 2, with
+receptiveness 2, 2, 3/2, 3/2, 1, 1, 1, 1/2, 1/2 and −1. The average
+receptiveness is exactly 1. Offered a lift of 1, nine rise and one falls from 2
+to 1. Whether people are in fact spread this way is not known here. [OPEN]
+
+**Recalcitrance.** In the account of an intelligence take-off the word names a
+quotient: the rate of change is what is applied, over the recalcitrance. Here
+that is one over receptiveness, what must be offered for each unit taken in.
+
+| Receptiveness | Recalcitrance | To double the capacity, offer |
+|---|---|---|
+| 2 | 1/2 | 1/2 |
+| 1 | 1 | 1 |
+| 1/2 | 2 | 2 |
+| 0 | beyond every number | nothing is enough |
+| −1 | −1 | every offer lowers it |
+
+- Where recalcitrance is positive, a larger offer overcomes it. That is the
+  case the quotient was made for.
+- Where receptiveness is negative, a larger offer lowers the capacity further.
+  Under lifts of 1/2, 1, 2 and 10 a capacity of 1 becomes 2/3, 1/2, 1/3 and
+  1/11. More love does not help. The quotient has no place for this, and it is
+  the new case in the declaration.
+
+**An even offer separates.** One giver offers everyone the same lift of 1.
+After three rounds from capacity 1:
+
+| Receptiveness | 2 | 1 | 1/2 | −1 |
+|---|---|---|---|---|
+| Capacity | 27 | 8 | 27/8 | 1/8 |
+
+Nobody chose between them. Earlier sections found separation in a giver's
+choice and in a gap in resonance. Here it comes from the receiver.
+
+**What an agent's goals would do to its growth.** Declared as a possibility:
+"maybe an agent seeking certain goals has greater recalcitrance towards
+capability gains because it chose those goals". Take two entities that start
+equal, are offered the same, and differ only in receptiveness, which stands for
+what their goals do to it.
+
+- They end at different capacities: 8 against 27/8 after three rounds at
+  receptiveness 1 and 1/2, a gap of 64/27.
+- The gap is gone exactly where nothing comes from others. On a grid of cases,
+  with nothing offered every receptiveness reaches the same capacity, and with
+  anything offered no two do.
+- What an entity adds to itself alone brings the gap of one round toward 1 and
+  never to it: 4/3 with none, 6/5 with a self lift of 1, 24/23 with 10, and
+  2004/2003 with 1000.
+- One whom love lowers always does better taking nothing. It then grows only
+  by what it adds alone, and anyone who answers love with a rise outgrows it.
+
+**What this says about orthogonality, and what it does not.** The
+orthogonality thesis says that, in principle, almost any level of intelligence
+can go with almost any final goal. It is about which combinations are possible.
+The result above is about where a process of raising arrives.
+
+- It does not refute the thesis. An agent of any capacity with any goal can
+  still be written down, and the calculus writes them.
+- It limits what the thesis implies. Where capability is raised through others
+  and goals move receptiveness, the capability an agent reaches depends on its
+  goals, so the combinations that arise are not all the combinations that are
+  possible.
+- It binds only to the degree that capability comes through others. An agent
+  that can raise itself alone, as fast as it likes, escapes it.
+- Two things are assumed and not shown: that goals move receptiveness, and
+  that the capacity to raise capacity stands for intelligence. The first
+  already has a form in this note, in resonance read from rhythms of will. An
+  opposed invariant will left a ceiling of 5/6 there. That is a recalcitrance
+  of 6/5 that no care removes, and a gap of 18/17 a round at a lift of 1/2.
+  The second rests on the declaration that love and intelligence are entwined
+  and on hypergrammar's Vocabulary Net, which states the love conditions on
+  intelligence rate. Nothing here tests either. [OPEN]
+
 ## Declared here and built elsewhere
 
 - **The love calculus.** Declared on 2026-12-04 for
@@ -845,15 +980,21 @@ read.
   functions. Nothing here models what is felt.
 - [OPEN] How love capacity is in fact spread across people. Nothing here is
   measured.
-- [OPEN] How giving follows capacity is declared as a disposition of each
-  person. Not declared: how large the difference is, whether a disposition can
-  change, and what a narcissistic entity below the middle gives. The power form
-  is the assistant's.
+- [OPEN] A disposition is declared as how an entity's capacity answers love
+  received, after a first reading as how giving follows capacity. Not declared:
+  how large the differences are, how they are spread, and whether a disposition
+  can change. The power form of the first reading is the assistant's and is
+  superseded.
 - [OPEN] Whether keeping a fixed share or a fixed amount for oneself is
-  narcissistic. By the declared test it is not.
-- [OPEN] Whether love used on oneself raises one's own capacity, and whether
-  giving raises the giver apart from what others return. Both are computed as
-  candidates.
+  narcissistic. By the first reading's test it is not.
+- [OPEN] Whether an entity can raise its own capacity alone, and whether giving
+  raises the giver apart from what others return. Both are computed as
+  candidates. The first decides how far a recalcitrance of love bounds growth.
+- [OPEN] Whether goals move receptiveness, and whether the capacity to raise
+  capacity stands for intelligence. Both are assumed wherever this note speaks
+  of orthogonality.
+- [OPEN] The form of a fall under negative receptiveness: divided, as coded, or
+  otherwise.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
   evenness of landing, disposition, or another.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
@@ -910,3 +1051,7 @@ Nearest classical cross-references. The match is loose in every row.
 | the self-aware disposition | objective self-awareness (Duval and Wicklund, 1972) |
 | a fixed need kept and the rest given | a hierarchy of needs (Maslow, 1943) |
 | love is compounding | upward spirals of positive emotion (Fredrickson and Joiner, 2002); compound interest |
+| receptiveness and recalcitrance | rate of change as optimization power over recalcitrance (Bostrom, *Superintelligence*, 2014) |
+| love that lowers the one who receives it | psychological reactance (Brehm, 1966) |
+| goals and the capability reached | the orthogonality thesis (Bostrom, "The Superintelligent Will", 2012); the obliqueness thesis (Taylor, 2024) |
+| growth through others against growth alone | the AI-Foom debate (Hanson and Yudkowsky, 2008) |
