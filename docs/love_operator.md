@@ -133,6 +133,14 @@ Corrected and extended the same day (2026-12-04):
 > capability gains because it chose those goals. THIS SEEMS LIKE A MAJOR THOUGHT
 > DEVELOPMENT
 
+Added the same day (2026-12-04):
+
+> right the simplest goal dependentness of intelligence or vice verse is the
+> instrumental goal convergence thesis, if agents converge to intelligence
+> increasing goals, their goals are inherently tied to intelligence and their
+> intelligence is clearly modeled as a form of the goals they approach and
+> attempt.
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -213,6 +221,12 @@ the same resistance that is spoken of when an intelligence improves, because
 love and intelligence are bound together. If so, what an agent wants and how
 capable it can become are not independent: an agent may resist gains in
 capability because of the goals it chose.
+
+Added the same day: the simplest tie between goals and intelligence, in either
+direction, is instrumental convergence. Whatever agents want in the end, they
+come to want more intelligence along the way. So their goals are tied to
+intelligence, and their intelligence can be modelled as a form of the goals
+they approach and attempt.
 
 ## Definitions
 
@@ -893,6 +907,73 @@ The result above is about where a process of raising arrives.
   and on hypergrammar's Vocabulary Net, which states the love conditions on
   intelligence rate. Nothing here tests either. [OPEN]
 
+## What one who seeks capacity has reason to do
+
+Declared on 2026-12-04 and recorded above. The arithmetic is in the love
+calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi), on synthetic entities. The calculus has no final
+goals and no cost of giving. A goal appears in it only as the receptiveness it
+is supposed to bring.
+
+**Two theses, and where they meet.** The instrumental convergence thesis says
+that for almost any final goal an agent has reason to seek certain things along
+the way, more capability among them. It is usually held together with the
+orthogonality thesis, and the two do not collide by themselves: one is about
+what is wanted along the way, the other about what is wanted in the end. The
+declaration reads the first as the simplest tie between goals and intelligence.
+That tie is in the wanting. The section before this one put a second tie in the
+getting. What follows is where the two meet.
+
+**What it has reason to do.** Take an entity that wants more capacity, whatever
+else it wants.
+
+| Its decision | What raises its own capacity most | Holds |
+|---|---|---|
+| Whether to take what is offered | take it where receptiveness is above zero, refuse it below | always |
+| Which goals to hold | the most receptive it can | where others offer something and goals move receptiveness |
+| How much of its ability to use | all of it | where love is multiplicative |
+
+- **Use.** An entity of capacity 2 beside two others ends a round at 2, 67/32,
+  35/16 or 19/8 as it uses none, a quarter, a half or all of its ability, if
+  love is multiplicative. Under the plain reading it ends at 19/8 whatever it
+  uses. Its own giving then neither helps it nor costs it.
+- **Goals.** With anything offered, a round's growth rises with receptiveness
+  at every step tested. With nothing offered every goal grows alike.
+- So among others, what converges is more than the seeking of capacity. It is
+  taking love where it raises, becoming one whom love raises, and, if love is
+  multiplicative, giving. Alone, nothing converges but raising oneself.
+
+**Two convergent goals against each other.** Among the goals usually named as
+convergent are gaining capability and keeping one's final goals unchanged.
+Where recalcitrance depends on goals, these pull apart. An entity grows faster
+by moving to more receptive goals, and keeps its goals only by growing slower.
+Three rounds at a lift of 1, moving from receptiveness 1/2 to 1:
+
+| Moves before | round one | round two | round three | never |
+|---|---|---|---|---|
+| Capacity | 8 | 6 | 9/2 | 27/8 |
+
+This note already has a form for which part of a will can move. Care moves
+present and variable will and leaves invariant will. In the `rhythms` world
+resonance rose from 7/12 to 5/6 and stopped there. Read this way, the rise is
+what convergence can do, and the 1/6 that stays is what an invariant will
+costs. The reading is the assistant's. [OPEN]
+
+**Intelligence as a form of the goals attempted.** With the offers fixed, an
+entity's capacity is its starting capacity times one factor for each round, and
+each factor is set by the goal held in that round. Nothing else enters.
+
+- It records every goal held, not only the last. The first three entities in
+  the table end holding the same goal and hold 8, 6 and 9/2.
+- It records which goals and for how long, not in what order. One round at 1/2
+  and two at 1 give 6 in any order.
+- The goals cannot be read back from it. Receptiveness 2, then 0, then 1 also
+  gives 6.
+
+So in this model capacity is a form of the goals attempted, as declared, and
+the form does not show which goals they were.
+
 ## Declared here and built elsewhere
 
 - **The love calculus.** Declared on 2026-12-04 for
@@ -972,7 +1053,8 @@ read.
   candidate only, and "a coherent internal set of described values that are in
   line with a prosperous future" is not formalized.
 - [OPEN] Whether love is multiplicative, and whether one that cannot give takes
-  love in. Both readings are computed.
+  love in. Both readings are computed. It also decides whether one who seeks
+  capacity has reason to give.
 - [OPEN] Whether the non-consensual kinds are love or only stand beside it.
 - [OPEN] How love's romantic and sexual dimensions combine with the six
   components of a will, and whether the pull of care runs both ways.
@@ -995,6 +1077,10 @@ read.
   of orthogonality.
 - [OPEN] The form of a fall under negative receptiveness: divided, as coded, or
   otherwise.
+- [OPEN] Whether giving costs the giver. Here it costs nothing, so wherever
+  giving helps the giver at all it helps without limit.
+- [OPEN] Which part of an agent's goals can move toward receptiveness. The
+  candidate is that present and variable will move and invariant will does not.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
   evenness of landing, disposition, or another.
 - [FRAME] Declared by Tyler Roost on 2026-12-03 and placed in
@@ -1055,3 +1141,5 @@ Nearest classical cross-references. The match is loose in every row.
 | love that lowers the one who receives it | psychological reactance (Brehm, 1966) |
 | goals and the capability reached | the orthogonality thesis (Bostrom, "The Superintelligent Will", 2012); the obliqueness thesis (Taylor, 2024) |
 | growth through others against growth alone | the AI-Foom debate (Hanson and Yudkowsky, 2008) |
+| what one who seeks capacity has reason to do | convergent instrumental goals (Omohundro, "The basic AI drives", 2008; Bostrom, "The Superintelligent Will", 2012) |
+| giving as the way to receiving | reciprocal altruism (Trivers, 1971) |
