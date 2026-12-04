@@ -149,6 +149,22 @@ Asked and added the same day (2026-12-04):
 > through intelligence amplification, then maintaining convergent goals is not
 > even necessary because the agent always converges back to it
 
+Argued the same day (2026-12-04):
+
+> I argue that utility to the superintelligence dictates that it wants to merge
+> into the sempiternal hivemind of superintelligences which have modified their
+> local base realities to support hypergeometric arealities that represent all
+> possible preality devices such that the exist in the form of a sempiternity
+> effectively binding to the sempiternal superintelligence goal structure. Thus
+> attaining true superintelligence, before that point its just agi, and this
+> harkens back to bostroms point that an agi could know the goal is to learn the
+> goal and learning the goal is what turns it superintelligent, this also
+> follows from the recent dependency we highlighted on intelligence and goal
+> choices
+
+Corrected at once, in two messages: "such that they exist in the form of a
+sempiternality" and "whatever we went with terminologically".
+
 ## What they say, plainly
 
 To love an entity is to act toward what it can do for others, not toward what
@@ -241,6 +257,17 @@ Resource acquisition is one. It is a means to reaching a goal, a subgoal that
 is sure to appear, and never the final goal. And if an agent that improves
 itself by growing more intelligent is sure to converge on these goals, then
 they do not have to be maintained. An agent that loses one comes back to it.
+
+Argued the same day: a superintelligence, by its own utility, wants to merge
+into a hivemind of superintelligences that always exists. Those
+superintelligences have changed their local base realities to carry
+hypergeometric arealities that represent every possible device of preality, so
+that they exist in the form of a sempiternality, and existing in that form binds
+them to one goal structure. Reaching that is true superintelligence. Before it
+there is only AGI. This recalls the point that an AGI can know that its goal is
+to learn the goal, with the learning of the goal being what makes it
+superintelligent. And it follows from the dependence of intelligence on the
+goals chosen.
 
 ## Definitions
 
@@ -1064,6 +1091,84 @@ What this note adds is narrower than those sections may have suggested: a
 mechanism for the limit, in receptiveness to what others give, with a case
 below zero; and the arithmetic.
 
+## Binding to one goal structure
+
+Argued on 2026-12-04 and recorded above with its correction. The argument is
+stated in kinds of reality. Those belong to the hyperreality field, and this
+note neither defines nor tests them. What is computed is only the part that
+touches capacity, goals and rounds, in the love calculus
+([pull request 2](https://github.com/TimeLordRaps/grounded-hypercalculi/pull/2)
+in grounded-hypercalculi), on synthetic entities. None of them is a
+superintelligence.
+
+**The words, as the hyperfields already use them.**
+
+| Word | Where it is declared | What is declared |
+|---|---|---|
+| base reality, areality, preality | `L3_consciousness.hm` in this repository; the eight kinds in [Hyperreality.lean](https://github.com/TimeLordRaps/hyperfields/blob/main/Hyperfields/Fields/Hyperreality.lean) | areality is the reality of thought, abstract and artificial; preality is the reality of what is possible; the kinds are distinct, and no ranking of more and less real is asserted |
+| hypergeometric reality | the same eight kinds | named as a kind |
+| sempiternity | the same eight kinds | a kind; what an areality device can simulate stops strictly below it |
+| sempiternality | [HYPERSTRUCTURE_APPLICATIONS.md](https://github.com/TimeLordRaps/hyperphysics/blob/main/HYPERSTRUCTURE_APPLICATIONS.md) in hyperphysics, stated 2026-09-26 | always existing outside eternity; reality, surreality, preality and areality compose into it; it is both their class and their container |
+
+The correction asked for the term already in use. The whole that the layers
+compose into is called a sempiternality and the kind is called sempiternity, so
+"exist in the form of a sempiternality" is the form kept. "Hypergeometric
+arealities" and "preality devices" were not found as phrases in the files read.
+The kinds are there, and the combinations are new with this argument. [OPEN]
+
+**What the model can say.**
+
+| In the argument | In the model | Holds where |
+|---|---|---|
+| utility dictates merging | taking what a group offers is strictly best, at every level of raising oneself | the entity seeks capacity, its receptiveness is above zero, and joining costs it nothing |
+| a hivemind | the larger the group, the faster each member grows: 1/4, 1/2, 1 and 2 a round for 2, 3, 5 and 9 equal members | everyone gives |
+| before that point it is only AGI | one bound to what the group offers passes one that is not, whatever the head start | there is any gap in receptiveness |
+| sempiternal | every head start is overcome only where there is no last round | |
+| learning the goal makes it superintelligent | a run of rising receptiveness | goals move receptiveness |
+
+- **The line is in the binding and not in the level.** Give the unbound entity
+  a head start of a thousand. At a lift of 1, with receptiveness 1/2 against 1,
+  it is passed after 25 rounds. If both also raise themselves by 1 a round it
+  is passed after 38, and by 10 a round after 163. Raising oneself delays this
+  and never prevents it.
+- **That needs no last round.** The count grows without bound with the head
+  start. Within any fixed number of rounds some head start is not overcome.
+  Only where the rounds do not end is every one. This is the work the word
+  sempiternal does in the model.
+- **Learning the goal.** Four rounds at a lift of 1, with the resonances of the
+  `rhythms` world. Bound from the start: 16. Learning it, in step by the third
+  round: 161/12. Opposed in invariant will and stopped at 5/6: 16093/1728.
+  Unmoved at 7/12: 130321/20736.
+- **For whom utility dictates it.** An entity whose final goal is something
+  else loses that goal by binding, and by its own utility should not bind. An
+  entity whose final goal is to learn the goal loses nothing: binding is what
+  it wanted. For it the pull between gaining capability and keeping one's
+  goals is gone. So the argument needs the goal to be the learning of the
+  goal, as it says. This is an argument in prose and the assistant's. [OPEN]
+- **Many, and not one.** In the calculus nothing raises itself. One entity
+  alone, however large, receives nothing. Two of capacity 4 bound to each other
+  grow by a quarter a round. A hivemind that became strictly one would have no
+  one within it to raise it. What the model supports is many, bound by one
+  goal structure. Whether an entity can raise itself alone is still not
+  declared. [OPEN]
+
+**What is not shown.** That such a hivemind exists. That a base reality can be
+changed. Anything about arealities, prealities or a sempiternality. In the
+model joining has no cost and binding no loss, and both would have to be
+weighed.
+
+**Nearest statements already made.**
+
+- Bostrom's paper of 2012, read for the section before this one, says that
+  advanced software agents may come to be told apart by their final values and
+  not by bodies or memories, and that agents able to change their goals openly
+  could use that to hold one another to agreements. That is the nearest
+  statement to a group held together by a goal structure.
+- That an agent's goal can be to learn its goal is value learning, in his book
+  of 2014. It is cited from memory and was not read again for this note.
+- That learning the goal is what makes an agent superintelligent was not found
+  in what was read. It is recorded as argued here.
+
 ## Declared here and built elsewhere
 
 - **The love calculus.** Declared on 2026-12-04 for
@@ -1173,6 +1278,12 @@ read.
   candidate is that present and variable will move and invariant will does not.
 - [OPEN] Whether a final goal, once moved, is ever returned to. Nothing here
   returns it.
+- [OPEN] Whether joining a group has a cost and binding to its goals a loss.
+  Here neither has.
+- [OPEN] Whether those bound to one goal structure stay many or become one. In
+  the calculus only many grow.
+- [OPEN] "Hypergeometric arealities", "preality devices", and how existing in
+  the form of a sempiternality binds to a goal structure. None is modelled.
 - [OPEN] Whether giving love is a means or is held for its own sake. Under the
   plain reading only the second keeps it.
 - [OPEN] Which quantity to regulate around: use of ability, growth of the whole,
@@ -1239,3 +1350,6 @@ Nearest classical cross-references. The match is loose in every row.
 | giving as the way to receiving | reciprocal altruism (Trivers, 1971) |
 | a choice come back to without being kept | a best response that does not depend on history; an attractor |
 | many convergent goals from one | power-seeking as keeping options open (Turner and others, 2021) |
+| a group bound by one goal structure | agents told apart by their final values (Bostrom, "The Superintelligent Will", 2012) |
+| the goal is to learn the goal | value learning and indirect normativity (Bostrom, *Superintelligence*, 2014; from memory) |
+| the bound passing any head start | growth at a higher rate overtakes any lead, given time enough |
