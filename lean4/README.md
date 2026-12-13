@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting: 24 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis and meta-consent: 50 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 32
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 50
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -288,8 +288,27 @@ module never names `axRescissionIsNeverCovered`.
   (`everyFormCanBeTrue`), and the invariance axis can never be the shortfall a
   partial will is allowed (`invarianceGapIsNeverAllowed`).
 - Wanting comes apart from true consent with no form given, with an unallowed
-  shortfall on any one axis, and after a learned defect, which no form outlasts,
-  the standing invariant form included (`standingConsentLapsesOnDefect`).
+  shortfall on any one axis, and after a deception the agent never agreed to
+  (`wantOutlastsConsentInFifthCase`).
+- The right to withdraw is open at every step of every course
+  (`withdrawalIsAlwaysOpen`).
+- An honest misunderstanding whose correction the invariance will endorses
+  carries a consent through the basis being learned false, with no lapse and no
+  reinstatement (`honestEndorsedConsentContinues`, witnessed by
+  `debasementWithContinuity`). Unendorsed, it lapses
+  (`unendorsedHonestConsentLapses`).
+- Deception lapses consent on learning by default
+  (`deceptionLapsesByDefault`), and for good under a cascade
+  (`deceptionBreaksTheSameConsent`).
+- A meta-consent to a kind of manipulation carries a consent through
+  manipulation of that kind (`manipulationWithinScopeContinues`,
+  `metaConsentCarriesTheGame`). It needs the invariance will to meet the game's
+  form (`metaConsentNeedsTheInvarianceWill`), covers only its own kinds
+  (`manipulationOfAnotherKindLapses`), can be withdrawn from
+  (`metaWithdrawalEndsTheCover`, `theGameCanStillBeLeft`), and never covers
+  manipulation aimed at itself (`manipulationAgainstMetaConsentLapses`).
+- Under a cascade a lapsed consent stays lapsed: only a new act of will brings
+  it back (`trueConsentAtAntitone`, `lapsedConsentStaysLapsed`).
 
 ### Tyler's statements
 
@@ -300,6 +319,13 @@ module never names `axRescissionIsNeverCovered`.
   informed and fully willful" (2026-12-13).
 - "Or within allowance of partial will components if invariance will is willful
   of that distinction" (2026-12-13).
+- "Withdrawal is not necessarily guaranteed by having the basis become learned
+  to be false ... maybe it isnt a deceptive lie, but instead just a happenstance
+  of misunderstanding and the true understanding is still available for
+  consent" (2026-12-13), with continuity through the debasement chosen over
+  automatic revoking and reinstating.
+- "Deception / manipulation still seems like a reason to revoke, but idk some
+  people are into manipulation" (2026-12-13), answered with meta-consent.
 
 ### Modelling choices
 
@@ -311,6 +337,14 @@ module never names `axRescissionIsNeverCovered`.
   form on all three axes; the allowance for partial will needs the will to meet
   the form on invariance, and the agent's invariance will to allow each other
   axis it falls short on.
+- Claude's readings in Section III, Tyler's to change: the cause of a false
+  basis (honest misunderstanding, manipulation of some kind, or manipulation
+  aimed at the meta-consent) is given with the history, not derived from it;
+  endorsement under the corrected understanding is one standing fact, and
+  ceasing to endorse is withdrawing; a meta-consent is true consent to the game
+  `(provision, kind of manipulation)`, and its scope is the kinds for which that
+  true consent holds; once given it is not re-tested against later learning
+  about the basis.
 
 ## Knowledge cascades and will
 

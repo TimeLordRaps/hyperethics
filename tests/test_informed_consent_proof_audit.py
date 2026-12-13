@@ -32,8 +32,21 @@ REQUIRED = {
     "wantingWithoutConsenting",
     "shortfallWithoutAllowanceIsNotTrueConsent",
     "allowedShortfallIsTrueConsent",
-    "noFormOutlastsALearnedDefect",
-    "standingConsentLapsesOnDefect",
+    "withdrawalIsAlwaysOpen",
+    "honestEndorsedConsentContinues",
+    "unendorsedHonestConsentLapses",
+    "deceptionLapsesByDefault",
+    "manipulationWithinScopeContinues",
+    "metaConsentNeedsTheInvarianceWill",
+    "metaWithdrawalEndsTheCover",
+    "manipulationAgainstMetaConsentLapses",
+    "trueConsentAtAntitone",
+    "lapsedConsentStaysLapsed",
+    "debasementWithContinuity",
+    "deceptionBreaksTheSameConsent",
+    "metaConsentCarriesTheGame",
+    "theGameCanStillBeLeft",
+    "manipulationOfAnotherKindLapses",
     "wantOutlastsConsentInFifthCase",
 }
 
@@ -105,11 +118,22 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "consent has different forms parallel to the will matrix",
         "true consent is informed and fully willful",
         "or within allowance of partial will components if invariance will is willful of that distinction",
+        "a happenstance of misunderstanding and the true understanding is still available for consent",
+        "Deception / manipulation still seems like a reason to revoke",
     ):
         assert statement in flat
-    for definition in ("FullyWillful", "PartiallyWillfulAllowed"):
-        block = " ".join(source.split(f"def {definition}", 1)[0].rsplit("/--", 1)[1].split())
+    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course"):
+        block = " ".join(source.split(definition, 1)[0].rsplit("/--", 1)[1].split())
         assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
+
+
+def test_course_reuses_the_will_matrix_true_consent():
+    """Section III must read consent over time through Section II's definition,
+    not a second one, and keep withdrawal in every step."""
+    source = MODULE.read_text(encoding="utf-8")
+    body = source.split("def Course.TrueConsentAt", 1)[1].split("\n\n", 1)[0]
+    assert "¬ c.WithdrawnBy p n" in body
+    assert "c.agent.TrueConsent (fun q => c.BasisStands q n) p" in body
 
 
 def test_true_consent_keeps_both_branches():

@@ -44,15 +44,52 @@ matrix is the will space of `Hyperethics.L2Will`, time × relation × invariance
     (`trueConsentIff`, `invarianceGapIsNeverAllowed`)
   * Wanting comes apart from true consent three ways: no form given
     (`wantingWithoutConsenting`), a shortfall on one axis with no allowance
-    (`shortfallWithoutAllowanceIsNotTrueConsent`), and a learned defect
-    (`noFormOutlastsALearnedDefect`). The last holds for every form, the
-    standing invariant form included (`standingConsentLapsesOnDefect`).
+    (`shortfallWithoutAllowanceIsNotTrueConsent`), and a deception the agent
+    never agreed to (`wantOutlastsConsentInFifthCase`, Section III).
+
+Section III follows a consent through the basis being learned false, on two
+further USER-DECLARED points (2026-12-13): learning the basis false need not
+end consent when it was "a happenstance of misunderstanding and the true
+understanding is still available for consent", with continuity through the
+debasement chosen over revoking and reinstating; and "Deception / manipulation
+still seems like a reason to revoke, but idk some people are into
+manipulation", answered with meta-consent. Section II's `Agent.TrueConsent` is
+used unchanged, with "informed" read as "the basis stands": not known false,
+or carried through its being known false.
+
+  * The right to withdraw is open at every step of every course, and withdrawal
+    ends consent from the step it is made. (`withdrawalIsAlwaysOpen`,
+    `withdrawalEndsConsent`)
+  * An honest misunderstanding whose correction the invariance will endorses
+    carries a consent through the debasement: true at every step not withdrawn,
+    with no lapse and no reinstatement. Unendorsed, it lapses on learning.
+    (`honestEndorsedConsentContinues`, `unendorsedHonestConsentLapses`,
+    `debasementWithContinuity`)
+  * Deception lapses consent on learning by default, and for good under a
+    cascade. (`deceptionLapsesByDefault`, `deceptionBreaksTheSameConsent`)
+  * A meta-consent, true consent to the game of a kind of manipulation, carries
+    a consent through manipulation of that kind; it needs the invariance will
+    to meet the game's form, covers only its own kinds, can be withdrawn from,
+    and never covers manipulation aimed at itself.
+    (`manipulationWithinScopeContinues`, `metaConsentNeedsTheInvarianceWill`,
+    `manipulationOfAnotherKindLapses`, `metaWithdrawalEndsTheCover`,
+    `manipulationAgainstMetaConsentLapses`)
+  * Under a cascade, nothing reinstates a lapsed consent by itself: true
+    consent at a later step implies it at every earlier one.
+    (`trueConsentAtAntitone`, `lapsedConsentStaysLapsed`)
+
+This sharpens Section I. "Rescission must be open once the basis is known
+false" is now read as the right to withdraw, which stays open throughout; it is
+not an automatic lapse. A consent may continue past learning, but only while
+something the agent willed carries it.
 
 Where the source leaves the meaning open, the docstrings mark Claude's reading
 as MODELLING and his to change: "fully willful" as meeting the form on all
 three axes, and "invariance will is willful of that distinction" as the will
 meeting the form on invariance while the agent's invariance will allows each
-other axis it falls short on.
+other axis it falls short on. In Section III the cause of a false basis,
+the endorsement under the corrected understanding, and the scope of a
+meta-consent are marked the same way.
 
 THIS MODULE DECLARES NO AXIOM. Every result is reported as `informed_consent`
 in `Audit.lean`, and `audit.py` requires each to rest on Lean's own logical
@@ -590,40 +627,345 @@ theorem invarianceShortfallIsNeverTrueConsent (p : P) (q : Q)
   subst hw'; subst hf'
   exact (offByMissesOneAxis q .invariance).1
 
-/-- The two sections joined: once the basis is learned false, no form of
-consent is true consent, whatever the agent wills, gives or allows. -/
-theorem noFormOutlastsALearnedDefect (h : History C) (a : Agent P Q) (p : P) {n : Nat}
-    (hl : h.LearnsBasisFalse n) : ¬ a.TrueConsent (fun _ => h.InformedAt n) p :=
-  fun ⟨hi, _⟩ => hi hl
-
 /-- A standing form: consent to the future, indefinite and invariant. -/
 def standingForm (q : Q) : ConsentForm Q :=
   ⟨.future, ⟨.indefinite, q⟩, .invariant⟩
 
-/-- Even a standing, invariant consent, fully willful and unchanged, is true
-consent before the basis is learned false and not after: the invariant form
-carries no waiver of rescission. -/
-theorem standingConsentLapsesOnDefect (p : P) (q : Q) :
-    let a : Agent P Q := ⟨fun _ v => v = standingForm q, fun _ g => g = standingForm q,
-      fun _ _ => False⟩
-    a.TrueConsent (fun _ => witnessHistory.InformedAt 0) p ∧
-      a.Wants p ∧ a.Gives p ∧
-      ¬ a.TrueConsent (fun _ => witnessHistory.InformedAt 1) p :=
-  ⟨⟨witnessInformedAtConsent, _, rfl, _, rfl,
-      Or.inl ((fullyWillfulIsTheSamePoint _ _).2 rfl)⟩,
-    ⟨_, rfl⟩, ⟨_, rfl⟩,
-    noFormOutlastsALearnedDefect witnessHistory _ p witnessLearnsAtOne⟩
+/-- The agent gives some form of consent and backs it with a will that meets it
+on every axis, or falls short only where the invariance will allows: true
+consent without the informedness condition. -/
+def Agent.Backs (a : Agent P Q) (p : P) : Prop :=
+  ∃ f, a.gives p f ∧ ∃ w, a.wills p w ∧
+    (FullyWillful w f ∨ PartiallyWillfulAllowed a p w f)
+
+/-- An agent that wills and gives the standing form and allows no gap. -/
+def standingAgent (q : Q) : Agent P Q :=
+  ⟨fun _ v => v = standingForm q, fun _ g => g = standingForm q, fun _ _ => False⟩
+
+/-- The standing agent backs its consent to every provision. -/
+theorem standingAgentBacks (q : Q) (p : P) : (standingAgent q : Agent P Q).Backs p :=
+  ⟨_, rfl, _, rfl, Or.inl ((fullyWillfulIsTheSamePoint _ _).2 rfl)⟩
+
+-- ===========================================================================
+-- Section III: CONSENT THROUGH A DEBASEMENT, DECEPTION, AND META-CONSENT
+-- ===========================================================================
+
+/-- How the basis came to be false.
+
+USER-DECLARED (Tyler Roost, 2026-12-13): "Withdrawal is not necessarily
+guaranteed by having the basis become learned to be false, ie maybe they are
+okay with having been mistaken, maybe it isnt a deceptive lie, but instead just
+a happenstance of misunderstanding and the true understanding is still
+available for consent"; asked whether to "allow continuity through the
+debasement", he chose continuity. And: "Deception / manipulation still seems
+like a reason to revoke, but idk some people are into manipulation", answered
+with meta-consent.
+
+MODELLING, Claude's reading (Tyler's to change): the cause is given with the
+history, not derived from it. `misunderstanding` is a false basis nobody
+caused; `manipulation k` is a false basis the other party caused, by a
+manipulation of kind `k`; `againstMetaConsent` is manipulation aimed at the
+meta-consent itself, for instance at what the agent understood the game to be.
+What counts as "caused by the other party" is fixed by which constructor a
+history carries, not by anything the mind knows. -/
+inductive Cause (M : Type) where
+  | misunderstanding
+  | manipulation (kind : M)
+  | againstMetaConsent
+
+/-- A consent followed through time: the history of what the mind knows, how
+the basis came to be false, the consenting agent, and the agent's stance after
+the debasement.
+
+  * `endorsesCorrected p`: the agent's invariance will endorses keeping the
+    consent to `p` under the corrected understanding. MODELLING, Claude's
+    reading (Tyler's to change): one standing fact, not a fresh act at each
+    step. Ceasing to endorse is modelled as withdrawing.
+  * `withdrawsAt p n`: the agent withdraws its consent to `p` at step `n`.
+  * `game`, `gameInformed`, `gameWithdrawsAt`: the meta-consent. The game is
+    the provision `p` played with manipulation of kind `k`, the pair `(p, k)`.
+    MODELLING, Claude's reading (Tyler's to change): the meta-consent is a
+    consent like any other, so it is true consent of the agent toward the game,
+    informed about the game (`gameInformed`) and backed by the will matrix,
+    whose invariance component must then meet the game's form
+    (`invarianceGapIsNeverAllowed`). Its scope is the set of kinds `k` for
+    which that true consent holds. It is given before the manipulation and is
+    not re-tested against what the mind later learns about the basis. -/
+structure Course (C P Q M : Type) where
+  history : History C
+  cause : Cause M
+  agent : Agent P Q
+  endorsesCorrected : P → Prop
+  withdrawsAt : P → Nat → Prop
+  game : Agent (P × M) Q
+  gameInformed : P × M → Prop
+  gameWithdrawsAt : P × M → Nat → Prop
+
+variable {M : Type}
+
+/-- The agent has withdrawn its consent to `p` by step `n`. -/
+def Course.WithdrawnBy (c : Course C P Q M) (p : P) (n : Nat) : Prop :=
+  ∃ m, m ≤ n ∧ c.withdrawsAt p m
+
+/-- At step `n` the meta-consent covers manipulation of kind `k` in `p`: it is
+true consent to the game `(p, k)` and has not been withdrawn. -/
+def Course.MetaCovers (c : Course C P Q M) (p : P) (k : M) (n : Nat) : Prop :=
+  c.game.TrueConsent c.gameInformed (p, k) ∧ ¬ ∃ m, m ≤ n ∧ c.gameWithdrawsAt (p, k) m
+
+/-- What carries a consent once its basis is known false, by cause: the
+agent's endorsement under the corrected understanding for a misunderstanding,
+the meta-consent for a manipulation within its scope, nothing for a
+manipulation aimed at the meta-consent. -/
+def Course.Carries (c : Course C P Q M) (p : P) (n : Nat) : Cause M → Prop
+  | .misunderstanding => c.endorsesCorrected p
+  | .manipulation k => c.MetaCovers p k n
+  | .againstMetaConsent => False
+
+/-- The basis stands at step `n`: it is not known false, or something carries
+the consent through its being known false. -/
+def Course.BasisStands (c : Course C P Q M) (p : P) (n : Nat) : Prop :=
+  c.history.InformedAt n ∨ c.Carries p n c.cause
+
+/-- True consent at step `n`: not withdrawn, and true consent in the sense of
+Section II with "informed" read as "the basis stands". The will-matrix
+definition `Agent.TrueConsent` is used unchanged. -/
+def Course.TrueConsentAt (c : Course C P Q M) (p : P) (n : Nat) : Prop :=
+  ¬ c.WithdrawnBy p n ∧ c.agent.TrueConsent (fun q => c.BasisStands q n) p
+
+/-- Withdrawal ends consent from the step it is made, whatever is known and
+whatever carries the consent. -/
+theorem withdrawalEndsConsent (c : Course C P Q M) (p : P) {m n : Nat}
+    (hw : c.withdrawsAt p m) (hmn : m ≤ n) : ¬ c.TrueConsentAt p n :=
+  fun h => h.1 ⟨m, hmn, hw⟩
+
+/-- The right to withdraw is open at every step of every course: no cause, no
+endorsement and no meta-consent closes it. -/
+theorem withdrawalIsAlwaysOpen (c : Course C P Q M) (p : P) (n : Nat) :
+    ¬ ({ c with withdrawsAt := fun q m => q = p ∧ m = n } : Course C P Q M).TrueConsentAt p n :=
+  withdrawalEndsConsent _ p (m := n) ⟨rfl, rfl⟩ (Nat.le_refl n)
+
+/-- While the basis is not known false, the cause, the endorsement and the
+meta-consent are idle: true consent is the will-matrix consent, not withdrawn. -/
+theorem causeIsIdleWhileInformed (c : Course C P Q M) (p : P) {n : Nat}
+    (hi : c.history.InformedAt n) :
+    c.TrueConsentAt p n ↔ ¬ c.WithdrawnBy p n ∧ c.agent.Backs p := by
+  constructor
+  · rintro ⟨hn, _, hb⟩
+    exact ⟨hn, hb⟩
+  · rintro ⟨hn, hb⟩
+    exact ⟨hn, Or.inl hi, hb⟩
+
+/-- Continuity through the debasement: an honest misunderstanding whose
+correction the invariance will endorses leaves a backed consent true at every
+step it is not withdrawn, before and after the basis is learned false. There is
+no step at which it lapses and is reinstated. -/
+theorem honestEndorsedConsentContinues (c : Course C P Q M) (p : P)
+    (hc : c.cause = .misunderstanding) (he : c.endorsesCorrected p)
+    (hb : c.agent.Backs p) (n : Nat) (hn : ¬ c.WithdrawnBy p n) :
+    c.TrueConsentAt p n := by
+  refine ⟨hn, Or.inr ?_, hb⟩
+  rw [hc]
+  exact he
+
+/-- An honest misunderstanding the invariance will does not endorse under the
+corrected understanding lapses once the basis is learned false. -/
+theorem unendorsedHonestConsentLapses (c : Course C P Q M) (p : P) {n : Nat}
+    (hc : c.cause = .misunderstanding) (he : ¬ c.endorsesCorrected p)
+    (hl : c.history.LearnsBasisFalse n) : ¬ c.TrueConsentAt p n := by
+  rintro ⟨_, hbs, _⟩
+  rcases hbs with hi | hcar
+  · exact hi hl
+  · rw [hc] at hcar
+    exact he hcar
+
+/-- Deception outside the meta-consent's scope lapses consent once the basis is
+learned false, however fully the agent still wills and gives its form. -/
+theorem manipulationOutsideScopeLapses (c : Course C P Q M) (p : P) {k : M} {n : Nat}
+    (hc : c.cause = .manipulation k) (hm : ¬ c.MetaCovers p k n)
+    (hl : c.history.LearnsBasisFalse n) : ¬ c.TrueConsentAt p n := by
+  rintro ⟨_, hbs, _⟩
+  rcases hbs with hi | hcar
+  · exact hi hl
+  · rw [hc] at hcar
+    exact hm hcar
+
+/-- With no meta-consent to the kind of manipulation used, deception lapses
+consent on learning: lapse is the default. -/
+theorem deceptionLapsesByDefault (c : Course C P Q M) (p : P) {k : M} {n : Nat}
+    (hc : c.cause = .manipulation k) (hno : ¬ c.game.TrueConsent c.gameInformed (p, k))
+    (hl : c.history.LearnsBasisFalse n) : ¬ c.TrueConsentAt p n :=
+  manipulationOutsideScopeLapses c p hc (fun h => hno h.1) hl
+
+/-- Manipulation within the meta-consent's scope does not lapse consent: with
+the game truly consented to and not withdrawn from, a backed consent stays true
+at every step it is not withdrawn. -/
+theorem manipulationWithinScopeContinues (c : Course C P Q M) (p : P) {k : M}
+    (hc : c.cause = .manipulation k) (hm : c.game.TrueConsent c.gameInformed (p, k))
+    (hb : c.agent.Backs p) (n : Nat)
+    (hgw : ¬ ∃ m, m ≤ n ∧ c.gameWithdrawsAt (p, k) m) (hn : ¬ c.WithdrawnBy p n) :
+    c.TrueConsentAt p n := by
+  refine ⟨hn, Or.inr ?_, hb⟩
+  rw [hc]
+  exact ⟨hm, hgw⟩
+
+/-- A meta-consent that covers anything has an invariance will that meets the
+form of the game: the invariance will endorses the arrangement itself. -/
+theorem metaConsentNeedsTheInvarianceWill (c : Course C P Q M) (p : P) {k : M} {n : Nat}
+    (hm : c.MetaCovers p k n) :
+    ∃ f w, c.game.gives (p, k) f ∧ c.game.wills (p, k) w ∧ WillfulOn .invariance w f := by
+  obtain ⟨⟨_, f, hf, w, hw, hfull | ⟨hinv, _⟩⟩, _⟩ := hm
+  · exact ⟨f, w, hf, hw, hfull .invariance⟩
+  · exact ⟨f, w, hf, hw, hinv⟩
+
+/-- Withdrawing from the meta-consent is open too: once withdrawn, a
+manipulation it covered lapses consent when the basis is learned false. -/
+theorem metaWithdrawalEndsTheCover (c : Course C P Q M) (p : P) {k : M} {m n : Nat}
+    (hc : c.cause = .manipulation k) (hw : c.gameWithdrawsAt (p, k) m) (hmn : m ≤ n)
+    (hl : c.history.LearnsBasisFalse n) : ¬ c.TrueConsentAt p n :=
+  manipulationOutsideScopeLapses c p hc (fun h => h.2 ⟨m, hmn, hw⟩) hl
+
+/-- Manipulation aimed at the meta-consent itself lapses consent on learning,
+whatever the meta-consent says. -/
+theorem manipulationAgainstMetaConsentLapses (c : Course C P Q M) (p : P) {n : Nat}
+    (hc : c.cause = .againstMetaConsent) (hl : c.history.LearnsBasisFalse n) :
+    ¬ c.TrueConsentAt p n := by
+  rintro ⟨_, hbs, _⟩
+  rcases hbs with hi | hcar
+  · exact hi hl
+  · rw [hc] at hcar
+    exact hcar
+
+/-- What carries a consent at a later step carried it at every earlier one. -/
+theorem carriesAntitone (c : Course C P Q M) (p : P) {m n : Nat} (hmn : m ≤ n) :
+    ∀ x : Cause M, c.Carries p n x → c.Carries p m x := by
+  intro x
+  cases x with
+  | misunderstanding => exact id
+  | manipulation k =>
+    intro h
+    obtain ⟨hg, hnw⟩ := (h : c.MetaCovers p k n)
+    exact (⟨hg, fun ⟨j, hj, hw⟩ => hnw ⟨j, Nat.le_trans hj hmn, hw⟩⟩ : c.MetaCovers p k m)
+  | againstMetaConsent => exact id
+
+/-- Under a cascade, true consent at a later step implies true consent at every
+earlier step: the definition contains no automatic reinstatement. -/
+theorem trueConsentAtAntitone {E : C → C → Prop} {K : C → Prop}
+    (c : Course C P Q M) (p : P) (hk : c.history.KnowledgeFrom E K) {m n : Nat}
+    (hmn : m ≤ n) (h : c.TrueConsentAt p n) : c.TrueConsentAt p m := by
+  obtain ⟨hnw, hbs, hb⟩ := h
+  refine ⟨fun ⟨j, hj, hw⟩ => hnw ⟨j, Nat.le_trans hj hmn, hw⟩, ?_, hb⟩
+  rcases hbs with hi | hcar
+  · exact Or.inl (fun hl => hi (learnedDefectPersists c.history hk hmn hl))
+  · exact Or.inr (carriesAntitone c p hmn _ hcar)
+
+/-- Under a cascade, a lapsed consent stays lapsed: bringing it back takes a new
+act of will, a new consent, not the passage of time. -/
+theorem lapsedConsentStaysLapsed {E : C → C → Prop} {K : C → Prop}
+    (c : Course C P Q M) (p : P) (hk : c.history.KnowledgeFrom E K) {m n : Nat}
+    (hmn : m ≤ n) (hl : ¬ c.TrueConsentAt p m) : ¬ c.TrueConsentAt p n :=
+  fun h => hl (trueConsentAtAntitone c p hk hmn h)
+
+-- ---------------------------------------------------------------------------
+-- Witnesses on the Section I history, where the basis is learned false at
+-- step 1.
+-- ---------------------------------------------------------------------------
+
+/-- An agent toward the game that gives nothing. -/
+def noGame : Agent (P × M) Q :=
+  ⟨fun _ _ => False, fun _ _ => False, fun _ _ => False⟩
+
+/-- The standing consent on the witness history, after an honest
+misunderstanding whose correction is endorsed. -/
+def honestCourse (q : Q) : Course WitnessClaim P Q Unit where
+  history := witnessHistory
+  cause := .misunderstanding
+  agent := standingAgent q
+  endorsesCorrected := fun _ => True
+  withdrawsAt := fun _ _ => False
+  game := noGame
+  gameInformed := fun _ => False
+  gameWithdrawsAt := fun _ _ => False
+
+/-- The same consent, with the false basis caused by the other party and no
+meta-consent. -/
+def deceivedCourse (q : Q) : Course WitnessClaim P Q Unit :=
+  { honestCourse q with cause := .manipulation () }
+
+/-- The same deception, inside a game the agent consented to in advance. -/
+def gameCourse (q : Q) : Course WitnessClaim P Q Unit :=
+  { deceivedCourse q with game := standingAgent q, gameInformed := fun _ => True }
+
+/-- A meta-consent whose scope is manipulation of kind `true` only, and a
+manipulation of kind `false`. -/
+def scopedCourse (q : Q) : Course WitnessClaim P Q Bool where
+  history := witnessHistory
+  cause := .manipulation false
+  agent := standingAgent q
+  endorsesCorrected := fun _ => True
+  withdrawsAt := fun _ _ => False
+  game := ⟨fun _ v => v = standingForm q, fun pk g => pk.2 = true ∧ g = standingForm q,
+    fun _ _ => False⟩
+  gameInformed := fun _ => True
+  gameWithdrawsAt := fun _ _ => False
+
+/-- Continuity through a real debasement: the basis is learned false at step 1,
+is no longer informed there, and the honest, endorsed standing consent is true
+at every step, 0 and 1 included. -/
+theorem debasementWithContinuity (p : P) (q : Q) :
+    witnessHistory.LearnsBasisFalse 1 ∧ ¬ witnessHistory.InformedAt 1 ∧
+      ∀ n, (honestCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p n :=
+  ⟨witnessLearnsAtOne, fun hi => hi witnessLearnsAtOne, fun n =>
+    honestEndorsedConsentContinues _ p rfl trivial (standingAgentBacks q p) n
+      (fun ⟨_, _, hw⟩ => hw)⟩
+
+/-- The same consent under deception with no meta-consent: true at consent,
+lapsed from step 1 on, for good. -/
+theorem deceptionBreaksTheSameConsent (p : P) (q : Q) :
+    (deceivedCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p 0 ∧
+      ∀ n, 1 ≤ n → ¬ (deceivedCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p n := by
+  refine ⟨⟨fun ⟨_, _, hw⟩ => hw, Or.inl witnessInformedAtConsent, standingAgentBacks q p⟩, ?_⟩
+  intro n hn
+  apply lapsedConsentStaysLapsed _ p witnessFollowsCascade hn
+  exact deceptionLapsesByDefault _ p rfl (fun h => h.1) witnessLearnsAtOne
+
+/-- The same deception inside a game the agent consented to in advance: the
+consent is true at every step. -/
+theorem metaConsentCarriesTheGame (p : P) (q : Q) :
+    ∀ n, (gameCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p n := fun n =>
+  manipulationWithinScopeContinues (gameCourse q) p (k := ()) rfl
+    ⟨trivial, standingAgentBacks q (p, ())⟩
+    (standingAgentBacks q p) n (fun ⟨_, _, hw⟩ => hw) (fun ⟨_, _, hw⟩ => hw)
+
+/-- The game can still be left: withdrawing from the meta-consent at step 1
+lapses the consent there. -/
+theorem theGameCanStillBeLeft (p : P) (q : Q) :
+    ¬ ({ gameCourse q with gameWithdrawsAt := fun _ m => m = 1 } :
+      Course WitnessClaim P Q Unit).TrueConsentAt p 1 :=
+  metaWithdrawalEndsTheCover _ p rfl (m := 1) rfl (Nat.le_refl 1) witnessLearnsAtOne
+
+/-- A meta-consent covers only its scope: covering manipulation of kind `true`
+at every step, it does not carry a consent through manipulation of kind
+`false`, which is true at consent and lapsed at step 1. -/
+theorem manipulationOfAnotherKindLapses (p : P) (q : Q) :
+    (∀ n, (scopedCourse q : Course WitnessClaim P Q Bool).MetaCovers p true n) ∧
+      (scopedCourse q : Course WitnessClaim P Q Bool).TrueConsentAt p 0 ∧
+      ¬ (scopedCourse q : Course WitnessClaim P Q Bool).TrueConsentAt p 1 := by
+  refine ⟨fun n => ⟨⟨trivial, standingForm q, ⟨rfl, rfl⟩, standingForm q, rfl,
+      Or.inl ((fullyWillfulIsTheSamePoint _ _).2 rfl)⟩, fun ⟨_, _, hw⟩ => hw⟩,
+    ⟨fun ⟨_, _, hw⟩ => hw, Or.inl witnessInformedAtConsent, standingAgentBacks q p⟩, ?_⟩
+  apply manipulationOutsideScopeLapses _ p rfl _ witnessLearnsAtOne
+  rintro ⟨⟨_, f, ⟨hk, _⟩, _⟩, _⟩
+  cases hk
 
 /-- Knowing the basis is false, believing it anyway, still wanting the
-provision and still giving the standing form: the want and the form survive,
-true consent does not. -/
+provision and still giving the standing form after a deception with no
+meta-consent: the want and the form survive, true consent does not. -/
 theorem wantOutlastsConsentInFifthCase (p : P) (q : Q) :
-    let a : Agent P Q := ⟨fun _ v => v = standingForm q, fun _ g => g = standingForm q,
-      fun _ _ => False⟩
-    KnowsFalseBelievesAnyway witnessSpace (witnessMind 1) .basis ∧ a.Wants p ∧
-      a.Gives p ∧ ¬ a.TrueConsent (fun _ => witnessHistory.InformedAt 1) p :=
+    KnowsFalseBelievesAnyway witnessSpace (witnessMind 1) .basis ∧
+      (standingAgent q : Agent P Q).Wants p ∧ (standingAgent q : Agent P Q).Gives p ∧
+      ¬ (deceivedCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p 1 :=
   ⟨witnessKeepsBelievingAfterLearning, ⟨_, rfl⟩, ⟨_, rfl⟩,
-    noFormOutlastsALearnedDefect witnessHistory _ p witnessLearnsAtOne⟩
+    (deceptionBreaksTheSameConsent p q).2 1 (Nat.le_refl 1)⟩
 
 end InformedConsent
 end Hyperethics
