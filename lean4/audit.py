@@ -1063,6 +1063,11 @@ def check_alternative_evidence_dependencies(deps: dict[str, tuple[str, set[str]]
     _check_structural_dependencies(deps, "AlternativeEvidence", "alternative_evidence")
 
 
+def check_knowledge_cascade_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Knowing/believing, will-axis and cascade results, without theory axioms."""
+    _check_structural_dependencies(deps, "KnowledgeCascade", "knowledge_cascade")
+
+
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Finite numerator proofs, not ethical calibration or a Python refinement proof."""
     _check_structural_dependencies(deps, "FiniteMeasure", "measure")
@@ -1089,6 +1094,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_formation_dependencies(deps)
     check_alternative_dependencies(deps)
     check_alternative_evidence_dependencies(deps)
+    check_knowledge_cascade_dependencies(deps)
     check_measure_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)

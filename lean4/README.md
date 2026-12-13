@@ -173,6 +173,7 @@ convenience suggests.
 | `Hyperethics/CausalIdentification.lean` | nine finite, axiom-free Boolean causal-identification, mediation and outcome-separation results | core only |
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
+| `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, will as time × relation × invariance, and knowledge cascades: 44 results, no hyperethics axiom | `L2Will` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -265,6 +266,107 @@ structure instead of by restraint. The fact is re-established one layer up:
 `L3Consciousness` imports `Seam`, uses neither `willOf` nor
 `willRepresentationOf`, and the audit checks **the import line itself**, because
 if it were ever dropped the unused check would go quiet without any test failing.
+
+## Knowledge cascades and will
+
+`Hyperethics/KnowledgeCascade.lean` translates the working note *Knowledge
+cascades and will in hyperethics* (Tyler Roost, 2026-12-12). The note is not yet
+a `.hm` declaration, so the module declares **no axiom**: each of its 44 results
+is checked by the audit to rest on Lean's own logical axioms and nothing of
+hyperethics. The audit inventories them under the report kind
+`knowledge_cascade`, and `tests/test_knowledge_cascade_proof_audit.py` checks that
+inventory.
+
+### Tyler's statements
+
+These are recorded as stated; the module's docstrings mark them USER-DECLARED.
+
+- Any claim is tracked for whether it is true and whether it is held; first-person
+  access ("you can see from your own frame that the claim is true") separates
+  knowing from believing correctly.
+- The four named cases and their rows: known (true, held, seen), true but unknown
+  belief (true, held, not seen), unheld truth, false belief.
+- You can know something is not true and believe it anyway, with knowledge
+  reasoned from the outcome and belief anchored in direct experience, neither
+  overriding the other (the two-trees example).
+- Ideas sit on a worth axis, not a truth axis; holding an idea is holding a belief
+  about its worth.
+- Decisions draw on knowledge, beliefs and ideas, weighted by values, preferences,
+  goals and will.
+- Will is time (past, present, future) × relation (ephemeral, indefinite or
+  periodic, with qualities such as coherence and resonance) × invariance, and
+  each will is a point in that space. The vow, mood and habit illustrations.
+- A knowledge cascade passes from knowledge to belief to ideas to decisions, and
+  in a hyperfield between layers.
+
+### Modelling choices
+
+Each of these is a place the model may not match what Tyler meant.
+
+1. **Access is all-or-nothing, factive, and inside belief.** `Stance.Admissible`
+   requires a seen claim to be true and held. The note leaves partial access open.
+2. **A fifth row, `unheldFalsehood`.** The note's table names four rows; the
+   admissible space has five, so the false-and-unheld row is added and named
+   here. Tyler's own fifth case is *not* this row: it relates a claim, its
+   negation and two channels (`KnowsFalseBelievesAnyway`).
+3. **Exactly two channels, experience and reasoning.** The note names these two
+   sources; it does not say there are no others.
+4. **In the tree example, "passed through" is false.** Knowledge is factive, so a
+   model in which reasoning *knows* the passage was impossible must make it false.
+   This settles nothing about what happened.
+5. **Neutral identifiers for evaluative words.** The audit's
+   `nd-good-from-immanence` guard bars "good", "value" and "prefer" in names, so
+   good/bad is `Worth.worthy`/`Worth.unworthy` and values, preferences and goals
+   share one field, `weights`.
+6. **Relation qualities are a type parameter**, a frequency is a natural number,
+   and invariance is two-valued. The note leaves the qualities open and does not
+   say whether invariance is graded.
+7. **The axis assignment of L2's six components** (`axisOf`): the three temporal
+   components on time, `relational` on relation, `invariant` and `variable` on
+   invariance. `axesCutAcrossRoles` shows this cuts across L2's
+   state/coefficient/driving roles rather than refining them.
+8. **The cascade only adds.** It is the closure of new knowledge under a link
+   relation; retraction is not modelled, and `retractionNeedsNonMonotoneStages`
+   shows where it would enter. Monotonicity downstream is a stated condition
+   (`Pipeline.StagesMonotone`), not a claim.
+
+### Conjecture
+
+The note marks one link as Claude's proposal, not Tyler's: that a will's
+invariance sets how far a cascade can move it. It is the definition
+`InvariantWillsHold`, a property an update rule may or may not have. The two
+results that use it take it as a named hypothesis; `conjectureIsNotForced` and
+`conjectureAllowsMovingVariableWills` show it is a real constraint that still
+leaves variable wills free to move.
+
+### What is proved
+
+- The five cases partition the admissible stances, one stance per case
+  (`rowsAreAdmissible`, `classifyRecoversRow`, `admissibleStanceIsItsRow`), and
+  known holds exactly when true, held and seen (`knownIffAllThree`).
+- A single consistent channel cannot know a claim is false and hold it
+  (`oneChannelCannotKnowFalseAndBelieve`); the tree example satisfies the fifth
+  case with both channels admissible and consistent; so the fifth case is
+  consistent **only** across separate channels
+  (`fifthCaseIsConsistentOnlyAcrossChannels`). Its believed claim is false, so it
+  refines the false-belief row (`fifthCaseBeliefIsAFalseBelief`).
+- Idea consistency is belief consistency with flipped worth in place of negation,
+  and a consistent rating says exactly what is held (`ratingFaithful`); the
+  consistency hypothesis is needed (`ratingNeedsConsistency`).
+- Will is exactly its three coordinates, and no axis is a function of the other
+  two (`invarianceIsNotFixedByTimeAndRelation` and its two siblings). A vow and a
+  mood differ on all three axes; a habit is neither and spans both ends of
+  invariance.
+- The step-indexed cascade is sound and complete for reachability
+  (`cascadeSound`, `cascadeComplete`) and monotone in steps and in what is
+  learned. A cascade that reaches a layer none of its seed lies on has used a
+  link between layers (`crossingLayersNeedsACrossLink`), and such cascades exist
+  (`cascadesCanCrossLayers`). With monotone stages a longer cascade never drops a
+  rated idea (`longerCascadeKeepsRatedIdeas`).
+
+What is not here: decisions are any function of their inputs, because the note
+leaves open how values, preferences and goals meet will's three axes, and no
+result says what a hyperfield's layers are beyond a labelling of claims.
 
 ## The three things the audit is actually asking
 
