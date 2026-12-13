@@ -179,21 +179,20 @@ def test_heads_pushed_under_the_old_trigger_keep_their_moments():
     }
 
 
-BOOTSTRAP = WORKFLOWS / "pr-description-bootstrap.yml"
 
+@pytest.mark.parametrize("path", sorted(WORKFLOWS.glob("*.yml")), ids=lambda path: path.name)
+def test_no_candidate_side_workflow_reports_the_description_checks(path):
+    """Only the trusted workflow reports these names.
 
-@pytest.mark.skipif(not BOOTSTRAP.exists(), reason="the temporary bootstrap has been removed")
-def test_the_temporary_bootstrap_runs_the_default_branch_helpers_under_the_required_names():
-    code = _code(BOOTSTRAP)
-    assert set(re.findall(r"^\s{2}(\w+):", _on_block(BOOTSTRAP), re.MULTILINE)) == {"pull_request"}
+    A workflow that runs on the pull request's own events runs from the pull request's
+    own copy, so a job of it named like a required check is a gate the pull request can
+    rewrite. #4 needed one such copy, once, to judge itself; this keeps it from coming
+    back.
+    """
+
+    if "workflow_run" in _on_block(path) and "pull_request" not in _on_block(path):
+        return
+    code = _code(path)
     for name in REQUIRED_CHECKS:
-        assert re.search(rf"^  {re.escape(name)}:\s*$", code, re.MULTILINE), name
-    checkouts = re.findall(r"uses:\s*actions/checkout@[0-9a-f]{40}.*\n((?:\s{8,}.*\n)*)", code)
-    assert len(checkouts) == 2
-    for checkout in checkouts:
-        assert "ref: ${{ github.event.pull_request.base.sha }}" in checkout
-        assert "persist-credentials: false" in checkout
-    assert "body" not in " ".join(re.findall(r"\$\{\{(.*?)\}\}", code))
-    assert "write" not in "".join(re.findall(r"^permissions:\n((?:\s+.*\n)+)", code + "\n",
-                                             re.MULTILINE))
-    assert "TEMPORARY" in _text(BOOTSTRAP)
+        assert not re.search(rf"^  {re.escape(name)}:\s*$", code, re.MULTILINE), name
+        assert not re.search(rf"^\s+name:\s*{re.escape(name)}\s*$", code, re.MULTILINE), name
