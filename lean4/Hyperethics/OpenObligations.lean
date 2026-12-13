@@ -178,27 +178,31 @@ def obligations : List Obligation :=
     { id := "GC-4"
       layer := "L2"
       summary := "that the six components divide 3/2/1 as ax-role-division declares"
-      status := .stipulatedNotDerived
+      status := .notStatableHere
       reason :=
-        "Will.roleOf is a total function, so the division holds by construction. " ++
-        "divisionIsThreeTwoOne proves the declared division is coherent and " ++
-        "exhaustive; it does not prove it is the right division or the only one, " ++
-        "and a different roleOf would be equally definable. It is the structure an " ++
-        "electrical reading depends on, and a reading that succeeds does not " ++
-        "license the structure it presupposed." },
+        "Until 2026-12-13 Will.roleOf fixed the division by construction, and " ++
+        "divisionIsThreeTwoOne proved it coherent and exhaustive but not right. " ++
+        "On 2026-12-13 Tyler replaced the six components with will as time x " ++
+        "relation x invariance, and the translation no longer has the six " ++
+        "components to divide. The new axes do not inherit the division: the old " ++
+        "coefficient pair, relational and invariant, now lies on two different " ++
+        "axes, and the invariance axis holds both a coefficient (invariant) and " ++
+        "the driving term (variable), so no role is a function of an axis. " ++
+        "L2_will.hm and the Python package still declare it. It is the structure " ++
+        "an electrical reading depends on, and nothing here now supplies it." },
     { id := "d-temporal-chain"
       layer := "L2"
       summary := "past, present and future are the three derivatives of one accumulating will"
       status := .notStatableHere
       reason :=
-        "Will.temporalChainIsTheStates proves the ORDER half: the chain is the " ++
-        "state components in declaration order. The derivative reading -- that the " ++
-        "present is the rate at which the past accumulates and the future the rate " ++
-        "at which the present changes -- is a claim about what the components mean. " ++
-        "Nothing in this translation makes a will a quantity that has a rate, so " ++
-        "Lean checks the ordering and not the reading. The source calls this the " ++
-        "layer's one non-stipulated structural claim; the mechanization reaches " ++
-        "only its ordering." },
+        "Will.temporalChainIsTheTimeAxis proves the ORDER half: the chain lists " ++
+        "the time axis's three positions, past, present, future, each once. The " ++
+        "derivative reading -- that the present is the rate at which the past " ++
+        "accumulates and the future the rate at which the present changes -- is a " ++
+        "claim about what the positions mean. Nothing in this translation makes a " ++
+        "will a quantity that has a rate, so Lean checks the ordering and not the " ++
+        "reading. The source calls this the layer's one non-stipulated structural " ++
+        "claim; the mechanization reaches only its ordering." },
     { id := "nd-numeric-discriminator"
       layer := "L2"
       summary := "a different invariant will does not entail a different resonant rate"

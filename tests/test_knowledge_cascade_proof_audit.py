@@ -4,8 +4,9 @@
 "Knowledge cascades and will in hyperethics". These tests pin three things the
 kernel cannot: that the audit inventories every result in the module, that the
 invariance proposal the note marks as Claude's stays a definition rather than a
-theorem, and that the user-declared vocabulary (the four named cases, the two
-channels, the three will axes) is the vocabulary the module states.
+theorem, and that the user-declared vocabulary (the four named cases and the two
+channels) is the vocabulary the module states. The three will axes moved to
+`L2Will` on 2026-12-13 and are pinned in `tests/test_will_proof_audit.py`.
 """
 
 import importlib.util
@@ -22,8 +23,8 @@ REQUIRED = {
     "admissibleStanceIsItsRow",
     "oneChannelCannotKnowFalseAndBelieve",
     "fifthCaseIsConsistentOnlyAcrossChannels",
-    "invarianceIsNotFixedByTimeAndRelation",
-    "axesCutAcrossRoles",
+    "ratingFaithful",
+    "cascadesCanCrossLayers",
     "cascadeSound",
     "cascadeComplete",
     "crossingLayersNeedsACrossLink",
@@ -110,11 +111,12 @@ def test_user_declared_vocabulary_is_the_stated_vocabulary():
         "known", "trueUnknownBelief", "unheldTruth", "falseBelief", "unheldFalsehood",
     )
     assert constructors("Channel") == ("experience", "reasoning")
-    assert constructors("TimeAxis") == ("past", "present", "future")
-    assert constructors("Progression") == ("ephemeral", "indefinite", "periodic")
-    assert constructors("Invariance") == ("invariant", "«variable»")
-    point = source.split("structure WillPoint (Q : Type) where", 1)[1].split("\n\n", 1)[0]
-    assert re.findall(r"(?m)^  (\w+) :", point) == ["time", "relation", "invariance"]
+    # Will is L2's now, used here and not redefined.
+    assert "import Hyperethics.L2Will" in source
+    for kind in ("TimeAxis", "Progression", "Invariance"):
+        assert f"inductive {kind} where" not in source
+    assert "structure WillPoint" not in source and "structure Point" not in source
+    assert "will : Point Q" in source
 
 
 def test_readme_separates_declarations_from_modelling_choices():

@@ -1033,9 +1033,13 @@ def parse_axiom_report(output: str) -> tuple[dict[str, tuple[str, set[str]]], li
 
 def _check_structural_dependencies(
     deps: dict[str, tuple[str, set[str]]], module: str, report_kind: str,
+    namespace: str | None = None,
 ) -> None:
-    """One inventory/assumption policy for separately classified structural proofs."""
-    prefix = f"Hyperethics.{module}."
+    """One inventory/assumption policy for separately classified structural proofs.
+
+    ``namespace`` is the Lean namespace when it differs from the module name, as
+    ``Hyperethics.Will`` does from ``L2Will``."""
+    prefix = f"Hyperethics.{namespace or module}."
     source = (ROOT / f"Hyperethics/{module}.lean").read_text(encoding="utf-8")
     expected = {prefix + name for name in re.findall(r"(?m)^theorem (\w+)", source)}
     actual = {name for name, (kind, _) in deps.items()
@@ -1064,8 +1068,17 @@ def check_alternative_evidence_dependencies(deps: dict[str, tuple[str, set[str]]
 
 
 def check_knowledge_cascade_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
-    """Knowing/believing, will-axis and cascade results, without theory axioms."""
+    """Knowing/believing, idea and cascade results, without theory axioms."""
     _check_structural_dependencies(deps, "KnowledgeCascade", "knowledge_cascade")
+
+
+def check_will_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Every L2 will theorem is reported, and none rests on a theory axiom.
+
+    Added 2026-12-13 when the six-component tensor was replaced by time x
+    relation x invariance: a layer whose definitions change is where a theorem
+    can drop out of the report unnoticed."""
+    _check_structural_dependencies(deps, "L2Will", "will", namespace="Will")
 
 
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
@@ -1095,6 +1108,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_alternative_dependencies(deps)
     check_alternative_evidence_dependencies(deps)
     check_knowledge_cascade_dependencies(deps)
+    check_will_dependencies(deps)
     check_measure_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)

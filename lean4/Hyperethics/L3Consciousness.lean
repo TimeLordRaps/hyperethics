@@ -121,12 +121,13 @@ cointeract with. Collapsing the two would delete that distinction and make one
 commitment out of two. -/
 axiom Medium : Type
 
-/-- A position in L2's temporal chain: past, present, future, the three state
-components in derivative order.
+/-- A position in L2's temporal chain: past, present, future, in derivative
+order.
 
-DECLARED HERE, NOT IMPORTED. `Hyperethics.L2Will` orders its three state
-components but declares no type of positions, so this layer supplies one rather
-than citing something that is not there.
+DECLARED HERE, NOT IMPORTED. Since 2026-12-13 `Hyperethics.L2Will` has a
+three-valued `Will.TimeAxis`, but this layer does not identify `Index` with it:
+doing so would add that there are exactly three positions, which L3 does not
+state. `Index` stays opaque.
 
 IT CARRIES NO ORDER, NO METRIC AND NO DIRECTION, AND IT STILL CARRIES NONE.
 An earlier version of this docstring said the priority of consciousness over time
@@ -148,8 +149,8 @@ axiom normConscious : Medium → Norm
 
 /-- `norm-converges m`: the will states in the medium converge derivationally.
 
-Read against `Hyperethics.L2Will`'s temporal chain: the three STATE components in
-derivative order. What converges is a chain of states, which is why this
+Read against `Hyperethics.L2Will`'s temporal chain: the three positions on the
+time axis, in derivative order. What converges is a chain of states, which is why this
 predicate is on a medium rather than on a single will.
 
 OPAQUE, AND NO CONVERGENCE CRITERION IS SUPPLIED. L2 gives an order, not a limit.

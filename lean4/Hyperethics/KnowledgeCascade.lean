@@ -1,7 +1,7 @@
 /-
 Hyperethics.KnowledgeCascade
-Knowing and believing, ideas, decisions, will as time × relation × invariance,
-and knowledge cascades.
+Knowing and believing, ideas, decisions, and knowledge cascades. Will as time ×
+relation × invariance is defined in `Hyperethics.L2Will`.
 
 Source: the working note "Knowledge cascades and will in hyperethics"
 (Tyler Roost, 2026-12-12). It is not yet a `.hm` declaration, so nothing here is
@@ -414,181 +414,18 @@ theorem ratingNeedsConsistency :
   ⟨⟨fun _ _ => true⟩, rfl, by decide⟩
 
 -- ===========================================================================
--- Section IV: WILL AS TIME × RELATION × INVARIANCE
+-- Section IV: WILL
 -- ===========================================================================
 
-/-- USER-DECLARED: "Time: past, present and future." -/
-inductive TimeAxis where
-  | past
-  | present
-  | future
-deriving DecidableEq, Repr
+/-
+Will as time × relation × invariance is now Layer 2's own definition of a will,
+`Hyperethics.Will.Point` in `Hyperethics.L2Will`, together with the vow, mood
+and habit illustrations and the proof that the three axes are independent. Tyler
+directed on 2026-12-13 that it replace L2's six-component tensor rather than sit
+beside it, so this module no longer carries a copy or a bridge.
+-/
 
-/-- USER-DECLARED: "A relation can progress indefinitely, ephemerally, or with
-some frequency."
-
-MODELLING: a frequency is a natural number in an unstated unit. -/
-inductive Progression where
-  | ephemeral
-  | indefinite
-  | periodic (frequency : Nat)
-deriving DecidableEq, Repr
-
-/-- USER-DECLARED: "how a will relates to its object over time ... and it has
-qualities such as coherence and resonance."
-
-MODELLING: the qualities are a type parameter `Q`. The note leaves open which
-qualities belong here beyond frequency, coherence and resonance, so no structure
-is imposed on them. -/
-structure Relation (Q : Type) where
-  progression : Progression
-  qualities : Q
-
-/-- USER-DECLARED: "Invariance: whether a will holds steady or varies."
-
-MODELLING: two-valued. The source's own name `variable` is escaped, as in
-`Hyperethics.Will.Component`. -/
-inductive Invariance where
-  | invariant
-  | «variable»
-deriving DecidableEq, Repr
-
-/-- USER-DECLARED: "will is time × relation × invariance, and each will is a
-point in that space." -/
-structure WillPoint (Q : Type) where
-  time : TimeAxis
-  relation : Relation Q
-  invariance : Invariance
-
-/-- The point's three coordinates. -/
-def WillPoint.toTriple {Q : Type} (w : WillPoint Q) : TimeAxis × Relation Q × Invariance :=
-  (w.time, w.relation, w.invariance)
-
-/-- The point at three coordinates. -/
-def WillPoint.ofTriple {Q : Type} (t : TimeAxis × Relation Q × Invariance) : WillPoint Q :=
-  ⟨t.1, t.2.1, t.2.2⟩
-
-/-- A will is exactly its three coordinates: nothing more, nothing fewer. -/
-theorem willIsTheProduct (Q : Type) :
-    (∀ w : WillPoint Q, WillPoint.ofTriple w.toTriple = w) ∧
-      (∀ t : TimeAxis × Relation Q × Invariance, (WillPoint.ofTriple t).toTriple = t) :=
-  ⟨fun ⟨_, _, _⟩ => rfl, fun ⟨_, _, _⟩ => rfl⟩
-
-/-- The three axes do not collapse: invariance is not a function of time and
-relation. Tyler stated three axes; this is the check that the model keeps three. -/
-theorem invarianceIsNotFixedByTimeAndRelation {Q : Type} (q : Q) :
-    ¬ ∃ f : TimeAxis → Relation Q → Invariance,
-      ∀ w : WillPoint Q, w.invariance = f w.time w.relation := by
-  intro ⟨f, hf⟩
-  have h1 := hf ⟨.present, ⟨.ephemeral, q⟩, .invariant⟩
-  have h2 := hf ⟨.present, ⟨.ephemeral, q⟩, .«variable»⟩
-  have h : Invariance.invariant = Invariance.«variable» := h1.trans h2.symm
-  exact absurd h (by decide)
-
-/-- Nor is time a function of relation and invariance. -/
-theorem timeIsNotFixedByRelationAndInvariance {Q : Type} (q : Q) :
-    ¬ ∃ f : Relation Q → Invariance → TimeAxis,
-      ∀ w : WillPoint Q, w.time = f w.relation w.invariance := by
-  intro ⟨f, hf⟩
-  have h1 := hf ⟨.past, ⟨.indefinite, q⟩, .invariant⟩
-  have h2 := hf ⟨.future, ⟨.indefinite, q⟩, .invariant⟩
-  have h : TimeAxis.past = TimeAxis.future := h1.trans h2.symm
-  exact absurd h (by decide)
-
-/-- Nor is a relation's progression a function of time and invariance. -/
-theorem progressionIsNotFixedByTimeAndInvariance {Q : Type} (q : Q) :
-    ¬ ∃ f : TimeAxis → Invariance → Progression,
-      ∀ w : WillPoint Q, w.relation.progression = f w.time w.invariance := by
-  intro ⟨f, hf⟩
-  have h1 := hf ⟨.present, ⟨.ephemeral, q⟩, .«variable»⟩
-  have h2 := hf ⟨.present, ⟨.indefinite, q⟩, .«variable»⟩
-  have h : Progression.ephemeral = Progression.indefinite := h1.trans h2.symm
-  exact absurd h (by decide)
-
-/-- USER-DECLARED illustration: "A lifelong vow: anchored in the past,
-indefinite, invariant." Read as a region of the space, not a single point,
-because the illustration fixes no qualities. -/
-def IsLifelongVow {Q : Type} (w : WillPoint Q) : Prop :=
-  w.time = .past ∧ w.relation.progression = .indefinite ∧ w.invariance = .invariant
-
-/-- USER-DECLARED illustration: "A passing mood: present, ephemeral, variable." -/
-def IsPassingMood {Q : Type} (w : WillPoint Q) : Prop :=
-  w.time = .present ∧ w.relation.progression = .ephemeral ∧ w.invariance = .«variable»
-
-/-- USER-DECLARED illustration: "A habit: periodic, either steady or drifting."
-The illustration fixes no time, so neither does the region. -/
-def IsHabit {Q : Type} (w : WillPoint Q) : Prop :=
-  ∃ f, w.relation.progression = .periodic f
-
-/-- A vow and a mood differ on every one of the three axes. -/
-theorem vowAndMoodDifferOnEveryAxis {Q : Type} (v m : WillPoint Q)
-    (hv : IsLifelongVow v) (hm : IsPassingMood m) :
-    v.time ≠ m.time ∧ v.relation.progression ≠ m.relation.progression ∧
-      v.invariance ≠ m.invariance := by
-  obtain ⟨vt, vp, vi⟩ := hv
-  obtain ⟨mt, mp, mi⟩ := hm
-  rw [vt, vp, vi, mt, mp, mi]
-  decide
-
-/-- A habit is neither a vow nor a mood: it differs from both on the relation
-axis. -/
-theorem habitIsNeitherVowNorMood {Q : Type} (w : WillPoint Q) (h : IsHabit w) :
-    ¬ IsLifelongVow w ∧ ¬ IsPassingMood w := by
-  obtain ⟨f, hf⟩ := h
-  refine ⟨fun ⟨_, hp, _⟩ => ?_, fun ⟨_, hp, _⟩ => ?_⟩
-  · rw [hf] at hp; exact Progression.noConfusion hp
-  · rw [hf] at hp; exact Progression.noConfusion hp
-
-/-- "Either steady or drifting": the habit region meets both ends of the
-invariance axis. -/
-theorem habitSpansInvariance {Q : Type} (q : Q) (f : Nat) :
-    ∃ s d : WillPoint Q, IsHabit s ∧ IsHabit d ∧
-      s.invariance = .invariant ∧ d.invariance = .«variable» :=
-  ⟨⟨.present, ⟨.periodic f, q⟩, .invariant⟩, ⟨.present, ⟨.periodic f, q⟩, .«variable»⟩,
-    ⟨f, rfl⟩, ⟨f, rfl⟩, rfl, rfl⟩
-
--- ---------------------------------------------------------------------------
--- The bridge to Layer 2's six components
--- ---------------------------------------------------------------------------
-
-/-- The three axes, as names. -/
-inductive Axis where
-  | time
-  | relation
-  | invariance
-deriving DecidableEq, Repr
-
-/-- MODELLING: which axis each of L2's six USER-DECLARED components lies on. The
-three temporal components lie on time, `relational` on relation, and `invariant`
-and `variable` on invariance. -/
-def axisOf : Will.Component → Axis
-  | .past => .time
-  | .present => .time
-  | .future => .time
-  | .relational => .relation
-  | .invariant => .invariance
-  | .«variable» => .invariance
-
-/-- The time axis is exactly L2's temporal chain, in order. -/
-theorem timeAxisIsTheTemporalChain :
-    Will.components.filter (fun c => axisOf c == .time) = Will.temporalChain := by decide
-
-/-- The other two axes hold `relational` and the invariant/variable pair. -/
-theorem relationAndInvarianceComponents :
-    Will.components.filter (fun c => axisOf c == .relation) = [.relational] ∧
-      Will.components.filter (fun c => axisOf c == .invariance) =
-        [.invariant, .«variable»] := by decide
-
-/-- The three axes do NOT refine L2's role division. `relational` and
-`invariant` share a role (coefficient) but lie on different axes, while
-`invariant` and `variable` share an axis but have different roles (coefficient
-and driving). The two decompositions cut across each other, so neither can be
-read off the other. -/
-theorem axesCutAcrossRoles :
-    (Will.roleOf .relational = Will.roleOf .invariant ∧
-        axisOf .relational ≠ axisOf .invariant) ∧
-      (axisOf .invariant = axisOf .«variable» ∧
-        Will.roleOf .invariant ≠ Will.roleOf .«variable») := by decide
+open Will (Point Invariance)
 
 -- ===========================================================================
 -- Section V: DECISIONS
@@ -605,7 +442,7 @@ structure DecisionInputs (K B R W Q : Type) where
   beliefs : B
   ideas : R
   weights : W
-  will : WillPoint Q
+  will : Point Q
 
 -- ===========================================================================
 -- Section VI: KNOWLEDGE CASCADES
@@ -758,19 +595,19 @@ invariant will resists the cascade, a variable one follows it."
 
 Stated as a property of an update rule `move`, which says how a cascade event
 moves a will. It is never assumed below except as a named hypothesis. -/
-def InvariantWillsHold {Q S : Type} (move : WillPoint Q → S → WillPoint Q) : Prop :=
+def InvariantWillsHold {Q S : Type} (move : Point Q → S → Point Q) : Prop :=
   ∀ w s, w.invariance = .invariant → move w s = w
 
 /-- A will after a sequence of cascade events. -/
-def moveAll {Q S : Type} (move : WillPoint Q → S → WillPoint Q) (w : WillPoint Q)
-    (ss : List S) : WillPoint Q :=
+def moveAll {Q S : Type} (move : Point Q → S → Point Q) (w : Point Q)
+    (ss : List S) : Point Q :=
   ss.foldl move w
 
 /-- IF the conjecture holds, an invariant will is unchanged by any sequence of
 cascade events. -/
-theorem invariantWillSurvivesAnyCascade {Q S : Type} {move : WillPoint Q → S → WillPoint Q}
+theorem invariantWillSurvivesAnyCascade {Q S : Type} {move : Point Q → S → Point Q}
     (h : InvariantWillsHold move) :
-    ∀ (ss : List S) (w : WillPoint Q), w.invariance = .invariant → moveAll move w ss = w
+    ∀ (ss : List S) (w : Point Q), w.invariance = .invariant → moveAll move w ss = w
   | [], _, _ => rfl
   | s :: ss, w, hw => by
     show List.foldl move (move w s) ss = w
@@ -780,7 +617,7 @@ theorem invariantWillSurvivesAnyCascade {Q S : Type} {move : WillPoint Q → S �
 /-- IF the conjecture holds, a cascade moves an invariant-willed decision only
 through knowledge, beliefs, ideas or weights, never through the will. -/
 theorem invariantWillLeavesDecisionToOtherInputs {K B R W Q S D : Type}
-    {move : WillPoint Q → S → WillPoint Q} (h : InvariantWillsHold move)
+    {move : Point Q → S → Point Q} (h : InvariantWillsHold move)
     (settle : DecisionInputs K B R W Q → D) (x : DecisionInputs K B R W Q)
     (hx : x.will.invariance = .invariant) (ss : List S) :
     settle { x with will := moveAll move x.will ss } = settle x := by
@@ -788,16 +625,16 @@ theorem invariantWillLeavesDecisionToOtherInputs {K B R W Q S D : Type}
 
 /-- The conjecture is a real constraint: some update rules break it. -/
 theorem conjectureIsNotForced :
-    ∃ move : WillPoint Unit → Unit → WillPoint Unit, ¬ InvariantWillsHold move := by
+    ∃ move : Point Unit → Unit → Point Unit, ¬ InvariantWillsHold move := by
   refine ⟨fun w _ => { w with invariance := .«variable» }, ?_⟩
   intro h
-  have h' := congrArg WillPoint.invariance (h ⟨.past, ⟨.indefinite, ()⟩, .invariant⟩ () rfl)
+  have h' := congrArg Point.invariance (h ⟨.past, ⟨.indefinite, ()⟩, .invariant⟩ () rfl)
   exact absurd h' (by decide)
 
 /-- And it does not freeze every will: a rule can satisfy it while moving a
 variable will. -/
 theorem conjectureAllowsMovingVariableWills :
-    ∃ move : WillPoint Unit → Unit → WillPoint Unit,
+    ∃ move : Point Unit → Unit → Point Unit,
       InvariantWillsHold move ∧ ∃ w s, move w s ≠ w := by
   refine ⟨fun w _ => match w.invariance with
       | .invariant => w
@@ -809,7 +646,7 @@ theorem conjectureAllowsMovingVariableWills :
     rw [hw]
   · refine ⟨⟨.present, ⟨.ephemeral, ()⟩, .«variable»⟩, (), ?_⟩
     intro h
-    have h' := congrArg WillPoint.time h
+    have h' := congrArg Point.time h
     exact absurd h' (by decide)
 
 end KnowledgeCascade

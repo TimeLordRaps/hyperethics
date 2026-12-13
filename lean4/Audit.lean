@@ -42,7 +42,7 @@ import Hyperethics
 
 set_option pp.fullNames true
 
--- Knowing and believing, will axes and knowledge cascades; no layer axiom, no moral conclusion.
+-- Knowing and believing, ideas and knowledge cascades; no layer axiom, no moral conclusion.
 #eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.rowsAreAdmissible"
 #print axioms Hyperethics.KnowledgeCascade.rowsAreAdmissible
 #eval IO.println "HE_AXIOMS_END"
@@ -102,36 +102,6 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.ratingNeedsConsistency"
 #print axioms Hyperethics.KnowledgeCascade.ratingNeedsConsistency
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.willIsTheProduct"
-#print axioms Hyperethics.KnowledgeCascade.willIsTheProduct
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.invarianceIsNotFixedByTimeAndRelation"
-#print axioms Hyperethics.KnowledgeCascade.invarianceIsNotFixedByTimeAndRelation
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.timeIsNotFixedByRelationAndInvariance"
-#print axioms Hyperethics.KnowledgeCascade.timeIsNotFixedByRelationAndInvariance
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.progressionIsNotFixedByTimeAndInvariance"
-#print axioms Hyperethics.KnowledgeCascade.progressionIsNotFixedByTimeAndInvariance
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.vowAndMoodDifferOnEveryAxis"
-#print axioms Hyperethics.KnowledgeCascade.vowAndMoodDifferOnEveryAxis
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.habitIsNeitherVowNorMood"
-#print axioms Hyperethics.KnowledgeCascade.habitIsNeitherVowNorMood
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.habitSpansInvariance"
-#print axioms Hyperethics.KnowledgeCascade.habitSpansInvariance
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.timeAxisIsTheTemporalChain"
-#print axioms Hyperethics.KnowledgeCascade.timeAxisIsTheTemporalChain
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.relationAndInvarianceComponents"
-#print axioms Hyperethics.KnowledgeCascade.relationAndInvarianceComponents
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.axesCutAcrossRoles"
-#print axioms Hyperethics.KnowledgeCascade.axesCutAcrossRoles
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadeMonotoneInSteps"
 #print axioms Hyperethics.KnowledgeCascade.cascadeMonotoneInSteps
@@ -741,20 +711,36 @@ set_option pp.fullNames true
 -- reported by the kernel rather than asserted in a docstring.
 -- ===========================================================================
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.everyComponentHasOneRole"
-#print axioms Hyperethics.Will.everyComponentHasOneRole
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.willIsTheProduct"
+#print axioms Hyperethics.Will.willIsTheProduct
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.everyRoleIsOccupied"
-#print axioms Hyperethics.Will.everyRoleIsOccupied
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.temporalChainIsTheTimeAxis"
+#print axioms Hyperethics.Will.temporalChainIsTheTimeAxis
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.divisionIsThreeTwoOne"
-#print axioms Hyperethics.Will.divisionIsThreeTwoOne
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.invarianceIsNotFixedByTimeAndRelation"
+#print axioms Hyperethics.Will.invarianceIsNotFixedByTimeAndRelation
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.temporalChainIsTheStates"
-#print axioms Hyperethics.Will.temporalChainIsTheStates
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.timeIsNotFixedByRelationAndInvariance"
+#print axioms Hyperethics.Will.timeIsNotFixedByRelationAndInvariance
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.progressionIsNotFixedByTimeAndInvariance"
+#print axioms Hyperethics.Will.progressionIsNotFixedByTimeAndInvariance
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.vowAndMoodDifferOnEveryAxis"
+#print axioms Hyperethics.Will.vowAndMoodDifferOnEveryAxis
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.habitIsNeitherVowNorMood"
+#print axioms Hyperethics.Will.habitIsNeitherVowNorMood
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.habitSpansInvariance"
+#print axioms Hyperethics.Will.habitSpansInvariance
 #eval IO.println "HE_AXIOMS_END"
 
 #eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.representationDoesNotEntailSourcing"
@@ -1315,13 +1301,10 @@ set_option pp.fullNames true
 -- from the translation rather than from a person retyping them.
 -- ===========================================================================
 
-#eval IO.println ("HE_FACT\tcomponents\t" ++ toString Hyperethics.Will.components.length)
-#eval IO.println ("HE_FACT\tstates\t" ++
-  toString (Hyperethics.Will.componentsWithRole .state).length)
-#eval IO.println ("HE_FACT\tcoefficients\t" ++
-  toString (Hyperethics.Will.componentsWithRole .coefficient).length)
-#eval IO.println ("HE_FACT\tdriving\t" ++
-  toString (Hyperethics.Will.componentsWithRole .driving).length)
+#eval IO.println ("HE_FACT\twill-axes\t" ++ toString Hyperethics.Will.axes.length)
+#eval IO.println ("HE_FACT\ttime-positions\t" ++ toString Hyperethics.Will.temporalChain.length)
+#eval IO.println ("HE_FACT\tinvariance-positions\t" ++
+  toString Hyperethics.Will.invariances.length)
 #eval IO.println ("HE_FACT\tprofiles\t" ++ toString Hyperethics.Will.profiles.length)
 #eval IO.println ("HE_FACT\ttrue-moral-operators\t" ++
   toString (Hyperethics.Will.profiles.filter
