@@ -29,22 +29,30 @@ consent informed and later learn by a cascade that the basis was false, while
 every view stays admissible and consistent. The witness in this module
 establishes it. (`informedConsentCanBeOverturned`)
 
-Section II models USER-DECLARED (Tyler Roost, 2026-12-13): "an agent can want
-something but not consent to it, this is based on the will matrix." The will
+Section II models three USER-DECLARED statements (Tyler Roost, 2026-12-13):
+"an agent can want something but not consent to it, this is based on the will
+matrix"; "consent has different forms parallel to the will matrix, and true
+consent is informed and fully willful"; and "or within allowance of partial
+will components if invariance will is willful of that distinction." The will
 matrix is the will space of `Hyperethics.L2Will`, time × relation × invariance.
-The source does not say which points of that space consent needs, so the
-module states the result for EVERY reading first and fixes one reading after:
 
-  * Wanting and consenting coincide exactly when consent asks nothing of the
-    will point and nothing of information. Any reading that asks something
-    separates them. (`wantingIsConsentingIff`)
-  * MODELLING, Claude's reading, his to change: consent is a want held at the
-    present point of the time axis while informed. Under it a want can fail to
-    be consent on the time axis alone (`futureWantIsNotConsent`) or on
-    information alone (`uninformedWantIsNotConsent`), and one unchanged want
-    is consent before the basis is learned false and not after
-    (`sameWantConsentsThenCannot`), while the mind keeps believing the basis
-    in the fifth case of the cascade note (`wantOutlastsConsentInFifthCase`).
+  * A form of consent is a point of that same space, and every point is a form
+    some true consent can take. (`everyFormCanBeTrue`)
+  * True consent is a given form, informed, backed by a will that meets the
+    form on every axis, or falls short only on axes the invariance will allows.
+    The invariance axis itself can never be the shortfall.
+    (`trueConsentIff`, `invarianceGapIsNeverAllowed`)
+  * Wanting comes apart from true consent three ways: no form given
+    (`wantingWithoutConsenting`), a shortfall on one axis with no allowance
+    (`shortfallWithoutAllowanceIsNotTrueConsent`), and a learned defect
+    (`noFormOutlastsALearnedDefect`). The last holds for every form, the
+    standing invariant form included (`standingConsentLapsesOnDefect`).
+
+Where the source leaves the meaning open, the docstrings mark Claude's reading
+as MODELLING and his to change: "fully willful" as meeting the form on all
+three axes, and "invariance will is willful of that distinction" as the will
+meeting the form on invariance while the agent's invariance will allows each
+other axis it falls short on.
 
 THIS MODULE DECLARES NO AXIOM. Every result is reported as `informed_consent`
 in `Audit.lean`, and `audit.py` requires each to rest on Lean's own logical
@@ -370,17 +378,29 @@ theorem informationAloneLeavesCoverageOpen (p : P) :
   ⟨⟨fun _ k => !k⟩, (informedBindingIff _).2 (fun _ => rfl), rfl⟩
 
 -- ===========================================================================
--- Section II: WANTING IS NOT CONSENTING
+-- Section II: CONSENT FORMS, TRUE CONSENT, AND WANTING
 -- ===========================================================================
 
-/-- An agent's wills toward provisions: which points of the will space it holds
-toward each provision.
+/-- USER-DECLARED (Tyler Roost, 2026-12-13): "consent has different forms
+parallel to the will matrix."
 
-USER-DECLARED, the will space: "will is time × relation × invariance, and each
-will is a point in that space" (`Hyperethics.L2Will`). Several points toward one
-provision are allowed. -/
+MODELLING: a form of consent is a point of the will space itself, so a form
+has a time position (consent to something past, present or future), a relation
+(ephemeral, indefinite or periodic, with qualities) and an invariance (consent
+that holds steady or varies). -/
+abbrev ConsentForm (Q : Type) := Will.Point Q
+
+/-- An agent toward provisions: the wills it holds toward each (points of the
+will space, `Hyperethics.L2Will`), the forms of consent it gives, and which
+axes its invariance will allows to go unwilled.
+
+MODELLING, Claude's reading (Tyler's to change): `allowsGap p ax` says the
+agent's invariance will is willful of a distinction on axis `ax`, that is, it
+allows a consent to `p` whose form the will does not meet on that axis. -/
 structure Agent (P Q : Type) where
   wills : P → Will.Point Q → Prop
+  gives : P → ConsentForm Q → Prop
+  allowsGap : P → Will.Axis → Prop
 
 variable {Q : Type}
 
@@ -389,110 +409,221 @@ will space. -/
 def Agent.Wants (a : Agent P Q) (p : P) : Prop :=
   ∃ w, a.wills p w
 
-/-- A reading of consent: which points of the will space a will must sit at to
-be consent, and whether consent must also be informed.
+/-- The agent gives some form of consent to the provision. -/
+def Agent.Gives (a : Agent P Q) (p : P) : Prop :=
+  ∃ f, a.gives p f
 
-The source fixes neither. This structure is the room Tyler has to say which. -/
-structure ConsentReading (Q : Type) where
-  region : Will.Point Q → Prop
-  needsInformed : Bool
+/-- A will meets a form on one axis: they sit at the same position there. -/
+def WillfulOn : Will.Axis → Will.Point Q → ConsentForm Q → Prop
+  | .time, w, f => w.time = f.time
+  | .relation, w, f => w.relation = f.relation
+  | .invariance, w, f => w.invariance = f.invariance
 
-/-- Consent under a reading: a will toward the provision, inside the reading's
-region, and informed if the reading asks for that. -/
-def ConsentReading.Consents (κ : ConsentReading Q) (a : Agent P Q)
-    (informed : P → Prop) (p : P) : Prop :=
-  ∃ w, a.wills p w ∧ κ.region w ∧ (κ.needsInformed = true → informed p)
+/-- MODELLING, Claude's reading of "fully willful" (Tyler's to change): the
+will meets the form on every axis of the will matrix. -/
+def FullyWillful (w : Will.Point Q) (f : ConsentForm Q) : Prop :=
+  ∀ ax, WillfulOn ax w f
 
-/-- Under every reading, consenting is a way of wanting. -/
-theorem consentIsAWant (κ : ConsentReading Q) (a : Agent P Q) (informed : P → Prop)
-    (p : P) (h : κ.Consents a informed p) : a.Wants p :=
-  let ⟨w, hw, _⟩ := h
-  ⟨w, hw⟩
+/-- USER-DECLARED: "or within allowance of partial will components if invariance
+will is willful of that distinction."
 
-/-- Wanting and consenting coincide exactly when the reading asks nothing of
-the will point and nothing of information. So an agent can want and not consent
-under every reading that asks for anything at all.
+MODELLING, Claude's reading (Tyler's to change): the will meets the form on the
+invariance axis, so the invariance component is itself present, and every axis
+where the will falls short of the form is one the agent's invariance will
+allows. -/
+def PartiallyWillfulAllowed (a : Agent P Q) (p : P) (w : Will.Point Q)
+    (f : ConsentForm Q) : Prop :=
+  WillfulOn .invariance w f ∧ ∀ ax, ¬ WillfulOn ax w f → a.allowsGap p ax
 
-The provision `p0` and quality `q` only make the types inhabited. -/
-theorem wantingIsConsentingIff (κ : ConsentReading Q) (p0 : P) (q : Q) :
-    (∀ (a : Agent P Q) (informed : P → Prop) (p : P), a.Wants p → κ.Consents a informed p) ↔
-      (∀ w, κ.region w) ∧ κ.needsInformed = false := by
+/-- USER-DECLARED: "true consent is informed and fully willful", or informed
+with partial will components where the invariance will is willful of the
+distinction. A given form of consent, informed, backed by a will that either
+meets it on every axis or falls short only where the invariance will allows. -/
+def Agent.TrueConsent (a : Agent P Q) (informed : P → Prop) (p : P) : Prop :=
+  informed p ∧ ∃ f, a.gives p f ∧ ∃ w, a.wills p w ∧
+    (FullyWillful w f ∨ PartiallyWillfulAllowed a p w f)
+
+/-- Fully willful means the will sits at the very point of the form. -/
+theorem fullyWillfulIsTheSamePoint (w : Will.Point Q) (f : ConsentForm Q) :
+    FullyWillful w f ↔ w = f := by
   constructor
   · intro h
-    refine ⟨fun w => ?_, ?_⟩
-    · obtain ⟨w', hw', hr, _⟩ := h ⟨fun _ v => v = w⟩ (fun _ => True) p0 ⟨w, rfl⟩
-      have hw'' : w' = w := hw'
-      subst hw''
-      exact hr
-    · cases hk : κ.needsInformed with
-      | false => rfl
-      | true =>
-        obtain ⟨_, _, _, hi⟩ := h ⟨fun _ _ => True⟩ (fun _ => False) p0
-          ⟨⟨.present, ⟨.ephemeral, q⟩, .invariant⟩, trivial⟩
-        exact (hi hk).elim
-  · rintro ⟨hr, hk⟩ a informed p ⟨w, hw⟩
-    exact ⟨w, hw, hr w, fun h => absurd (hk.symm.trans h) (by decide)⟩
+    obtain ⟨t, r, i⟩ := w
+    obtain ⟨t', r', i'⟩ := f
+    have h1 : t = t' := h .time
+    have h2 : r = r' := h .relation
+    have h3 : i = i' := h .invariance
+    subst h1; subst h2; subst h3
+    rfl
+  · rintro rfl ax
+    cases ax <;> rfl
 
-/-- MODELLING, Claude's reading (Tyler's to change): consent is a want held at
-the present point of the time axis, while informed. Relation and invariance
-are left free. -/
-def presentAndInformed (Q : Type) : ConsentReading Q :=
-  ⟨fun w => w.time = .present, true⟩
+/-- A fully willful will needs no allowance, so the two branches of true consent
+agree wherever the first applies: true consent is exactly a given, informed
+form whose will meets it on invariance and falls short only where allowed. -/
+theorem trueConsentIff (a : Agent P Q) (informed : P → Prop) (p : P) :
+    a.TrueConsent informed p ↔
+      informed p ∧ ∃ f, a.gives p f ∧ ∃ w, a.wills p w ∧ PartiallyWillfulAllowed a p w f := by
+  constructor
+  · rintro ⟨hi, f, hf, w, hw, hfull | hpart⟩
+    · exact ⟨hi, f, hf, w, hw, hfull .invariance, fun ax hn => absurd (hfull ax) hn⟩
+    · exact ⟨hi, f, hf, w, hw, hpart⟩
+  · rintro ⟨hi, f, hf, w, hw, hpart⟩
+    exact ⟨hi, f, hf, w, hw, Or.inr hpart⟩
 
-/-- A will at the future point of the time axis. -/
-def futurePoint (q : Q) : Will.Point Q :=
-  ⟨.future, ⟨.ephemeral, q⟩, .invariant⟩
+/-- True consent is a way of wanting. -/
+theorem trueConsentIsAWant (a : Agent P Q) (informed : P → Prop) (p : P)
+    (h : a.TrueConsent informed p) : a.Wants p :=
+  let ⟨_, _, _, w, hw, _⟩ := h
+  ⟨w, hw⟩
 
-/-- A will at the present point of the time axis. -/
-def presentPoint (q : Q) : Will.Point Q :=
+/-- True consent is given consent. -/
+theorem trueConsentIsGiven (a : Agent P Q) (informed : P → Prop) (p : P)
+    (h : a.TrueConsent informed p) : a.Gives p :=
+  let ⟨_, f, hf, _⟩ := h
+  ⟨f, hf⟩
+
+/-- The invariance axis can never be the missing piece: if every will toward
+the provision differs from every given form on invariance, no allowance makes
+the consent true. -/
+theorem invarianceGapIsNeverAllowed (a : Agent P Q) (informed : P → Prop) (p : P)
+    (hgap : ∀ w f, a.wills p w → a.gives p f → ¬ WillfulOn .invariance w f) :
+    ¬ a.TrueConsent informed p := by
+  rintro ⟨_, f, hf, w, hw, hfull | ⟨hinv, _⟩⟩
+  · exact hgap w f hw hf (hfull .invariance)
+  · exact hgap w f hw hf hinv
+
+/-- Every point of the will space is a form some true consent can take: the
+forms run parallel to the whole matrix. -/
+theorem everyFormCanBeTrue (p : P) (f : ConsentForm Q) :
+    let a : Agent P Q := ⟨fun _ w => w = f, fun _ g => g = f, fun _ _ => False⟩
+    a.TrueConsent (fun _ => True) p :=
+  ⟨trivial, f, rfl, f, rfl, Or.inl ((fullyWillfulIsTheSamePoint f f).2 rfl)⟩
+
+/-- Wanting without consenting: the agent wills the provision, fully informed,
+and gives no form of consent. -/
+theorem wantingWithoutConsenting (p : P) (w : Will.Point Q) :
+    let a : Agent P Q := ⟨fun _ v => v = w, fun _ _ => False, fun _ _ => False⟩
+    a.Wants p ∧ ¬ a.TrueConsent (fun _ => True) p := by
+  refine ⟨⟨w, rfl⟩, ?_⟩
+  rintro ⟨_, _, hf, _⟩
+  exact hf
+
+/-- Consent in form only: the agent gives a form of consent, informed, and holds
+no will toward the provision. -/
+theorem givenWithoutWillIsNotTrueConsent (p : P) (f : ConsentForm Q) :
+    let a : Agent P Q := ⟨fun _ _ => False, fun _ g => g = f, fun _ _ => True⟩
+    a.Gives p ∧ ¬ a.TrueConsent (fun _ => True) p := by
+  refine ⟨⟨f, rfl⟩, ?_⟩
+  rintro ⟨_, _, _, _, hw, _⟩
+  exact hw
+
+/-- A will at the present, ephemeral and invariant. -/
+def basePoint (q : Q) : Will.Point Q :=
   ⟨.present, ⟨.ephemeral, q⟩, .invariant⟩
 
-/-- Under the reading, a want held only toward the future is not consent, even
-when fully informed: the time axis alone separates them. -/
-theorem futureWantIsNotConsent (p : P) (q : Q) (informed : P → Prop) :
-    let a : Agent P Q := ⟨fun _ w => w = futurePoint q⟩
-    a.Wants p ∧ ¬ (presentAndInformed Q).Consents a informed p := by
-  refine ⟨⟨_, rfl⟩, ?_⟩
-  rintro ⟨w, hw, hr, _⟩
-  have hw' : w = futurePoint q := hw
-  subst hw'
-  exact absurd (show Will.TimeAxis.future = Will.TimeAxis.present from hr) (by decide)
+/-- A form that differs from `basePoint q` on one axis and agrees on the other
+two. -/
+def offBy (q : Q) : Will.Axis → ConsentForm Q
+  | .time => ⟨.future, ⟨.ephemeral, q⟩, .invariant⟩
+  | .relation => ⟨.present, ⟨.indefinite, q⟩, .invariant⟩
+  | .invariance => ⟨.present, ⟨.ephemeral, q⟩, .«variable»⟩
 
-/-- Under the reading, a present want without information is not consent:
-information alone separates them. -/
-theorem uninformedWantIsNotConsent (p : P) (q : Q) :
-    let a : Agent P Q := ⟨fun _ w => w = presentPoint q⟩
-    a.Wants p ∧ ¬ (presentAndInformed Q).Consents a (fun _ => False) p := by
-  refine ⟨⟨_, rfl⟩, ?_⟩
-  rintro ⟨_, _, _, hi⟩
-  exact hi rfl
+/-- The form `offBy q ax` misses the base will on axis `ax` and nowhere else. -/
+theorem offByMissesOneAxis (q : Q) (ax : Will.Axis) :
+    ¬ WillfulOn ax (basePoint q) (offBy q ax) ∧
+      ∀ ax', ax' ≠ ax → WillfulOn ax' (basePoint q) (offBy q ax) := by
+  cases ax
+  · refine ⟨fun h => ?_, fun ax' hne => ?_⟩
+    · exact absurd (show Will.TimeAxis.present = Will.TimeAxis.future from h) (by decide)
+    · cases ax' <;> first | rfl | exact absurd rfl hne
+  · refine ⟨fun h => ?_, fun ax' hne => ?_⟩
+    · exact absurd (show Will.Progression.ephemeral = Will.Progression.indefinite from
+        congrArg Will.Relation.progression h) (by decide)
+    · cases ax' <;> first | rfl | exact absurd rfl hne
+  · refine ⟨fun h => ?_, fun ax' hne => ?_⟩
+    · exact absurd (show Will.Invariance.invariant = Will.Invariance.«variable» from h)
+        (by decide)
+    · cases ax' <;> first | rfl | exact absurd rfl hne
 
-/-- The two sections joined: once the basis is learned false, no want toward
-the provision is consent under the reading, whatever the agent wants. -/
-theorem learnedDefectBlocksConsent (h : History C) (a : Agent P Q) (p : P) {n : Nat}
-    (hl : h.LearnsBasisFalse n) :
-    ¬ (presentAndInformed Q).Consents a (fun _ => h.InformedAt n) p := by
-  rintro ⟨_, _, _, hi⟩
-  exact hi rfl hl
+/-- Wanting, giving a form of consent and being informed are not enough: a will
+that falls short of the form on any one axis, with no allowance, is not true
+consent, even though it meets the form on the other two. -/
+theorem shortfallWithoutAllowanceIsNotTrueConsent (p : P) (q : Q) (ax : Will.Axis) :
+    let a : Agent P Q := ⟨fun _ v => v = basePoint q, fun _ g => g = offBy q ax,
+      fun _ _ => False⟩
+    a.Wants p ∧ a.Gives p ∧ ¬ a.TrueConsent (fun _ => True) p := by
+  refine ⟨⟨_, rfl⟩, ⟨_, rfl⟩, ?_⟩
+  intro h
+  obtain ⟨_, f, hf, w, hw, hpart⟩ := (trueConsentIff _ _ _).1 h
+  have hf' : f = offBy q ax := hf
+  have hw' : w = basePoint q := hw
+  subst hf'; subst hw'
+  exact hpart.2 ax (offByMissesOneAxis q ax).1
 
-/-- One unchanged want, consent before the basis is learned false and not
-after. -/
-theorem sameWantConsentsThenCannot (p : P) (q : Q) :
-    let a : Agent P Q := ⟨fun _ w => w = presentPoint q⟩
-    (presentAndInformed Q).Consents a (fun _ => witnessHistory.InformedAt 0) p ∧
-      a.Wants p ∧
-      ¬ (presentAndInformed Q).Consents a (fun _ => witnessHistory.InformedAt 1) p :=
-  ⟨⟨presentPoint q, rfl, rfl, fun _ => witnessInformedAtConsent⟩, ⟨_, rfl⟩,
-    learnedDefectBlocksConsent witnessHistory _ p witnessLearnsAtOne⟩
+/-- With the invariance will allowing it, a shortfall on time or on relation is
+true consent: the second branch of true consent at work. -/
+theorem allowedShortfallIsTrueConsent (p : P) (q : Q) (ax : Will.Axis)
+    (hax : ax ≠ .invariance) :
+    let a : Agent P Q := ⟨fun _ v => v = basePoint q, fun _ g => g = offBy q ax,
+      fun _ ax' => ax' = ax⟩
+    a.TrueConsent (fun _ => True) p ∧ ¬ FullyWillful (basePoint q) (offBy q ax) := by
+  have hmiss := offByMissesOneAxis q ax
+  refine ⟨⟨trivial, _, rfl, _, rfl, Or.inr ⟨?_, fun ax' hn => ?_⟩⟩, fun hfull => hmiss.1 (hfull ax)⟩
+  · exact hmiss.2 .invariance (fun h => hax h.symm)
+  · show ax' = ax
+    by_cases h : ax' = ax
+    · exact h
+    · exact absurd (hmiss.2 ax' h) hn
 
-/-- Knowing the basis is false, believing it anyway, and still wanting the
-provision: the want survives, consent does not. -/
+/-- A shortfall on invariance stays outside true consent whatever the agent
+allows. -/
+theorem invarianceShortfallIsNeverTrueConsent (p : P) (q : Q)
+    (allows : P → Will.Axis → Prop) :
+    let a : Agent P Q := ⟨fun _ v => v = basePoint q, fun _ g => g = offBy q .invariance,
+      allows⟩
+    ¬ a.TrueConsent (fun _ => True) p := by
+  apply invarianceGapIsNeverAllowed
+  intro w f hw hf
+  have hw' : w = basePoint q := hw
+  have hf' : f = offBy q .invariance := hf
+  subst hw'; subst hf'
+  exact (offByMissesOneAxis q .invariance).1
+
+/-- The two sections joined: once the basis is learned false, no form of
+consent is true consent, whatever the agent wills, gives or allows. -/
+theorem noFormOutlastsALearnedDefect (h : History C) (a : Agent P Q) (p : P) {n : Nat}
+    (hl : h.LearnsBasisFalse n) : ¬ a.TrueConsent (fun _ => h.InformedAt n) p :=
+  fun ⟨hi, _⟩ => hi hl
+
+/-- A standing form: consent to the future, indefinite and invariant. -/
+def standingForm (q : Q) : ConsentForm Q :=
+  ⟨.future, ⟨.indefinite, q⟩, .invariant⟩
+
+/-- Even a standing, invariant consent, fully willful and unchanged, is true
+consent before the basis is learned false and not after: the invariant form
+carries no waiver of rescission. -/
+theorem standingConsentLapsesOnDefect (p : P) (q : Q) :
+    let a : Agent P Q := ⟨fun _ v => v = standingForm q, fun _ g => g = standingForm q,
+      fun _ _ => False⟩
+    a.TrueConsent (fun _ => witnessHistory.InformedAt 0) p ∧
+      a.Wants p ∧ a.Gives p ∧
+      ¬ a.TrueConsent (fun _ => witnessHistory.InformedAt 1) p :=
+  ⟨⟨witnessInformedAtConsent, _, rfl, _, rfl,
+      Or.inl ((fullyWillfulIsTheSamePoint _ _).2 rfl)⟩,
+    ⟨_, rfl⟩, ⟨_, rfl⟩,
+    noFormOutlastsALearnedDefect witnessHistory _ p witnessLearnsAtOne⟩
+
+/-- Knowing the basis is false, believing it anyway, still wanting the
+provision and still giving the standing form: the want and the form survive,
+true consent does not. -/
 theorem wantOutlastsConsentInFifthCase (p : P) (q : Q) :
-    let a : Agent P Q := ⟨fun _ w => w = presentPoint q⟩
+    let a : Agent P Q := ⟨fun _ v => v = standingForm q, fun _ g => g = standingForm q,
+      fun _ _ => False⟩
     KnowsFalseBelievesAnyway witnessSpace (witnessMind 1) .basis ∧ a.Wants p ∧
-      ¬ (presentAndInformed Q).Consents a (fun _ => witnessHistory.InformedAt 1) p :=
-  ⟨witnessKeepsBelievingAfterLearning, ⟨_, rfl⟩,
-    learnedDefectBlocksConsent witnessHistory _ p witnessLearnsAtOne⟩
+      a.Gives p ∧ ¬ a.TrueConsent (fun _ => witnessHistory.InformedAt 1) p :=
+  ⟨witnessKeepsBelievingAfterLearning, ⟨_, rfl⟩, ⟨_, rfl⟩,
+    noFormOutlastsALearnedDefect witnessHistory _ p witnessLearnsAtOne⟩
 
 end InformedConsent
 end Hyperethics

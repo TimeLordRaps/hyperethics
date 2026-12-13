@@ -25,10 +25,15 @@ REQUIRED = {
     "blindBindingIsNeverCovered",
     "informationAloneLeavesCoverageOpen",
     "learningNeedsALink",
-    "wantingIsConsentingIff",
-    "futureWantIsNotConsent",
-    "uninformedWantIsNotConsent",
-    "sameWantConsentsThenCannot",
+    "fullyWillfulIsTheSamePoint",
+    "trueConsentIff",
+    "invarianceGapIsNeverAllowed",
+    "everyFormCanBeTrue",
+    "wantingWithoutConsenting",
+    "shortfallWithoutAllowanceIsNotTrueConsent",
+    "allowedShortfallIsTrueConsent",
+    "noFormOutlastsALearnedDefect",
+    "standingConsentLapsesOnDefect",
     "wantOutlastsConsentInFifthCase",
 }
 
@@ -92,11 +97,27 @@ def test_the_derived_axiom_is_never_named_in_code(audit):
     assert "import Hyperethics.L4Consent" not in code
 
 
-def test_consent_reading_is_marked_as_claudes():
+def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
     source = MODULE.read_text(encoding="utf-8")
-    block = source.split("def presentAndInformed", 1)[0].rsplit("/--", 1)[1]
-    assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
-    assert "an agent can want\nsomething but not consent to it" in source
+    flat = " ".join(source.split())
+    for statement in (
+        "an agent can want something but not consent to it",
+        "consent has different forms parallel to the will matrix",
+        "true consent is informed and fully willful",
+        "or within allowance of partial will components if invariance will is willful of that distinction",
+    ):
+        assert statement in flat
+    for definition in ("FullyWillful", "PartiallyWillfulAllowed"):
+        block = " ".join(source.split(f"def {definition}", 1)[0].rsplit("/--", 1)[1].split())
+        assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
+
+
+def test_true_consent_keeps_both_branches():
+    """Tyler stated a disjunction; the definition must keep it, even though
+    trueConsentIff shows the first branch is a case of the second."""
+    source = MODULE.read_text(encoding="utf-8")
+    body = source.split("def Agent.TrueConsent", 1)[1].split("\n\n", 1)[0]
+    assert "FullyWillful w f ∨ PartiallyWillfulAllowed a p w f" in body
 
 
 def test_will_space_is_l2s_and_not_redefined():

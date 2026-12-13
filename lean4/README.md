@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 24
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 32
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -284,22 +284,33 @@ module never names `axRescissionIsNeverCovered`.
 - Informed consent alone does not force that: a regime that covers rescission
   until the basis is learned false also satisfies informed binding
   (`informationAloneLeavesCoverageOpen`).
-- Wanting and consenting coincide exactly when consent asks nothing of the will
-  point and nothing of information (`wantingIsConsentingIff`).
+- Every point of the will space is a form of consent some true consent can take
+  (`everyFormCanBeTrue`), and the invariance axis can never be the shortfall a
+  partial will is allowed (`invarianceGapIsNeverAllowed`).
+- Wanting comes apart from true consent with no form given, with an unallowed
+  shortfall on any one axis, and after a learned defect, which no form outlasts,
+  the standing invariant form included (`standingConsentLapsesOnDefect`).
 
 ### Tyler's statements
 
 - "An agent can want something but not consent to it, this is based on the will
   matrix" (2026-12-13). The will matrix is L2's will space, time × relation ×
   invariance.
+- "Consent has different forms parallel to the will matrix, and true consent is
+  informed and fully willful" (2026-12-13).
+- "Or within allowance of partial will components if invariance will is willful
+  of that distinction" (2026-12-13).
 
 ### Modelling choices
 
-- Informed means the basis is not known to be false at consent.
+- Informed means the basis is not known to be false.
 - Coverage of rescission depends only on the provision and on whether the basis
   is known false.
-- Claude's reading of consent, Tyler's to change: a want held at the present
-  point of the time axis, while informed. Relation and invariance are left free.
+- A form of consent is a point of the will space.
+- Claude's readings, Tyler's to change: fully willful means the will meets the
+  form on all three axes; the allowance for partial will needs the will to meet
+  the form on invariance, and the agent's invariance will to allow each other
+  axis it falls short on.
 
 ## Knowledge cascades and will
 
