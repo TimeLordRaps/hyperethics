@@ -54,16 +54,16 @@ continuity through an honest misunderstanding; deception withdrawing consent
 basis being "uninformed consent", so "There was no consent retroactively";
 rejecting a correction repainting the past ("Consent retrogrades"); meta-consent
 as "would you accept to this had you known the truth of consent ahead of time";
-regret as "a void component, but not of consent"; and hyper-consent to "the
+and hyper-consent to "the
 system of consent as defined by the authority of the system enabled to enforce
-it", an authority being a rigid system of rules or a fluid agent. Section II's
+it", an authority being a rigid system of rules or a fluid agent. Regret is
+left out: "I think we can remove regret, I dont think regret is something we
+can base laws on down the line." Section II's
 `Agent.TrueConsent` is used unchanged, with "informed" read as "the basis
 stands as judged from a later step".
 
-  * The right to withdraw is open at every step, needs no regret, and ends
-    consent from the step it is made. Regret is no part of consent.
-    (`withdrawalIsAlwaysOpen`, `withdrawalNeedsNoRegret`,
-    `regretIsIdleForConsent`)
+  * The right to withdraw is open at every step and ends consent from the step
+    it is made. (`withdrawalEndsConsent`, `withdrawalIsAlwaysOpen`)
   * Consent on a refuted basis was uninformed: once an honest misunderstanding
     is learned, no earlier step was consented. From the correction on, a
     consent whose correction is accepted holds, so as it stood at each step it
@@ -100,8 +100,7 @@ as MODELLING and his to change: "fully willful" as meeting the form on all
 three axes, and "invariance will is willful of that distinction" as the will
 meeting the form on invariance while the agent's invariance will allows each
 other axis it falls short on. In Section III the cause of a false basis,
-judging consent from a later step, the counterfactual of meta-consent, when
-regret fits, and what makes an agent authority all knowing, benevolent or
+judging consent from a later step, the counterfactual of meta-consent, and what makes an agent authority all knowing, benevolent or
 rational are marked the same way.
 
 THIS MODULE DECLARES NO AXIOM. Every result is reported as `informed_consent`
@@ -709,11 +708,6 @@ the debasement.
     meta-consent that answers for a manipulation answers for every step before
     it was learned too, since those steps were consented knowing the game.
     Withdrawing from the game is prospective.
-  * `regretsAt`: felt regret. USER-DECLARED: "regret can be a void component,
-    but not of consent, maybe personal comfort or something like that, the
-    consent wasnt there technically to begin with, regret is just an emotional
-    resonance of the fact that they made decisions with improper information."
-    No definition of consent reads it (`regretIsIdleForConsent`).
 
 MODELLING, Claude's reading (Tyler's to change) throughout: consent at a step
 is judged from a step, `HeldAsOf p t n`, using what the mind knows at `t`. -/
@@ -724,7 +718,6 @@ structure Course (C P Q M : Type) where
   endorsesCorrected : P → Nat → Prop
   withdrawsAt : P → Nat → Prop
   game : Agent (P × M) Q
-  regretsAt : P → Nat → Prop
   gameWithdrawsAt : P × M → Nat → Prop
 
 variable {M : Type}
@@ -770,12 +763,6 @@ def Course.HeldAsOf (c : Course C P Q M) (p : P) (t n : Nat) : Prop :=
 def Course.TrueConsentAt (c : Course C P Q M) (p : P) (n : Nat) : Prop :=
   c.HeldAsOf p n n
 
-/-- Regret fits at step `t` when some decision consented as it stood at the
-time is not consented as judged from `t`: a decision made on improper
-information. MODELLING, Claude's reading (Tyler's to change). -/
-def Course.RegretFits (c : Course C P Q M) (p : P) (t : Nat) : Prop :=
-  ∃ n, n ≤ t ∧ c.TrueConsentAt p n ∧ ¬ c.HeldAsOf p t n
-
 /-- Withdrawal ends consent from the step it is made, judged from any step,
 whatever is known and whatever answers for the consent. -/
 theorem withdrawalEndsConsent (c : Course C P Q M) (p : P) {m n : Nat} (t : Nat)
@@ -787,20 +774,6 @@ acceptance of a correction and no meta-consent closes it. -/
 theorem withdrawalIsAlwaysOpen (c : Course C P Q M) (p : P) (t n : Nat) :
     ¬ ({ c with withdrawsAt := fun q m => q = p ∧ m = n } : Course C P Q M).HeldAsOf p t n :=
   withdrawalEndsConsent _ p (m := n) t ⟨rfl, rfl⟩ (Nat.le_refl n)
-
-/-- Regret is not needed to withdraw: with no regret at any step, withdrawal
-still ends consent. -/
-theorem withdrawalNeedsNoRegret (c : Course C P Q M) (p : P) {m n : Nat} (t : Nat)
-    (_hr : ∀ j, ¬ c.regretsAt p j) (hw : c.withdrawsAt p m) (hmn : m ≤ n) :
-    ¬ c.HeldAsOf p t n :=
-  withdrawalEndsConsent c p t hw hmn
-
-/-- Regret is not a component of consent: changing what the agent regrets
-changes no judgment of consent. -/
-theorem regretIsIdleForConsent (c : Course C P Q M) (r : P → Nat → Prop) (p : P)
-    (t n : Nat) :
-    ({ c with regretsAt := r } : Course C P Q M).HeldAsOf p t n ↔ c.HeldAsOf p t n :=
-  Iff.rfl
 
 /-- While nothing is refuted, the cause, the acceptance of a correction and the
 meta-consent are idle: an informed step is consented exactly when it is backed
@@ -1074,7 +1047,6 @@ def honestCourse (q : Q) : Course WitnessClaim P Q Unit where
   endorsesCorrected := fun _ _ => True
   withdrawsAt := fun _ _ => False
   game := noGame
-  regretsAt := fun _ _ => False
   gameWithdrawsAt := fun _ _ => False
 
 /-- The same, with the correction accepted at step 1 and rejected on thinking
@@ -1102,7 +1074,6 @@ def scopedCourse (q : Q) : Course WitnessClaim P Q Bool where
   withdrawsAt := fun _ _ => False
   game := ⟨fun _ v => v = standingForm q, fun pk g => pk.2 = true ∧ g = standingForm q,
     fun _ _ => False⟩
-  regretsAt := fun _ _ => False
   gameWithdrawsAt := fun _ _ => False
 
 /-- Continuity through a real debasement, and its limit. The basis is learned
@@ -1179,7 +1150,7 @@ theorem metaConsentCarriesTheGame (p : P) (q : Q) :
       (standingAgentBacks q (p, ())) (standingAgentBacks q p) (witnessLearnsAfter t) n
       (fun ⟨_, _, hw⟩ => hw) (fun ⟨_, _, hw⟩ => hw)
 
-/-- Leaving the game is prospective and needs no regret: left at step 2, judged
+/-- Leaving the game is prospective: left at step 2, judged
 from step 2 the consent still held at steps 0 and 1, and not at step 2. -/
 theorem theGameCanStillBeLeft (p : P) (q : Q) :
     let c : Course WitnessClaim P Q Unit :=
@@ -1206,17 +1177,6 @@ theorem manipulationOfAnotherKindVoids (p : P) (q : Q) :
   apply deceptionVoidsFromTheStart _ p rfl _ witnessLearnsAtOne
   rintro ⟨f, ⟨hk, _⟩, _⟩
   cases hk
-
-/-- Regret fits after any refuted basis, deceived or honest: the step-0
-decision was made on information later refuted. It fits even where the honest
-consent continues from the correction on, and changes no judgment of consent. -/
-theorem regretFitsAfterTheBasisIsRefuted (p : P) (q : Q) :
-    (deceivedCourse q : Course WitnessClaim P Q Unit).RegretFits p 1 ∧
-      (honestCourse q : Course WitnessClaim P Q Unit).RegretFits p 1 :=
-  ⟨⟨0, Nat.zero_le 1, (deceptionReachesBackToTheStart p q).1,
-      (deceptionReachesBackToTheStart p q).2 1 0 (Nat.le_refl 1)⟩,
-    ⟨0, Nat.zero_le 1, (debasementWithContinuity p q).2.1 0,
-      (debasementWithContinuity p q).2.2.2⟩⟩
 
 /-- An enabled system of rules that ignores withdrawal binds a withdrawn consent
 under hyper-consent: what an authority enforces and what is consented come

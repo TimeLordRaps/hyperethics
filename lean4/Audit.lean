@@ -243,12 +243,6 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.withdrawalIsAlwaysOpen"
 #print axioms Hyperethics.InformedConsent.withdrawalIsAlwaysOpen
 #eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.withdrawalNeedsNoRegret"
-#print axioms Hyperethics.InformedConsent.withdrawalNeedsNoRegret
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.regretIsIdleForConsent"
-#print axioms Hyperethics.InformedConsent.regretIsIdleForConsent
-#eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.causeIsIdleWhileUnrefuted"
 #print axioms Hyperethics.InformedConsent.causeIsIdleWhileUnrefuted
 #eval IO.println "HE_AXIOMS_END"
@@ -320,9 +314,6 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.manipulationOfAnotherKindVoids"
 #print axioms Hyperethics.InformedConsent.manipulationOfAnotherKindVoids
-#eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.regretFitsAfterTheBasisIsRefuted"
-#print axioms Hyperethics.InformedConsent.regretFitsAfterTheBasisIsRefuted
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.enforcedNeedNotBeTrueConsent"
 #print axioms Hyperethics.InformedConsent.enforcedNeedNotBeTrueConsent

@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent and authority: 62 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent and authority: 59 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 62
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 59
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -290,10 +290,9 @@ module never names `axRescissionIsNeverCovered`.
 - Wanting comes apart from true consent with no form given, with an unallowed
   shortfall on any one axis, and after a deception the agent never agreed to
   (`wantOutlastsConsentInFifthCase`).
-- The right to withdraw is open at every step and needs no regret; regret is no
-  part of consent (`withdrawalIsAlwaysOpen`, `withdrawalNeedsNoRegret`,
-  `regretIsIdleForConsent`). Regret fits after any refuted basis
-  (`regretFitsAfterTheBasisIsRefuted`).
+- The right to withdraw is open at every step and ends consent from the step it
+  is made (`withdrawalEndsConsent`, `withdrawalIsAlwaysOpen`). Regret is not
+  modelled.
 - Consent on a refuted basis was uninformed: once an honest misunderstanding is
   learned, no earlier step was consented (`uninformedStepsWereNeverConsented`).
   From the correction on, a consent whose correction is accepted holds, so as it
@@ -355,6 +354,8 @@ module never names `axRescissionIsNeverCovered`.
   authority "can be an agent, or a system of rules, a system of rules is rigid,
   while an agent is fluid"; "even benevolency doesnt excuse irrational decision
   making" (2026-12-13).
+- "I think we can remove regret, I dont think regret is something we can base
+  laws on down the line" (2026-12-13), so the model has no notion of regret.
 
 ### Modelling choices
 
@@ -371,8 +372,7 @@ module never names `axRescissionIsNeverCovered`.
   from a later step by what the mind knows then; "would you accept this had you
   known the truth" is the will toward the game backing it, given rather than
   computed, and it answers for steps before the manipulation was learned;
-  leaving the game is prospective; regret fits when a decision consented at the
-  time is not consented as judged later; hyper-consent is given once, at the
+  leaving the game is prospective; hyper-consent is given once, at the
   start, to the system as it then stands; an agent authority holds a rule at
   each step, is benevolent when it enforces only consent, all knowing when it
   enforces all consent, and rational when its rule does not change from step to

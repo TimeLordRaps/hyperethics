@@ -46,11 +46,9 @@ REQUIRED = {
     "deceptionReachesBackToTheStart",
     "metaConsentCarriesTheGame",
     "theGameCanStillBeLeft",
-    "withdrawalNeedsNoRegret",
     "rejectionRetrogrades",
     "deceptionVoidsFromTheStart",
     "rejectedCorrectionRetrogrades",
-    "regretIsIdleForConsent",
     "bindingNeedsHyperConsent",
     "hyperConsentNeedsTheInvarianceWill",
     "faithfulRulesBindOnlyTrueConsent",
@@ -58,7 +56,6 @@ REQUIRED = {
     "rationalAgentEnforcesWhatWasAccepted",
     "allKnowingBenevolentRationalAgentMatchesTheRules",
     "benevolenceWithoutRationalityDeparts",
-    "regretFitsAfterTheBasisIsRefuted",
     "manipulationOfAnotherKindVoids",
     "wantOutlastsConsentInFifthCase",
 }
@@ -138,7 +135,7 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "would you accept to this had you known the truth of consent ahead of time",
         "it just repaints the past as having had a lack of consent. Consent retrogrades.",
         "the consent provided from t=0 to t0 was uninformed consent. There was no consent retroactively.",
-        "regret can be a void component, but not of consent",
+        "I think we can remove regret, I dont think regret is something we can base laws on down the line.",
         "a system of rules is rigid, while an agent is fluid",
         "even benevolency doesnt excuse irrational decision making",
         "the system of consent as defined by the authority of the system enabled to enforce it",
@@ -174,11 +171,10 @@ def test_will_space_is_l2s_and_not_redefined():
     assert "structure Point" not in source
 
 
-def test_consent_is_judged_from_a_later_step_and_regret_is_not_read():
+def test_consent_is_judged_from_a_later_step_and_regret_is_removed(audit):
     """Tyler: consent on a refuted basis was no consent, retroactively, and
-    regret is no part of consent."""
+    regret is removed: "I dont think regret is something we can base laws on"."""
     source = MODULE.read_text(encoding="utf-8")
     assert "c.HeldAsOf p n n" in source.split("def Course.TrueConsentAt", 1)[1].split("\n\n", 1)[0]
-    for definition in ("Course.WouldHaveAccepted", "Course.Answers", "Course.StandsAsOf", "Course.HeldAsOf"):
-        body = source.split(f"def {definition}", 1)[1].split("\n\n", 1)[0]
-        assert "regretsAt" not in body
+    code = audit.strip_comments(source)
+    assert "regret" not in code.lower()
