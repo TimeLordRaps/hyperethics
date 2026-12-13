@@ -35,18 +35,27 @@ REQUIRED = {
     "withdrawalIsAlwaysOpen",
     "honestEndorsedConsentContinues",
     "unendorsedHonestConsentLapses",
-    "deceptionLapsesByDefault",
+    "deceptionVoidsByDefault",
     "manipulationWithinScopeContinues",
     "metaConsentNeedsTheInvarianceWill",
-    "metaWithdrawalEndsTheCover",
-    "manipulationAgainstMetaConsentLapses",
+    "gameWithdrawalEndsTheCover",
+    "manipulationAgainstMetaConsentVoids",
     "trueConsentAtAntitone",
     "lapsedConsentStaysLapsed",
     "debasementWithContinuity",
-    "deceptionBreaksTheSameConsent",
+    "deceptionReachesBackToTheStart",
     "metaConsentCarriesTheGame",
     "theGameCanStillBeLeft",
-    "manipulationOfAnotherKindLapses",
+    "withdrawalNeedsNoRegret",
+    "honestMistakeVoidsNothing",
+    "deceptionVoidsFromTheStart",
+    "rejectedCorrectionIsProspective",
+    "regretVoidsTheGame",
+    "bindingNeedsHyperConsent",
+    "hyperConsentNeedsTheInvarianceWill",
+    "faithfulAuthorityBindsOnlyTrueConsent",
+    "enforcedNeedNotBeTrueConsent",
+    "manipulationOfAnotherKindVoids",
     "wantOutlastsConsentInFifthCase",
 }
 
@@ -120,9 +129,13 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "or within allowance of partial will components if invariance will is willful of that distinction",
         "a happenstance of misunderstanding and the true understanding is still available for consent",
         "Deception / manipulation still seems like a reason to revoke",
+        "consent should retroactively be withdrawn from the beginning of the thing being consented to",
+        "accepting a correction does not need to be permanent",
+        "would you accept to this had you known the truth of consent ahead of time, paired with a regret feature",
+        "the system of consent as defined by the authority of the system enabled to enforce it",
     ):
         assert statement in flat
-    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course"):
+    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "structure Authority"):
         block = " ".join(source.split(definition, 1)[0].rsplit("/--", 1)[1].split())
         assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
 
@@ -150,3 +163,11 @@ def test_will_space_is_l2s_and_not_redefined():
     for kind in ("TimeAxis", "Progression", "Invariance"):
         assert f"inductive {kind} where" not in source
     assert "structure Point" not in source
+
+
+def test_deception_is_judged_retroactively():
+    """Tyler: deception withdraws consent back to the beginning. HeldAsOf must
+    void every step once a deception is known, not only later steps."""
+    source = MODULE.read_text(encoding="utf-8")
+    body = source.split("def Course.HeldAsOf", 1)[1].split("\n\n", 1)[0]
+    assert "¬ c.DeceivedBy p t ∧ c.TrueConsentAt p n" in body

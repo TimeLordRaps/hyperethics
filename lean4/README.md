@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis and meta-consent: 50 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent and hyper-consent: 60 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 50
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 60
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -290,25 +290,34 @@ module never names `axRescissionIsNeverCovered`.
 - Wanting comes apart from true consent with no form given, with an unallowed
   shortfall on any one axis, and after a deception the agent never agreed to
   (`wantOutlastsConsentInFifthCase`).
-- The right to withdraw is open at every step of every course
-  (`withdrawalIsAlwaysOpen`).
-- An honest misunderstanding whose correction the invariance will endorses
+- The right to withdraw is open at every step of every course and needs no
+  regret (`withdrawalIsAlwaysOpen`, `withdrawalNeedsNoRegret`).
+- An honest misunderstanding whose correction the invariance will accepts
   carries a consent through the basis being learned false, with no lapse and no
   reinstatement (`honestEndorsedConsentContinues`, witnessed by
-  `debasementWithContinuity`). Unendorsed, it lapses
-  (`unendorsedHonestConsentLapses`).
-- Deception lapses consent on learning by default
-  (`deceptionLapsesByDefault`), and for good under a cascade
-  (`deceptionBreaksTheSameConsent`).
-- A meta-consent to a kind of manipulation carries a consent through
-  manipulation of that kind (`manipulationWithinScopeContinues`,
-  `metaConsentCarriesTheGame`). It needs the invariance will to meet the game's
+  `debasementWithContinuity`), and never voids anything back to the start
+  (`honestMistakeVoidsNothing`). Accepting the correction can be revised: a
+  later rejection ends the consent from then on (`rejectedCorrectionIsProspective`).
+- A deception the agent would not have accepted knowing the truth voids the
+  consent back to its start once learned, and stays voiding
+  (`deceptionVoidsFromTheStart`, `deceptionVoidsByDefault`,
+  `deceptionReachesBackToTheStart`).
+- Meta-consent is the agent's will having backed the kind of manipulation had it
+  known the truth. It carries a consent through manipulation of that kind
+  (`metaConsentCarriesTheGame`), needs the invariance will to meet the game's
   form (`metaConsentNeedsTheInvarianceWill`), covers only its own kinds
-  (`manipulationOfAnotherKindLapses`), can be withdrawn from
-  (`metaWithdrawalEndsTheCover`, `theGameCanStillBeLeft`), and never covers
-  manipulation aimed at itself (`manipulationAgainstMetaConsentLapses`).
-- Under a cascade a lapsed consent stays lapsed: only a new act of will brings
-  it back (`trueConsentAtAntitone`, `lapsedConsentStaysLapsed`).
+  (`manipulationOfAnotherKindVoids`), is voided by regret
+  (`regretVoidsTheGame`, `regrettedGameNeverHeld`), can be left without regret
+  and without voiding the past (`theGameCanStillBeLeft`), and never covers
+  manipulation aimed at itself (`manipulationAgainstMetaConsentVoids`).
+- Under a cascade a lapsed consent stays lapsed short of a new act of will
+  (`trueConsentAtAntitone`, `lapsedConsentStaysLapsed`).
+- Hyper-consent is the will backing the system of consent an enabled authority
+  defines. Nothing binds under an authority without it
+  (`bindingNeedsHyperConsent`); an authority's system can bind what this module
+  does not count as consent (`enforcedNeedNotBeTrueConsent`); an authority whose
+  system is this module's binds only true consent
+  (`faithfulAuthorityBindsOnlyTrueConsent`).
 
 ### Tyler's statements
 
@@ -326,6 +335,13 @@ module never names `axRescissionIsNeverCovered`.
   automatic revoking and reinstating.
 - "Deception / manipulation still seems like a reason to revoke, but idk some
   people are into manipulation" (2026-12-13), answered with meta-consent.
+- "For deception I think consent should retroactively be withdrawn from the
+  beginning of the thing being consented to"; accepting a correction "does not
+  need to be permanent"; "meta-consent is structurally would you accept to this
+  had you known the truth of consent ahead of time, paired with a regret
+  feature, but regret is not necessary for withdrawal"; "Hyper consent is the
+  would you accept the system of consent as defined by the authority of the
+  system enabled to enforce it" (2026-12-13).
 
 ### Modelling choices
 
@@ -340,11 +356,12 @@ module never names `axRescissionIsNeverCovered`.
 - Claude's readings in Section III, Tyler's to change: the cause of a false
   basis (honest misunderstanding, manipulation of some kind, or manipulation
   aimed at the meta-consent) is given with the history, not derived from it;
-  endorsement under the corrected understanding is one standing fact, and
-  ceasing to endorse is withdrawing; a meta-consent is true consent to the game
-  `(provision, kind of manipulation)`, and its scope is the kinds for which that
-  true consent holds; once given it is not re-tested against later learning
-  about the basis.
+  rejecting a correction after accepting it is prospective, not retroactive;
+  "would you accept this had you known the truth" is the agent's will toward
+  the game backing it on the will matrix, given rather than computed; regret
+  voids back to the start, while withdrawing from the game is prospective;
+  hyper-consent is the will backing the authority's system, informed and
+  standing, and an authority is its rule plus the fact that it is enabled.
 
 ## Knowledge cascades and will
 
