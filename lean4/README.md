@@ -174,6 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting: 24 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -266,6 +267,39 @@ structure instead of by restraint. The fact is re-established one layer up:
 `L3Consciousness` imports `Seam`, uses neither `willOf` nor
 `willRepresentationOf`, and the audit checks **the import line itself**, because
 if it were ever dropped the unused check would go quiet without any test failing.
+
+## Informed consent and wanting
+
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 24
+results are inventoried under the report kind `informed_consent`, and
+`tests/test_informed_consent_proof_audit.py` checks that inventory and that the
+module never names `axRescissionIsNeverCovered`.
+
+### What is proved
+
+- An informed consent can be overturned by a knowledge cascade with every view
+  admissible and consistent at every step (`informedConsentCanBeOverturned`).
+- A knowledge-blind regime satisfies informed binding exactly when it never
+  covers rescission (`blindBindingIsNeverCovered`): L4's axiom, derived.
+- Informed consent alone does not force that: a regime that covers rescission
+  until the basis is learned false also satisfies informed binding
+  (`informationAloneLeavesCoverageOpen`).
+- Wanting and consenting coincide exactly when consent asks nothing of the will
+  point and nothing of information (`wantingIsConsentingIff`).
+
+### Tyler's statements
+
+- "An agent can want something but not consent to it, this is based on the will
+  matrix" (2026-12-13). The will matrix is L2's will space, time × relation ×
+  invariance.
+
+### Modelling choices
+
+- Informed means the basis is not known to be false at consent.
+- Coverage of rescission depends only on the provision and on whether the basis
+  is known false.
+- Claude's reading of consent, Tyler's to change: a want held at the present
+  point of the time axis, while informed. Relation and invariance are left free.
 
 ## Knowledge cascades and will
 

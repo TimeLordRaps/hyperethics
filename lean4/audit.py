@@ -1072,6 +1072,16 @@ def check_knowledge_cascade_dependencies(deps: dict[str, tuple[str, set[str]]]) 
     _check_structural_dependencies(deps, "KnowledgeCascade", "knowledge_cascade")
 
 
+def check_informed_consent_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Consent over a knowledge cascade, and wanting apart from consenting.
+
+    Added 2026-12-13. The module derives L4's ax-rescission-is-never-covered
+    from informed consent for knowledge-blind regimes, so it must not lean on
+    that axiom or any other: a derivation that used what it derives would be
+    no derivation."""
+    _check_structural_dependencies(deps, "InformedConsent", "informed_consent")
+
+
 def check_will_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Every L2 will theorem is reported, and none rests on a theory axiom.
 
@@ -1108,6 +1118,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_alternative_dependencies(deps)
     check_alternative_evidence_dependencies(deps)
     check_knowledge_cascade_dependencies(deps)
+    check_informed_consent_dependencies(deps)
     check_will_dependencies(deps)
     check_measure_dependencies(deps)
     check_transition_dependencies(deps)
