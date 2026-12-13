@@ -109,6 +109,7 @@
     "tests/test_joint_access.py": "173d9cd4662a15bfc55c89173783af81f04600802351313ead2cbb97238bc14e",
     "tests/test_joint_conduct.py": "ad39e2145ad04dc5848da3b6275fbda508903ac085714d0a59b014614244bc6d",
     "tests/test_joint_responsibility.py": "355a5f1a6ad605e536a8bd5550795e097da4dc93e8b6017da0c30c3744406437",
+    "tests/test_knowledge_cascade_proof_audit.py": "da7f6bec21664573eb0c42cec9e2be538553e56a38942b219ca69591bcd51204",
     "tests/test_laws.py": "420ee628c599e21979ee00a784b0579d279a26c700ef6254ff1f3a8bd59f0b17",
     "tests/test_manifest.py": "1e0f196f3370aaf7ac47af90f86a6cd93cd04a38e30c9eefc5bcfb3482ae5e51",
     "tests/test_measure_proof_audit.py": "1ca7c546cb3c78702638ec13db48f3a34ec984d7d6c62997e564f9f1717168ef",
@@ -142,7 +143,8 @@
     "tests/test_spec.py": "403ac71789d7a9fc5174841413293f5ee4a7b1ce8000efea6239414098ad223f",
     "tests/test_will.py": "fa962a869c5386305cedb078c6b74c89752e5b62796dec61526f90979c455eb1",
     "tests/test_will_dynamics.py": "56aeb670307d098dbb04dfab881ad7c4509d49cfc8f6489d1288cb764a13aef3",
+    "tests/test_will_proof_audit.py": "dea1bfa95d11c420de277596c81f4b58b67c9fbb0fabf3b0b081255a73b2895e",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "e53e46369a2c523155f813de03cf144d8b1fe204d7ae2bbde1ba2ea13841d550"
+  "manifest_sha256": "b30d9d686c1affd073ca7ba9d22096a0948b64cfb9b07cb4496ba5c54393a8cd"
 }

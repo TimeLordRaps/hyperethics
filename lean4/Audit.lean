@@ -42,6 +42,110 @@ import Hyperethics
 
 set_option pp.fullNames true
 
+-- Knowing and believing, ideas and knowledge cascades; no layer axiom, no moral conclusion.
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.rowsAreAdmissible"
+#print axioms Hyperethics.KnowledgeCascade.rowsAreAdmissible
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.classifyRecoversRow"
+#print axioms Hyperethics.KnowledgeCascade.classifyRecoversRow
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.admissibleStanceIsItsRow"
+#print axioms Hyperethics.KnowledgeCascade.admissibleStanceIsItsRow
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.sameCaseSameStance"
+#print axioms Hyperethics.KnowledgeCascade.sameCaseSameStance
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.knownIffAllThree"
+#print axioms Hyperethics.KnowledgeCascade.knownIffAllThree
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.knownImpliesTrueAndHeld"
+#print axioms Hyperethics.KnowledgeCascade.knownImpliesTrueAndHeld
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.accessSeparatesKnowingFromLuck"
+#print axioms Hyperethics.KnowledgeCascade.accessSeparatesKnowingFromLuck
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.falseIsNeverSeen"
+#print axioms Hyperethics.KnowledgeCascade.falseIsNeverSeen
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.oneChannelCannotKnowFalseAndBelieve"
+#print axioms Hyperethics.KnowledgeCascade.oneChannelCannotKnowFalseAndBelieve
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.fifthCaseSplitsChannels"
+#print axioms Hyperethics.KnowledgeCascade.fifthCaseSplitsChannels
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.collapsedMindExcludesFifthCase"
+#print axioms Hyperethics.KnowledgeCascade.collapsedMindExcludesFifthCase
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.fifthCaseClaimIsFalse"
+#print axioms Hyperethics.KnowledgeCascade.fifthCaseClaimIsFalse
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.fifthCaseBeliefIsAFalseBelief"
+#print axioms Hyperethics.KnowledgeCascade.fifthCaseBeliefIsAFalseBelief
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.treeMindIsAdmissibleAndConsistent"
+#print axioms Hyperethics.KnowledgeCascade.treeMindIsAdmissibleAndConsistent
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.treeMindKnowsFalseBelievesAnyway"
+#print axioms Hyperethics.KnowledgeCascade.treeMindKnowsFalseBelievesAnyway
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.fifthCaseIsConsistentOnlyAcrossChannels"
+#print axioms Hyperethics.KnowledgeCascade.fifthCaseIsConsistentOnlyAcrossChannels
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.ideaConsistencyIsBeliefConsistency"
+#print axioms Hyperethics.KnowledgeCascade.ideaConsistencyIsBeliefConsistency
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.holdsIdeaIffRated"
+#print axioms Hyperethics.KnowledgeCascade.holdsIdeaIffRated
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.ratingFaithful"
+#print axioms Hyperethics.KnowledgeCascade.ratingFaithful
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.ratingNeedsConsistency"
+#print axioms Hyperethics.KnowledgeCascade.ratingNeedsConsistency
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadeMonotoneInSteps"
+#print axioms Hyperethics.KnowledgeCascade.cascadeMonotoneInSteps
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadeMonotoneInSeed"
+#print axioms Hyperethics.KnowledgeCascade.cascadeMonotoneInSeed
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadeSound"
+#print axioms Hyperethics.KnowledgeCascade.cascadeSound
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadeComplete"
+#print axioms Hyperethics.KnowledgeCascade.cascadeComplete
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.reachTracesLayer"
+#print axioms Hyperethics.KnowledgeCascade.reachTracesLayer
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.layerConfinement"
+#print axioms Hyperethics.KnowledgeCascade.layerConfinement
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.crossingLayersNeedsACrossLink"
+#print axioms Hyperethics.KnowledgeCascade.crossingLayersNeedsACrossLink
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.cascadesCanCrossLayers"
+#print axioms Hyperethics.KnowledgeCascade.cascadesCanCrossLayers
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.longerCascadeKeepsRatedIdeas"
+#print axioms Hyperethics.KnowledgeCascade.longerCascadeKeepsRatedIdeas
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.retractionNeedsNonMonotoneStages"
+#print axioms Hyperethics.KnowledgeCascade.retractionNeedsNonMonotoneStages
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.invariantWillSurvivesAnyCascade"
+#print axioms Hyperethics.KnowledgeCascade.invariantWillSurvivesAnyCascade
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.invariantWillLeavesDecisionToOtherInputs"
+#print axioms Hyperethics.KnowledgeCascade.invariantWillLeavesDecisionToOtherInputs
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.conjectureIsNotForced"
+#print axioms Hyperethics.KnowledgeCascade.conjectureIsNotForced
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:knowledge_cascade:Hyperethics.KnowledgeCascade.conjectureAllowsMovingVariableWills"
+#print axioms Hyperethics.KnowledgeCascade.conjectureAllowsMovingVariableWills
+#eval IO.println "HE_AXIOMS_END"
+
 -- Four-state candidate translation; no real-source or moral conclusion.
 #eval IO.println "HE_AXIOMS_BEGIN:alternative_evidence:Hyperethics.AlternativeEvidence.combineSupportedIff"
 #print axioms Hyperethics.AlternativeEvidence.combineSupportedIff
@@ -607,20 +711,36 @@ set_option pp.fullNames true
 -- reported by the kernel rather than asserted in a docstring.
 -- ===========================================================================
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.everyComponentHasOneRole"
-#print axioms Hyperethics.Will.everyComponentHasOneRole
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.willIsTheProduct"
+#print axioms Hyperethics.Will.willIsTheProduct
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.everyRoleIsOccupied"
-#print axioms Hyperethics.Will.everyRoleIsOccupied
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.temporalChainIsTheTimeAxis"
+#print axioms Hyperethics.Will.temporalChainIsTheTimeAxis
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.divisionIsThreeTwoOne"
-#print axioms Hyperethics.Will.divisionIsThreeTwoOne
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.invarianceIsNotFixedByTimeAndRelation"
+#print axioms Hyperethics.Will.invarianceIsNotFixedByTimeAndRelation
 #eval IO.println "HE_AXIOMS_END"
 
-#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.temporalChainIsTheStates"
-#print axioms Hyperethics.Will.temporalChainIsTheStates
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.timeIsNotFixedByRelationAndInvariance"
+#print axioms Hyperethics.Will.timeIsNotFixedByRelationAndInvariance
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.progressionIsNotFixedByTimeAndInvariance"
+#print axioms Hyperethics.Will.progressionIsNotFixedByTimeAndInvariance
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.vowAndMoodDifferOnEveryAxis"
+#print axioms Hyperethics.Will.vowAndMoodDifferOnEveryAxis
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.habitIsNeitherVowNorMood"
+#print axioms Hyperethics.Will.habitIsNeitherVowNorMood
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.habitSpansInvariance"
+#print axioms Hyperethics.Will.habitSpansInvariance
 #eval IO.println "HE_AXIOMS_END"
 
 #eval IO.println "HE_AXIOMS_BEGIN:will:Hyperethics.Will.representationDoesNotEntailSourcing"
@@ -1181,13 +1301,10 @@ set_option pp.fullNames true
 -- from the translation rather than from a person retyping them.
 -- ===========================================================================
 
-#eval IO.println ("HE_FACT\tcomponents\t" ++ toString Hyperethics.Will.components.length)
-#eval IO.println ("HE_FACT\tstates\t" ++
-  toString (Hyperethics.Will.componentsWithRole .state).length)
-#eval IO.println ("HE_FACT\tcoefficients\t" ++
-  toString (Hyperethics.Will.componentsWithRole .coefficient).length)
-#eval IO.println ("HE_FACT\tdriving\t" ++
-  toString (Hyperethics.Will.componentsWithRole .driving).length)
+#eval IO.println ("HE_FACT\twill-axes\t" ++ toString Hyperethics.Will.axes.length)
+#eval IO.println ("HE_FACT\ttime-positions\t" ++ toString Hyperethics.Will.temporalChain.length)
+#eval IO.println ("HE_FACT\tinvariance-positions\t" ++
+  toString Hyperethics.Will.invariances.length)
 #eval IO.println ("HE_FACT\tprofiles\t" ++ toString Hyperethics.Will.profiles.length)
 #eval IO.println ("HE_FACT\ttrue-moral-operators\t" ++
   toString (Hyperethics.Will.profiles.filter
