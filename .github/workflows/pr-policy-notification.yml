@@ -1,11 +1,29 @@
 name: pull-request-policy-notification
 
+# The untrusted half of the pull-request gates: a wakeup, and nothing else.
+#
+# It runs candidate-side, from the pull request's own copy of this file, on the
+# events the trusted consumers have to see: a review, for pr-policy, and every
+# event that can separate a description from its head, for pr-description.
+# GitHub has refused `pull_request_target` on public repositories by default since
+# December 2026, so the trusted consumers no longer listen for these events
+# themselves. They listen for this workflow finishing, run from the default
+# branch, and re-derive the pull request from the API by the head commit this run
+# names.
+#
+# It has no repository authority, checks out nothing, and supplies no artifacts or
+# verdict. The consumers read nothing from it but that head commit, and a required
+# check that is never published keeps the pull request from merging.
+#
+# Each consumer names this workflow by the `name:` above, not by its file name.
+# Renaming it would silently stop both wakeups.
+
 on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
   pull_request_review:
     types: [submitted, edited, dismissed]
 
-# This workflow may come from candidate code. It has no repository authority,
-# checks out nothing, and supplies no artifacts or verdict to the trusted gate.
 permissions: {}
 
 jobs:
@@ -13,5 +31,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
-      - name: Wake the protected default-branch policy consumer
+      - name: Wake the protected default-branch consumers
         run: ":"
