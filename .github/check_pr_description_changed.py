@@ -22,6 +22,13 @@ later event, and an edit made afterwards cannot clear it. Only another push, wit
 revised description, can. The push before is the latest one recorded among the pull
 request's runs; a head no pull-request run ever saw is not recorded.
 
+A pull-request run is one GitHub started for a `pull_request` event, or for a
+`pull_request_target` event while this repository still used that trigger; the
+heads pushed then keep the moments those runs recorded. The trusted run that does
+the judging is started by `workflow_run`. Its head is the default branch's latest
+commit, never a pull request's, and it is not a pull-request run, so it never
+counts as a push.
+
 A revised description is not thereby a correct one. The `describes-head` check holds
 what the description says to the head; this check establishes only that the
 description was revised since the last push.

@@ -124,6 +124,7 @@
     "tests/test_opportunity_order.py": "e72658c81387d9cc8dd0b3b4616721a9485e63f7dc3958db6d626d318b6b92b5",
     "tests/test_positive_formation.py": "4df96e96a850077374b06f37e394b6debbeeeeb98aa80b5c39205f8ca30dd90b",
     "tests/test_protective_disclosure.py": "7fbf6fd4092d9835e502b3320a20d7d19241abfe4356df0c8052a3b7d6455cfc",
+    "tests/test_pull_request_gates.py": "bdeb24f7bc102af1a60008ca8a413a03aecb5cf08c6c3747c7e21450e0727902",
     "tests/test_report.py": "8048f83fd1d5125a91d965d264e159b349e46f56faf1b3efe43f5ac12a33c8a6",
     "tests/test_response_composition.py": "5b9fcca917614a549a4cc5cf04d9b8b7cf567280114687338bdc9a3176f8e2cc",
     "tests/test_response_plan.py": "533e3ad497788a000ee05b5e14d6ec792871d59a5a3cedfd785a1d0ca3ca1045",
@@ -143,5 +144,5 @@
     "tests/test_will_dynamics.py": "56aeb670307d098dbb04dfab881ad7c4509d49cfc8f6489d1288cb764a13aef3",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "0047c9fe0c954f38b04185cc63ff924260e1f9b80189bf21df35a63206120089"
+  "manifest_sha256": "e53e46369a2c523155f813de03cf144d8b1fe204d7ae2bbde1ba2ea13841d550"
 }
