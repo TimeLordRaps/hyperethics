@@ -33,28 +33,32 @@ REQUIRED = {
     "shortfallWithoutAllowanceIsNotTrueConsent",
     "allowedShortfallIsTrueConsent",
     "withdrawalIsAlwaysOpen",
-    "honestEndorsedConsentContinues",
-    "unendorsedHonestConsentLapses",
-    "deceptionVoidsByDefault",
-    "manipulationWithinScopeContinues",
+    "honestConsentHoldsFromTheCorrection",
+    "uninformedStepsWereNeverConsented",
+    "deceptionStaysVoiding",
+    "metaConsentAnswersForThePast",
     "metaConsentNeedsTheInvarianceWill",
-    "gameWithdrawalEndsTheCover",
+    "gameWithdrawalIsProspective",
     "manipulationAgainstMetaConsentVoids",
-    "trueConsentAtAntitone",
-    "lapsedConsentStaysLapsed",
+    "repaintingIsPermanent",
+    "rulesEnforceWhatWasAccepted",
     "debasementWithContinuity",
     "deceptionReachesBackToTheStart",
     "metaConsentCarriesTheGame",
     "theGameCanStillBeLeft",
     "withdrawalNeedsNoRegret",
-    "honestMistakeVoidsNothing",
+    "rejectionRetrogrades",
     "deceptionVoidsFromTheStart",
-    "rejectedCorrectionIsProspective",
-    "regretVoidsTheGame",
+    "rejectedCorrectionRetrogrades",
+    "regretIsIdleForConsent",
     "bindingNeedsHyperConsent",
     "hyperConsentNeedsTheInvarianceWill",
-    "faithfulAuthorityBindsOnlyTrueConsent",
+    "faithfulRulesBindOnlyTrueConsent",
     "enforcedNeedNotBeTrueConsent",
+    "rationalAgentEnforcesWhatWasAccepted",
+    "allKnowingBenevolentRationalAgentMatchesTheRules",
+    "benevolenceWithoutRationalityDeparts",
+    "regretFitsAfterTheBasisIsRefuted",
     "manipulationOfAnotherKindVoids",
     "wantOutlastsConsentInFifthCase",
 }
@@ -131,22 +135,27 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "Deception / manipulation still seems like a reason to revoke",
         "consent should retroactively be withdrawn from the beginning of the thing being consented to",
         "accepting a correction does not need to be permanent",
-        "would you accept to this had you known the truth of consent ahead of time, paired with a regret feature",
+        "would you accept to this had you known the truth of consent ahead of time",
+        "it just repaints the past as having had a lack of consent. Consent retrogrades.",
+        "the consent provided from t=0 to t0 was uninformed consent. There was no consent retroactively.",
+        "regret can be a void component, but not of consent",
+        "a system of rules is rigid, while an agent is fluid",
+        "even benevolency doesnt excuse irrational decision making",
         "the system of consent as defined by the authority of the system enabled to enforce it",
     ):
         assert statement in flat
-    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "structure Authority"):
+    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "inductive Authority"):
         block = " ".join(source.split(definition, 1)[0].rsplit("/--", 1)[1].split())
         assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
 
 
 def test_course_reuses_the_will_matrix_true_consent():
     """Section III must read consent over time through Section II's definition,
-    not a second one, and keep withdrawal in every step."""
+    not a second one, and keep withdrawal in every judgment."""
     source = MODULE.read_text(encoding="utf-8")
-    body = source.split("def Course.TrueConsentAt", 1)[1].split("\n\n", 1)[0]
+    body = source.split("def Course.HeldAsOf", 1)[1].split("\n\n", 1)[0]
     assert "¬ c.WithdrawnBy p n" in body
-    assert "c.agent.TrueConsent (fun q => c.BasisStands q n) p" in body
+    assert "c.agent.TrueConsent (fun q => c.StandsAsOf q t n) p" in body
 
 
 def test_true_consent_keeps_both_branches():
@@ -165,9 +174,11 @@ def test_will_space_is_l2s_and_not_redefined():
     assert "structure Point" not in source
 
 
-def test_deception_is_judged_retroactively():
-    """Tyler: deception withdraws consent back to the beginning. HeldAsOf must
-    void every step once a deception is known, not only later steps."""
+def test_consent_is_judged_from_a_later_step_and_regret_is_not_read():
+    """Tyler: consent on a refuted basis was no consent, retroactively, and
+    regret is no part of consent."""
     source = MODULE.read_text(encoding="utf-8")
-    body = source.split("def Course.HeldAsOf", 1)[1].split("\n\n", 1)[0]
-    assert "¬ c.DeceivedBy p t ∧ c.TrueConsentAt p n" in body
+    assert "c.HeldAsOf p n n" in source.split("def Course.TrueConsentAt", 1)[1].split("\n\n", 1)[0]
+    for definition in ("Course.WouldHaveAccepted", "Course.Answers", "Course.StandsAsOf", "Course.HeldAsOf"):
+        body = source.split(f"def {definition}", 1)[1].split("\n\n", 1)[0]
+        assert "regretsAt" not in body

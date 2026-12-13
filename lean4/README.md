@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent and hyper-consent: 60 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent and authority: 62 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 60
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 62
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -290,34 +290,39 @@ module never names `axRescissionIsNeverCovered`.
 - Wanting comes apart from true consent with no form given, with an unallowed
   shortfall on any one axis, and after a deception the agent never agreed to
   (`wantOutlastsConsentInFifthCase`).
-- The right to withdraw is open at every step of every course and needs no
-  regret (`withdrawalIsAlwaysOpen`, `withdrawalNeedsNoRegret`).
-- An honest misunderstanding whose correction the invariance will accepts
-  carries a consent through the basis being learned false, with no lapse and no
-  reinstatement (`honestEndorsedConsentContinues`, witnessed by
-  `debasementWithContinuity`), and never voids anything back to the start
-  (`honestMistakeVoidsNothing`). Accepting the correction can be revised: a
-  later rejection ends the consent from then on (`rejectedCorrectionIsProspective`).
+- The right to withdraw is open at every step and needs no regret; regret is no
+  part of consent (`withdrawalIsAlwaysOpen`, `withdrawalNeedsNoRegret`,
+  `regretIsIdleForConsent`). Regret fits after any refuted basis
+  (`regretFitsAfterTheBasisIsRefuted`).
+- Consent on a refuted basis was uninformed: once an honest misunderstanding is
+  learned, no earlier step was consented (`uninformedStepsWereNeverConsented`).
+  From the correction on, a consent whose correction is accepted holds, so as it
+  stood at each step it never lapses (`honestConsentHoldsFromTheCorrection`,
+  `debasementWithContinuity`). A later rejection repaints every step as
+  unconsented, for good under a cascade (`rejectionRetrogrades`,
+  `repaintingIsPermanent`, `rejectedCorrectionRetrogrades`).
 - A deception the agent would not have accepted knowing the truth voids the
   consent back to its start once learned, and stays voiding
-  (`deceptionVoidsFromTheStart`, `deceptionVoidsByDefault`,
+  (`deceptionVoidsFromTheStart`, `deceptionStaysVoiding`,
   `deceptionReachesBackToTheStart`).
-- Meta-consent is the agent's will having backed the kind of manipulation had it
-  known the truth. It carries a consent through manipulation of that kind
-  (`metaConsentCarriesTheGame`), needs the invariance will to meet the game's
-  form (`metaConsentNeedsTheInvarianceWill`), covers only its own kinds
-  (`manipulationOfAnotherKindVoids`), is voided by regret
-  (`regretVoidsTheGame`, `regrettedGameNeverHeld`), can be left without regret
-  and without voiding the past (`theGameCanStillBeLeft`), and never covers
-  manipulation aimed at itself (`manipulationAgainstMetaConsentVoids`).
-- Under a cascade a lapsed consent stays lapsed short of a new act of will
-  (`trueConsentAtAntitone`, `lapsedConsentStaysLapsed`).
-- Hyper-consent is the will backing the system of consent an enabled authority
-  defines. Nothing binds under an authority without it
-  (`bindingNeedsHyperConsent`); an authority's system can bind what this module
-  does not count as consent (`enforcedNeedNotBeTrueConsent`); an authority whose
-  system is this module's binds only true consent
-  (`faithfulAuthorityBindsOnlyTrueConsent`).
+- Meta-consent, the will having backed the kind of manipulation had it known the
+  truth, answers for every step, the start included
+  (`metaConsentAnswersForThePast`, `metaConsentCarriesTheGame`). It needs the
+  invariance will to meet the game's form (`metaConsentNeedsTheInvarianceWill`),
+  covers only its own kinds (`manipulationOfAnotherKindVoids`), can be left
+  going forward (`gameWithdrawalIsProspective`, `theGameCanStillBeLeft`), and
+  never covers manipulation aimed at itself
+  (`manipulationAgainstMetaConsentVoids`).
+- Hyper-consent is the will backing the system of an enabled authority, a rigid
+  system of rules or a fluid agent. Nothing binds without it
+  (`bindingNeedsHyperConsent`), and a system can bind what is not consented
+  (`enforcedNeedNotBeTrueConsent`). A system of rules enforces what was accepted
+  (`rulesEnforceWhatWasAccepted`); an agent does so when rational
+  (`rationalAgentEnforcesWhatWasAccepted`) and matches the faithful rules when
+  also all knowing and benevolent
+  (`allKnowingBenevolentRationalAgentMatchesTheRules`); benevolence alone does
+  not stop an agent departing from what was accepted
+  (`benevolenceWithoutRationalityDeparts`).
 
 ### Tyler's statements
 
@@ -342,6 +347,14 @@ module never names `axRescissionIsNeverCovered`.
   feature, but regret is not necessary for withdrawal"; "Hyper consent is the
   would you accept the system of consent as defined by the authority of the
   system enabled to enforce it" (2026-12-13).
+- "Rejecting a correction does not void the past no, it just repaints the past
+  as having had a lack of consent. Consent retrogrades"; "If agent possesses
+  knowledge at t=0 and that knowledge is refuted at t=t0 then the consent
+  provided from t=0 to t0 was uninformed consent. There was no consent
+  retroactively"; regret is "a void component, but not of consent"; an
+  authority "can be an agent, or a system of rules, a system of rules is rigid,
+  while an agent is fluid"; "even benevolency doesnt excuse irrational decision
+  making" (2026-12-13).
 
 ### Modelling choices
 
@@ -354,14 +367,16 @@ module never names `axRescissionIsNeverCovered`.
   the form on invariance, and the agent's invariance will to allow each other
   axis it falls short on.
 - Claude's readings in Section III, Tyler's to change: the cause of a false
-  basis (honest misunderstanding, manipulation of some kind, or manipulation
-  aimed at the meta-consent) is given with the history, not derived from it;
-  rejecting a correction after accepting it is prospective, not retroactive;
-  "would you accept this had you known the truth" is the agent's will toward
-  the game backing it on the will matrix, given rather than computed; regret
-  voids back to the start, while withdrawing from the game is prospective;
-  hyper-consent is the will backing the authority's system, informed and
-  standing, and an authority is its rule plus the fact that it is enabled.
+  basis is given with the history, not derived; consent at a step is judged
+  from a later step by what the mind knows then; "would you accept this had you
+  known the truth" is the will toward the game backing it, given rather than
+  computed, and it answers for steps before the manipulation was learned;
+  leaving the game is prospective; regret fits when a decision consented at the
+  time is not consented as judged later; hyper-consent is given once, at the
+  start, to the system as it then stands; an agent authority holds a rule at
+  each step, is benevolent when it enforces only consent, all knowing when it
+  enforces all consent, and rational when its rule does not change from step to
+  step. In this model all knowing plus benevolent already forces rational.
 
 ## Knowledge cascades and will
 
