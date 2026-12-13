@@ -8,83 +8,177 @@ name: pull-request-description
 # whose description is word for word the one in force when the previous head was
 # pushed fails here. A workflow runs after the push it judges, so it cannot stop
 # one; it can only fail, and it blocks the merge once it is a required check. It
-# runs on every event, not only on pushes: a job skipped on an edit reports
-# success, and a required check reads the latest report on the head, so a
-# push-only job would let any edit clear a failed push. Every event judges the
-# same push the same way, from the runs and revisions GitHub recorded, so an edit
-# can neither clear the verdict nor spoil it. Only another push can.
+# is judged on every event, not only on pushes, and each judgement is published
+# again on the head: a required check reads the latest report on the head, so a
+# verdict published only on pushes would let any later report clear a failed
+# push. Every event judges the same push the same way, from the runs and
+# revisions GitHub recorded, so an edit can neither clear the verdict nor spoil
+# it. Only another push can.
 #
 # describes-head: the description must name the head it describes, and any
 # tracked-file count it states must be the head's.
 #
-# pull_request_target, not pull_request: under pull_request the pull request's own
-# copy of this file and of its helpers would run, and a push could rewrite the
-# gate that judges it. Here both come from the base branch. Nothing from the pull
-# request is checked out or executed; the helpers read platform metadata, and the
-# description reaches them as a file, never spliced into a command.
+# Where this runs. Under `pull_request` the pull request's own copy of this file
+# and of its helpers would run, and a push could rewrite the gate that judges it.
+# This file used to run under `pull_request_target` for that reason, but GitHub
+# has refused that event on public repositories by default since December 2026,
+# and every run since ended before its first job. So it now runs under
+# `workflow_run`, which GitHub still allows: `pr-policy-notification.yml` runs
+# candidate-side on the pull request's events with no authority at all, and its
+# finishing wakes this file, which runs from the default branch. Both this file
+# and its helpers therefore still come from the default branch.
+#
+# A `workflow_run` run's own jobs sit on the default branch's latest commit, not
+# on the pull request's head. So the two verdicts are published on the head as
+# check runs, under the two names branch protection requires, and this file's
+# own job succeeds whatever they say: failing it would mark the default branch
+# red for every refused pull request.
+#
+# Nothing from the pull request is checked out or executed. The wakeup supplies a
+# head commit and nothing else this file trusts; the pull request, its head and
+# its description are read again from the API. The description reaches the
+# helpers as a file, never spliced into a command.
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+  workflow_run:
+    # The `name:` that pr-policy-notification.yml declares, not its file name.
+    workflows: [pull-request-policy-notification]
+    types: [completed]
 
 permissions:
+  actions: read
+  checks: write
   contents: read
+  pull-requests: read
+
+# One group per head. A later wakeup for the same head cancels an earlier one,
+# and both publish for that head, so the later one, which reads the description
+# as it now stands, publishes last. A cancelled run publishes nothing.
+concurrency:
+  group: pull-request-description-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
 
 jobs:
-  changed-since-last-push:
-    # A later event may cancel an earlier one: both judge the push of the head they
-    # carry, and the later carries the current head. Each job has its own group; a
-    # shared one would let either job cancel the other's verdict.
+  judge:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: pull-request-description-changed-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    permissions:
-      contents: read
-      actions: read
-      pull-requests: read
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with:
-          python-version: "3.12"
-      - name: Refuse a push whose description is word for word unchanged
+      - name: Resolve the pull request from platform metadata, never from the wakeup
+        id: resolve
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          REPOSITORY: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
+          WAKEUP_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
         run: |
-          python .github/check_pr_description_changed.py --repo "$REPOSITORY" \
-            --pr "$NUMBER" --pushed "$HEAD_SHA"
+          set -euo pipefail
+          # The open pull request whose head is the commit the wakeup names.
+          # `commits/<sha>/pulls` never returns a pull request opened from a
+          # fork, so the open pull requests are listed instead. A head that has
+          # moved on since matches nothing, which is right: the newer head has
+          # wakeups of its own.
+          if ! [[ "$WAKEUP_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "[pr-description] the wakeup names no commit; nothing to publish"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | "\(.number) \(.head.sha)"' |
+            awk -v sha="$WAKEUP_SHA" '$2 == sha && !found { print $1; found = 1 }')
+          if [ -z "$number" ]; then
+            echo "[pr-description] no open pull request has $WAKEUP_SHA as its head; nothing to publish"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$number" > "$RUNNER_TEMP/pull-request.json"
+          head_sha=$(jq -r .head.sha "$RUNNER_TEMP/pull-request.json")
+          if [ "$head_sha" != "$WAKEUP_SHA" ]; then
+            echo "[pr-description] #$number moved on to $head_sha; its own wakeup will judge it"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          jq -j '.body // ""' "$RUNNER_TEMP/pull-request.json" > "$RUNNER_TEMP/description.md"
+          {
+            echo "skip=false"
+            echo "number=$number"
+            echo "head_sha=$head_sha"
+          } >> "$GITHUB_OUTPUT"
+          echo "[pr-description] judging #$number at $head_sha"
 
-  describes-head:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: pull-request-description-head-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    permissions:
-      contents: read
-    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.resolve.outputs.skip == 'false'
         with:
+          # The default branch's own helpers: a `workflow_run` run checks out the
+          # default branch unless told otherwise, and nothing here tells it to.
           persist-credentials: false
           sparse-checkout: .github
+
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: steps.resolve.outputs.skip == 'false'
         with:
           python-version: "3.12"
-      - name: Require the description to name the head it describes
+
+      - name: Refuse a push whose description is word for word unchanged
+        id: changed
+        if: steps.resolve.outputs.skip == 'false'
         env:
-          DESCRIPTION: ${{ github.event.pull_request.body }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          NUMBER: ${{ steps.resolve.outputs.number }}
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          printf '%s' "$DESCRIPTION" > "$RUNNER_TEMP/description.md"
-          python .github/check_pr_description_head.py --repo "$REPOSITORY" \
-            --commit "$HEAD_SHA" --body "$RUNNER_TEMP/description.md"
+          set +e
+          python .github/check_pr_description_changed.py --repo "$GITHUB_REPOSITORY" \
+            --pr "$NUMBER" --pushed "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/changed.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Require the description to name the head it describes
+        id: head
+        if: steps.resolve.outputs.skip == 'false'
+        env:
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set +e
+          python .github/check_pr_description_head.py --repo "$GITHUB_REPOSITORY" \
+            --commit "$HEAD_SHA" --body "$RUNNER_TEMP/description.md" > "$RUNNER_TEMP/head.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/head.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Publish both verdicts on the head, under the names branch protection requires
+        if: ${{ !cancelled() && steps.resolve.outputs.skip == 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          NUMBER: ${{ steps.resolve.outputs.number }}
+          CHANGED: ${{ steps.changed.outputs.code }}
+          HEAD: ${{ steps.head.outputs.code }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          details="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          publish() {
+            # A helper that did not run, or did not say, is not a pass.
+            local name=$1 code=$2 report=$3 conclusion title
+            if ! [ -s "$report" ]; then
+              code=missing
+              echo "the helper did not run or reported nothing" > "$report"
+            fi
+            if [ "$code" = "0" ]; then
+              conclusion=success; title="$name passed for #$NUMBER"
+            else
+              conclusion=failure; title="$name refused #$NUMBER"
+            fi
+            jq -n --arg name "$name" --arg sha "$HEAD_SHA" --arg conclusion "$conclusion" \
+              --arg url "$details" --arg title "$title" --rawfile report "$report" \
+              '{name: $name, head_sha: $sha, status: "completed", conclusion: $conclusion,
+                details_url: $url,
+                output: {title: $title, summary: ("```\n" + $report + "\n```")}}' |
+              gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input - >/dev/null
+            echo "[pr-description] published $name: $conclusion on $HEAD_SHA"
+          }
+          publish changed-since-last-push "$CHANGED" "$RUNNER_TEMP/changed.txt"
+          publish describes-head "$HEAD" "$RUNNER_TEMP/head.txt"
