@@ -91,6 +91,17 @@ stands as judged from a later step".
     `rulesEnforceWhatWasAccepted`, `rationalAgentEnforcesWhatWasAccepted`,
     `allKnowingBenevolentRationalAgentMatchesTheRules`,
     `benevolenceWithoutRationalityDeparts`)
+  * Permission takes two dates: the step it is about and the step it is judged
+    from. Before the basis is refuted the judgment does not depend on the
+    second date. After it, under a cascade, a later judgment only takes
+    permissions away, and anything permitted in retrospect was permitted at
+    the time: permission is withdrawn retroactively, never granted
+    retroactively. A learned manipulation settles the judgment for good; an
+    honest misunderstanding does not, since a later rejection can still narrow
+    it. (`judgmentIsSettledWhileUnrefuted`, `laterJudgmentOnlyNarrowsPermission`,
+    `laterPermissionWasPermissionThen`, `honestPermissionIsExact`,
+    `manipulatedPermissionIsExact`, `manipulatedJudgmentIsSettledOnceLearned`,
+    `permissionIsWithdrawnRetroactively`)
 
 This sharpens Section I. "Rescission must be open once the basis is known
 false" is now read as the right to withdraw, which stays open throughout.
@@ -100,7 +111,7 @@ as MODELLING and his to change: "fully willful" as meeting the form on all
 three axes, and "invariance will is willful of that distinction" as the will
 meeting the form on invariance while the agent's invariance will allows each
 other axis it falls short on. In Section III the cause of a false basis,
-judging consent from a later step, the counterfactual of meta-consent, and what makes an agent authority all knowing, benevolent or
+judging consent from a later step, the counterfactual of meta-consent, permission read as consent, and what makes an agent authority all knowing, benevolent or
 rational are marked the same way.
 
 THIS MODULE DECLARES NO AXIOM. Every result is reported as `informed_consent`
@@ -899,6 +910,135 @@ theorem gameWithdrawalIsProspective (c : Course C P Q M) (p : P) {k : M} {m t n 
     exact ha.2 ⟨m, hmn, hw⟩
 
 -- ---------------------------------------------------------------------------
+-- Permission judged from two steps.
+-- ---------------------------------------------------------------------------
+
+/-- As judged from step `t`, acting on `p` at step `n` was permitted. This is
+the deontic reading of consent, with two dates as in two-dimensional temporal
+deontic logic: the step the permission is about, and the step it is judged
+from. `c.PermittedAsOf p n n` is the permission as it stood at the time.
+
+MODELLING, Claude's reading (Tyler's to change): consent is the only source of
+permission here, so acting on `p` at `n` is permitted exactly when consent held
+at `n` as judged from `t`, and forbidden otherwise. No other norm permits or
+forbids. -/
+def Course.PermittedAsOf (c : Course C P Q M) (p : P) (t n : Nat) : Prop :=
+  c.HeldAsOf p t n
+
+/-- While nothing is refuted, the basis of a step stands exactly when the mind
+was informed at that step, whatever step the judgment is made from. -/
+theorem standsWhileUnrefuted (c : Course C P Q M) (p : P) {t n : Nat}
+    (hu : ¬ c.history.LearnsBasisFalse t) :
+    c.StandsAsOf p t n ↔ c.history.InformedAt n := by
+  constructor
+  · rintro (⟨_, hi⟩ | ⟨hl, _⟩)
+    · exact hi
+    · exact absurd hl hu
+  · intro hi
+    exact Or.inl ⟨hu, hi⟩
+
+/-- Moving the judgment back to an earlier step never takes away an answer: an
+honest correction accepted at every learned step up to `t'` was accepted at
+every one up to `t`, and a meta-consent's answer does not depend on the step of
+judgment at all. -/
+theorem answersSurviveAnEarlierJudgment (c : Course C P Q M) (p : P) {t t' n : Nat}
+    (htt : t ≤ t') : ∀ k : Cause M, c.Answers p t' n k → c.Answers p t n k := by
+  intro k
+  cases k with
+  | misunderstanding =>
+    intro h
+    exact ⟨h.1, fun m hm hl => h.2 m (Nat.le_trans hm htt) hl⟩
+  | manipulation _ => exact id
+  | againstMetaConsent => exact id
+
+/-- Before the basis is refuted, the judgment is settled: any two steps of
+judgment at which nothing is yet refuted give the same permissions, for every
+step. -/
+theorem judgmentIsSettledWhileUnrefuted (c : Course C P Q M) (p : P) {t t' n : Nat}
+    (hu : ¬ c.history.LearnsBasisFalse t) (hu' : ¬ c.history.LearnsBasisFalse t') :
+    c.PermittedAsOf p t n ↔ c.PermittedAsOf p t' n := by
+  constructor
+  · rintro ⟨hw, hs, hb⟩
+    exact ⟨hw, (standsWhileUnrefuted c p hu').2 ((standsWhileUnrefuted c p hu).1 hs), hb⟩
+  · rintro ⟨hw, hs, hb⟩
+    exact ⟨hw, (standsWhileUnrefuted c p hu).2 ((standsWhileUnrefuted c p hu').1 hs), hb⟩
+
+/-- Once the basis is learned false, a later judgment can only take
+permissions away: under a cascade, whatever is permitted as judged from a later
+step was already permitted as judged from the earlier one. Retroactive
+judgment never grants a permission that an earlier judgment after the
+refutation withheld. -/
+theorem laterJudgmentOnlyNarrowsPermission {E : C → C → Prop} {K : C → Prop}
+    (c : Course C P Q M) (p : P) (hk : c.history.KnowledgeFrom E K) {t t' n : Nat}
+    (ht : c.history.LearnsBasisFalse t) (htt : t ≤ t')
+    (h : c.PermittedAsOf p t' n) : c.PermittedAsOf p t n := by
+  obtain ⟨hw, hs, hb⟩ := h
+  refine ⟨hw, ?_, hb⟩
+  rcases hs with ⟨hu, _⟩ | ⟨_, ha⟩
+  · exact absurd (learnedDefectPersists c.history hk htt ht) hu
+  · exact Or.inr ⟨ht, answersSurviveAnEarlierJudgment c p htt c.cause ha⟩
+
+/-- A permission granted in retrospect was a permission at the time: whatever
+is permitted at step `n`, judged from any step `t` at or after `n`, was
+permitted as it stood at `n`. There is no retroactive permission, only
+retroactive withdrawal of it. The proof splits on whether the basis was known
+false at `n`, so it uses Lean's classical logic. -/
+theorem laterPermissionWasPermissionThen (c : Course C P Q M) (p : P) {t n : Nat}
+    (hnt : n ≤ t) (h : c.PermittedAsOf p t n) : c.PermittedAsOf p n n := by
+  obtain ⟨hw, hs, hb⟩ := h
+  refine ⟨hw, ?_, hb⟩
+  rcases hs with ⟨_, hi⟩ | ⟨_, ha⟩
+  · exact Or.inl ⟨hi, hi⟩
+  · rcases Classical.em (c.history.LearnsBasisFalse n) with hn | hn
+    · exact Or.inr ⟨hn, answersSurviveAnEarlierJudgment c p hnt c.cause ha⟩
+    · exact Or.inl ⟨hn, hn⟩
+
+/-- After an honest misunderstanding, the permissions judged from a learned
+step are exactly these: the steps under the corrected understanding, provided
+the consent is backed, not withdrawn, and the correction was accepted at every
+learned step up to the judgment. -/
+theorem honestPermissionIsExact (c : Course C P Q M) (p : P) {t n : Nat}
+    (hc : c.cause = .misunderstanding) (ht : c.history.LearnsBasisFalse t) :
+    c.PermittedAsOf p t n ↔ ¬ c.WithdrawnBy p n ∧ c.agent.Backs p ∧
+      c.history.LearnsBasisFalse n ∧
+      ∀ m, m ≤ t → c.history.LearnsBasisFalse m → c.endorsesCorrected p m := by
+  constructor
+  · rintro ⟨hw, hs, hb⟩
+    rcases hs with ⟨hu, _⟩ | ⟨_, ha⟩
+    · exact absurd ht hu
+    · rw [hc] at ha
+      exact ⟨hw, hb, ha.1, ha.2⟩
+  · rintro ⟨hw, hb, hn, he⟩
+    exact honestConsentHoldsFromTheCorrection c p hc hb ht hn he hw
+
+/-- After a manipulation, the permissions judged from a learned step are
+exactly these: every step before the game was left, provided the consent is
+backed, not withdrawn, and the agent would have accepted the manipulation
+knowing the truth. -/
+theorem manipulatedPermissionIsExact (c : Course C P Q M) (p : P) {k : M} {t n : Nat}
+    (hc : c.cause = .manipulation k) (ht : c.history.LearnsBasisFalse t) :
+    c.PermittedAsOf p t n ↔ ¬ c.WithdrawnBy p n ∧ c.agent.Backs p ∧
+      c.WouldHaveAccepted p k ∧ ¬ ∃ m, m ≤ n ∧ c.gameWithdrawsAt (p, k) m := by
+  constructor
+  · rintro ⟨hw, hs, hb⟩
+    rcases hs with ⟨hu, _⟩ | ⟨_, ha⟩
+    · exact absurd ht hu
+    · rw [hc] at ha
+      exact ⟨hw, hb, ha.1, ha.2⟩
+  · rintro ⟨hw, hb, hm, hg⟩
+    exact metaConsentAnswersForThePast c p hc hm hb ht n hg hw
+
+/-- A manipulation, once learned, settles the judgment for good: any two steps
+of judgment after the learning give the same permissions. An honest
+misunderstanding does not settle it, because a later rejection of the
+correction can still take permissions away (`rejectedCorrectionRetrogrades`). -/
+theorem manipulatedJudgmentIsSettledOnceLearned (c : Course C P Q M) (p : P) {k : M}
+    {t t' n : Nat} (hc : c.cause = .manipulation k) (ht : c.history.LearnsBasisFalse t)
+    (ht' : c.history.LearnsBasisFalse t') :
+    c.PermittedAsOf p t n ↔ c.PermittedAsOf p t' n :=
+  (manipulatedPermissionIsExact c p hc ht).trans (manipulatedPermissionIsExact c p hc ht').symm
+
+-- ---------------------------------------------------------------------------
 -- Hyper-consent and authority.
 -- ---------------------------------------------------------------------------
 
@@ -1215,6 +1355,20 @@ theorem wantOutlastsConsentInFifthCase (p : P) (q : Q) :
       ¬ (deceivedCourse q : Course WitnessClaim P Q Unit).TrueConsentAt p 1 :=
   ⟨witnessKeepsBelievingAfterLearning, ⟨_, rfl⟩, ⟨_, rfl⟩,
     (deceptionReachesBackToTheStart p q).2 1 1 (Nat.le_refl 1)⟩
+
+/-- Permission is withdrawn retroactively, and only that way. Honest and
+accepted at step 1, acting at step 1 was permitted as judged then and is
+forbidden as judged from step 2, after the correction is rejected. Deceived,
+acting at step 0 was permitted as judged then and is forbidden as judged from
+every later step. -/
+theorem permissionIsWithdrawnRetroactively (p : P) (q : Q) :
+    (reconsideredCourse q : Course WitnessClaim P Q Unit).PermittedAsOf p 1 1 ∧
+      ¬ (reconsideredCourse q : Course WitnessClaim P Q Unit).PermittedAsOf p 2 1 ∧
+      (deceivedCourse q : Course WitnessClaim P Q Unit).PermittedAsOf p 0 0 ∧
+      ∀ t, 1 ≤ t → ¬ (deceivedCourse q : Course WitnessClaim P Q Unit).PermittedAsOf p t 0 :=
+  ⟨(rejectedCorrectionRetrogrades p q).1, (rejectedCorrectionRetrogrades p q).2.1,
+    (deceptionReachesBackToTheStart p q).1,
+    fun t ht => (deceptionReachesBackToTheStart p q).2 t 0 ht⟩
 
 end InformedConsent
 end Hyperethics

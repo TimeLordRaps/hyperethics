@@ -103,7 +103,7 @@
     "tests/test_information_conduct.py": "9404aa38118dba6828fe7a26fb571f68c9b8f3967d64949e1c054cc5b12904bf",
     "tests/test_information_conduct_comparison.py": "de1529afb96e4d0991a91b7eab0a27f5e26f2a7b726587d1cef41543a07f4376",
     "tests/test_information_opportunity.py": "0a6dc960ce2a5b7e08076397828a6f946b1e3f7168cc60a33ee3cf6f7f63aa1b",
-    "tests/test_informed_consent_proof_audit.py": "fd140cf5ff72cd63b871be26153f8272bffc335bbcbce6022bc301f925508814",
+    "tests/test_informed_consent_proof_audit.py": "b4ce34a610cdc306d10e213844b92551d9993b781ebdff36c28b6be2bd6a0ef0",
     "tests/test_innocence_exposure_countermodels.py": "0febd9952958950b29b92a7c45645644426dc1d7f650bc45c29b824ea39449d4",
     "tests/test_innocence_order_countermodels.py": "bdd26ba8b42cddf588418360ee8a403ef1ac627c8e6d16307a01cd59311514a1",
     "tests/test_interchange.py": "13c536057d174645c189a1f795842153c2d00674afbcf874e06f78d65c0cbdbf",
@@ -147,5 +147,5 @@
     "tests/test_will_proof_audit.py": "dea1bfa95d11c420de277596c81f4b58b67c9fbb0fabf3b0b081255a73b2895e",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "546c6610db644d95962edfdfc936df9b5135195af4b0a1f6a99e335c32c134f5"
+  "manifest_sha256": "8b980814ca452d0f29fb88f2ac91e45df8e36193825c3184b292690163b7b3d3"
 }

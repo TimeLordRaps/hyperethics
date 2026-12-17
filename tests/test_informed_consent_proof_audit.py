@@ -58,6 +58,15 @@ REQUIRED = {
     "benevolenceWithoutRationalityDeparts",
     "manipulationOfAnotherKindVoids",
     "wantOutlastsConsentInFifthCase",
+    "standsWhileUnrefuted",
+    "answersSurviveAnEarlierJudgment",
+    "judgmentIsSettledWhileUnrefuted",
+    "laterJudgmentOnlyNarrowsPermission",
+    "laterPermissionWasPermissionThen",
+    "honestPermissionIsExact",
+    "manipulatedPermissionIsExact",
+    "manipulatedJudgmentIsSettledOnceLearned",
+    "permissionIsWithdrawnRetroactively",
 }
 
 
@@ -141,7 +150,7 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "the system of consent as defined by the authority of the system enabled to enforce it",
     ):
         assert statement in flat
-    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "inductive Authority"):
+    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "inductive Authority", "def Course.PermittedAsOf"):
         block = " ".join(source.split(definition, 1)[0].rsplit("/--", 1)[1].split())
         assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
 
@@ -178,3 +187,11 @@ def test_consent_is_judged_from_a_later_step_and_regret_is_removed(audit):
     assert "c.HeldAsOf p n n" in source.split("def Course.TrueConsentAt", 1)[1].split("\n\n", 1)[0]
     code = audit.strip_comments(source)
     assert "regret" not in code.lower()
+
+
+def test_permission_is_the_consent_judged_from_two_steps():
+    """The deontic layer reads permission off Section III's judgment, not a
+    second notion, so its laws are laws of the consent model."""
+    source = MODULE.read_text(encoding="utf-8")
+    body = source.split("def Course.PermittedAsOf", 1)[1].split("\n\n", 1)[0]
+    assert body.strip().endswith("c.HeldAsOf p t n")

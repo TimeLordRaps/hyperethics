@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent and authority: 59 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent, authority and permission judged from two steps: 68 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 59
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 68
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -293,6 +293,18 @@ module never names `axRescissionIsNeverCovered`.
 - The right to withdraw is open at every step and ends consent from the step it
   is made (`withdrawalEndsConsent`, `withdrawalIsAlwaysOpen`). Regret is not
   modelled.
+- Permission takes two dates, the step it is about and the step it is judged
+  from. Before the basis is refuted the judgment is settled
+  (`judgmentIsSettledWhileUnrefuted`). After it, under a cascade, a later
+  judgment only takes permissions away (`laterJudgmentOnlyNarrowsPermission`),
+  and whatever is permitted in retrospect was permitted at the time
+  (`laterPermissionWasPermissionThen`, which uses Lean's classical logic):
+  permission is withdrawn retroactively and never granted retroactively
+  (`permissionIsWithdrawnRetroactively`). The permissions judged after an
+  honest misunderstanding or a manipulation are characterized exactly
+  (`honestPermissionIsExact`, `manipulatedPermissionIsExact`), and a learned
+  manipulation settles the judgment for good while an honest misunderstanding
+  does not (`manipulatedJudgmentIsSettledOnceLearned`).
 - Consent on a refuted basis was uninformed: once an honest misunderstanding is
   learned, no earlier step was consented (`uninformedStepsWereNeverConsented`).
   From the correction on, a consent whose correction is accepted holds, so as it
@@ -372,7 +384,9 @@ module never names `axRescissionIsNeverCovered`.
   from a later step by what the mind knows then; "would you accept this had you
   known the truth" is the will toward the game backing it, given rather than
   computed, and it answers for steps before the manipulation was learned;
-  leaving the game is prospective; hyper-consent is given once, at the
+  leaving the game is prospective; consent is the only source of permission, so
+  acting on a provision at a step is permitted exactly when consent held there
+  as judged from the later step; hyper-consent is given once, at the
   start, to the system as it then stands; an agent authority holds a rule at
   each step, is benevolent when it enforces only consent, all knowing when it
   enforces all consent, and rational when its rule does not change from step to
