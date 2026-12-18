@@ -2,7 +2,8 @@
 
 `lean4/Hyperethics/ArtificialConduct.lean` (added 2026-12-18) states one law of
 prohibited behavior states for every entity type and proves it binds every
-artificial entity: whatever people construct, directly or downstream. These
+artificial entity: whatever people intervened to create, other than people,
+directly or downstream. These
 tests pin what the kernel cannot: that the audit inventories every result, that
 artificiality rests on provenance alone, that the law is a parameter, and that
 Claude's readings are marked as his to change.
@@ -19,7 +20,10 @@ MODULE = ROOT / "lean4/Hyperethics/ArtificialConduct.lean"
 PREFIX = "Hyperethics.ArtificialConduct."
 REQUIRED = {
     "chainTrans",
-    "constructedIsArtificial",
+    "humanMadeIsArtificial",
+    "humansAreNeverArtificial",
+    "everyArtificialEntityHasAHumanOrigin",
+    "humanClauseIsNeeded",
     "artificialityIsInherited",
     "everyDescendantIsArtificial",
     "assemblyFromAnArtificialPartIsArtificial",
@@ -90,16 +94,20 @@ def test_tylers_statement_is_quoted_and_readings_are_marked_as_claudes():
     assert ("a deontological representation of prohibited behavior states for any and every entity type, "
             "those entities / agents that are artificial in nature, man constructed, either directly or downstream") in flat
     header = flat.split("import Hyperethics.InformedConsent", 1)[0]
+    assert ("anything humans intervened to create other than other humans is by definition "
+            "artificial creation") in flat
     assert "MODELLING" in header and "Claude's reading" in header and "Tyler's to change" in header
 
 
 def test_artificiality_rests_on_provenance_alone_and_the_law_is_a_parameter():
-    """Artificiality reads only who is human and who constructs whom, so no
+    """Artificiality is his definition: not human, and made with human
+    intervention, directly or downstream. It reads only who is human and who
+    intervened to create whom, so no
     change of type, state or will can shed it; the law is a structure field,
     not a definition that settles which states are prohibited."""
     source = MODULE.read_text(encoding="utf-8")
     body = source.split("def Provenance.Artificial", 1)[1].split("\n\n", 1)[0]
-    assert "∃ h, p.human h ∧ Chain p.constructs h y" in body
+    assert "¬ p.human y ∧ ∃ h, p.human h ∧ Chain p.intervenes h y" in body
     assert "typeAt" not in body and "stateAt" not in body
     law = source.split("structure Law", 1)[1].split("\n\n", 1)[0]
     assert "prohibited : T → S → Prop" in law

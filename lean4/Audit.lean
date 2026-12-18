@@ -357,8 +357,8 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.chainTrans"
 #print axioms Hyperethics.ArtificialConduct.chainTrans
 #eval IO.println "HE_AXIOMS_END"
-#eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.constructedIsArtificial"
-#print axioms Hyperethics.ArtificialConduct.constructedIsArtificial
+#eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.humanMadeIsArtificial"
+#print axioms Hyperethics.ArtificialConduct.humanMadeIsArtificial
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.artificialityIsInherited"
 #print axioms Hyperethics.ArtificialConduct.artificialityIsInherited
@@ -389,6 +389,15 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.replicaIsBoundAndNeverConsented"
 #print axioms Hyperethics.ArtificialConduct.replicaIsBoundAndNeverConsented
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.humansAreNeverArtificial"
+#print axioms Hyperethics.ArtificialConduct.humansAreNeverArtificial
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.everyArtificialEntityHasAHumanOrigin"
+#print axioms Hyperethics.ArtificialConduct.everyArtificialEntityHasAHumanOrigin
+#eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:artificial_conduct:Hyperethics.ArtificialConduct.humanClauseIsNeeded"
+#print axioms Hyperethics.ArtificialConduct.humanClauseIsNeeded
 #eval IO.println "HE_AXIOMS_END"
 #eval IO.println "HE_AXIOMS_BEGIN:informed_consent:Hyperethics.InformedConsent.bindingNeedsHyperConsent"
 #print axioms Hyperethics.InformedConsent.bindingNeedsHyperConsent
