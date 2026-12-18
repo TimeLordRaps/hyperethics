@@ -36,15 +36,15 @@ REQUIRED = {
     "honestConsentHoldsFromTheCorrection",
     "uninformedStepsWereNeverConsented",
     "deceptionStaysVoiding",
-    "metaConsentAnswersForThePast",
-    "metaConsentNeedsTheInvarianceWill",
+    "acceptanceAnswersForThePast",
+    "acceptanceNeedsTheInvarianceWill",
     "gameWithdrawalIsProspective",
-    "manipulationAgainstMetaConsentVoids",
+    "manipulationAgainstAcceptanceVoids",
     "repaintingIsPermanent",
     "rulesEnforceWhatWasAccepted",
     "debasementWithContinuity",
     "deceptionReachesBackToTheStart",
-    "metaConsentCarriesTheGame",
+    "acceptanceCarriesTheGame",
     "theGameCanStillBeLeft",
     "rejectionRetrogrades",
     "deceptionVoidsFromTheStart",
@@ -67,6 +67,23 @@ REQUIRED = {
     "manipulatedPermissionIsExact",
     "manipulatedJudgmentIsSettledOnceLearned",
     "permissionIsWithdrawnRetroactively",
+    "consentNeedsAPresentHolder",
+    "aSetWillHoldsNoConsent",
+    "reportsChangeNoConsent",
+    "withoutConsentTheActIsBarred",
+    "mustDoIgnoresConsent",
+    "withoutAnUndertakingNothingIsOwed",
+    "releaseEndsTheUndertaking",
+    "disrespectIsACrossing",
+    "honestCrossingIsNotDisrespect",
+    "membershipIsTheDefault",
+    "withdrawnAgentsAreOutsideTheSystem",
+    "noAgentConsentsToItsOwnCreation",
+    "creationReachingTheCreatedIsForbidden",
+    "actsOnASetWillCrossIt",
+    "futurePeopleJudgeWhenReached",
+    "reachingEveryoneNeedsEveryone",
+    "reachRuleIsNeeded",
 }
 
 
@@ -148,9 +165,13 @@ def test_tylers_statements_are_quoted_and_readings_are_marked_as_claudes():
         "a system of rules is rigid, while an agent is fluid",
         "even benevolency doesnt excuse irrational decision making",
         "the system of consent as defined by the authority of the system enabled to enforce it",
+        "Consent can not given, it can be communicated between two agents on behalf of another agent",
+        "Lack of Consent obligates In-action, but presence of consent does not obligate action or in action",
+        "meta-consent withdraw removes someone from the system, to the systems view they dont exist",
+        "Its an all or nothing",
     ):
         assert statement in flat
-    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "inductive Authority", "def Course.PermittedAsOf"):
+    for definition in ("def FullyWillful", "def PartiallyWillfulAllowed", "inductive Cause", "structure Course", "inductive Authority", "def Course.PermittedAsOf", "structure ConsentWorld"):
         block = " ".join(source.split(definition, 1)[0].rsplit("/--", 1)[1].split())
         assert "MODELLING" in block and "Claude's reading" in block and "Tyler's to change" in block
 
@@ -195,3 +216,21 @@ def test_permission_is_the_consent_judged_from_two_steps():
     source = MODULE.read_text(encoding="utf-8")
     body = source.split("def Course.PermittedAsOf", 1)[1].split("\n\n", 1)[0]
     assert body.strip().endswith("c.HeldAsOf p t n")
+
+
+def test_consent_object_is_the_holders_own_and_the_reach_rule_is_a_premise(audit):
+    """Consent counts only for a present holder whose will is its own; an act is
+    permitted only when everyone it reaches consents; meta-consent is membership,
+    all or nothing. The reach rule is a field the bars take as a hypothesis, so no
+    axiom states which acts reach whom."""
+    source = MODULE.read_text(encoding="utf-8")
+    holds = source.split("def ConsentWorld.Holds", 1)[1].split("\n\n", 1)[0]
+    assert "w.present h n ∧ w.writer h n = h" in holds
+    consents = source.split("def ConsentWorld.Consents", 1)[1].split("\n\n", 1)[0]
+    assert "w.Holds h n ∧ w.allows h g a n" in consents
+    permitted = source.split("def ConsentWorld.Permitted", 1)[1].split("\n\n", 1)[0]
+    assert "∀ h m, w.reaches g a n h m → w.Consents h g a m" in permitted
+    member = source.split("def ConsentWorld.Member", 1)[1].split("\n\n", 1)[0]
+    assert "w.present h n ∧ ¬ w.withdrawn h n" in member
+    code = audit.strip_comments(source)
+    assert "artificial" not in code.lower()

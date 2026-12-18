@@ -52,7 +52,7 @@ USER-DECLARED points (2026-12-13, quoted in full where they are modelled):
 continuity through an honest misunderstanding; deception withdrawing consent
 "from the beginning of the thing being consented to"; consent on a refuted
 basis being "uninformed consent", so "There was no consent retroactively";
-rejecting a correction repainting the past ("Consent retrogrades"); meta-consent
+rejecting a correction repainting the past ("Consent retrogrades"); counterfactual acceptance
 as "would you accept to this had you known the truth of consent ahead of time";
 and hyper-consent to "the
 system of consent as defined by the authority of the system enabled to enforce
@@ -75,13 +75,13 @@ stands as judged from a later step".
     consent back to its start once learned, and stays voiding.
     (`deceptionVoidsFromTheStart`, `deceptionStaysVoiding`,
     `deceptionReachesBackToTheStart`)
-  * Meta-consent, the will having backed the kind of manipulation had it known
+  * Counterfactual acceptance, the will having backed the kind of manipulation had it known
     the truth, answers for every step, the start included. It needs the
     invariance will to meet the game's form, covers only its own kinds, can be
     left going forward, and never covers manipulation aimed at itself.
-    (`metaConsentAnswersForThePast`, `metaConsentNeedsTheInvarianceWill`,
+    (`acceptanceAnswersForThePast`, `acceptanceNeedsTheInvarianceWill`,
     `manipulationOfAnotherKindVoids`, `theGameCanStillBeLeft`,
-    `manipulationAgainstMetaConsentVoids`)
+    `manipulationAgainstAcceptanceVoids`)
   * Hyper-consent is the will backing the system of an enabled authority.
     Nothing binds without it, and a system can bind what is not consented. A
     system of rules enforces what was accepted; an agent does so when
@@ -103,6 +103,37 @@ stands as judged from a later step".
     `manipulatedPermissionIsExact`, `manipulatedJudgmentIsSettledOnceLearned`,
     `permissionIsWithdrawnRetroactively`)
 
+Section IV models the consent object, obligation, membership and the creation
+of agents, on USER-DECLARED points of 2026-12-17 and 2026-12-18 quoted at
+`ConsentWorld`. Dec 13's meta-consent is renamed counterfactual acceptance, and
+meta-consent now means being in the system.
+
+  * A consent counts only for a holder that exists and whose will is its own.
+    A will another agent sets holds none, for any kind of agent, and a report
+    of someone's consent changes nothing about it.
+    (`consentNeedsAPresentHolder`, `aSetWillHoldsNoConsent`,
+    `reportsChangeNoConsent`)
+  * Lack of consent bars the act; consent never makes an act owed. Only an
+    undertaking does, and the holder's consent to inaction releases it.
+    (`withoutConsentTheActIsBarred`, `mustDoIgnoresConsent`,
+    `withoutAnUndertakingNothingIsOwed`, `releaseEndsTheUndertaking`)
+  * The holder judges a crossing; disrespect is a crossing by a will set
+    against the consent, so an honest misunderstanding is none.
+    (`disrespectIsACrossing`, `honestCrossingIsNotDisrespect`)
+  * Meta-consent is membership: the default for whoever exists, and all or
+    nothing once withdrawn. (`membershipIsTheDefault`,
+    `withdrawnAgentsAreOutsideTheSystem`)
+  * No agent consents to its own creation, so a creation judged by the
+    created at once is barred for every agent alike; every act reaching an
+    agent whose will another sets crosses it; people absent when an act is
+    done judge it when it reaches them. (`noAgentConsentsToItsOwnCreation`,
+    `creationReachingTheCreatedIsForbidden`, `actsOnASetWillCrossIt`,
+    `futurePeopleJudgeWhenReached`)
+  * An act reaching everyone who ever exists is barred once one of them never
+    consents, and that bar needs its premise about which acts reach whom: two
+    worlds alike in everything else disagree on it.
+    (`reachingEveryoneNeedsEveryone`, `reachRuleIsNeeded`)
+
 This sharpens Section I. "Rescission must be open once the basis is known
 false" is now read as the right to withdraw, which stays open throughout.
 
@@ -111,8 +142,10 @@ as MODELLING and his to change: "fully willful" as meeting the form on all
 three axes, and "invariance will is willful of that distinction" as the will
 meeting the form on invariance while the agent's invariance will allows each
 other axis it falls short on. In Section III the cause of a false basis,
-judging consent from a later step, the counterfactual of meta-consent, permission read as consent, and what makes an agent authority all knowing, benevolent or
-rational are marked the same way.
+judging consent from a later step, counterfactual acceptance, permission read as consent, and what makes an agent authority all knowing, benevolent or
+rational are marked the same way, and so in Section IV are the holder's will
+being its own, which acts reach whom, undertakings and releases, and what sets a
+will against a consent.
 
 THIS MODULE DECLARES NO AXIOM. Every result is reported as `informed_consent`
 in `Audit.lean`, and `audit.py` requires each to rest on Lean's own logical
@@ -670,7 +703,7 @@ theorem standingAgentBacks (q : Q) (p : P) : (standingAgent q : Agent P Q).Backs
   ⟨_, rfl, _, rfl, Or.inl ((fullyWillfulIsTheSamePoint _ _).2 rfl)⟩
 
 -- ===========================================================================
--- Section III: CONSENT THROUGH A DEBASEMENT, DECEPTION, META-CONSENT
+-- Section III: CONSENT THROUGH A DEBASEMENT, DECEPTION, COUNTERFACTUAL ACCEPTANCE
 -- ===========================================================================
 
 /-- How the basis came to be false.
@@ -682,18 +715,18 @@ a happenstance of misunderstanding and the true understanding is still
 available for consent"; asked whether to "allow continuity through the
 debasement", he chose continuity. And: "Deception / manipulation still seems
 like a reason to revoke, but idk some people are into manipulation", answered
-with meta-consent.
+with counterfactual acceptance.
 
 MODELLING, Claude's reading (Tyler's to change): the cause is given with the
 history, not derived from it. `misunderstanding` is a false basis nobody
 caused; `manipulation k` is a false basis the other party caused, by a
-manipulation of kind `k`; `againstMetaConsent` is manipulation aimed at the
-meta-consent itself. What counts as "caused by the other party" is fixed by
+manipulation of kind `k`; `againstAcceptance` is manipulation aimed at the
+counterfactual acceptance itself. What counts as "caused by the other party" is fixed by
 which constructor a history carries, not by anything the mind knows. -/
 inductive Cause (M : Type) where
   | misunderstanding
   | manipulation (kind : M)
-  | againstMetaConsent
+  | againstAcceptance
 
 /-- A consent followed through time: the history of what the mind knows, how
 the basis came to be false, the consenting agent, and the agent's stance after
@@ -708,15 +741,17 @@ the debasement.
     So it is indexed by step, and a rejection at any learned step up to the
     step of judgment repaints every step as unconsented.
   * `withdrawsAt p n`: the agent withdraws its consent to `p` at step `n`.
-  * `game`, `gameWithdrawsAt`: the meta-consent. USER-DECLARED: "meta-consent
+  * `game`, `gameWithdrawsAt`: the counterfactual acceptance. USER-DECLARED: "meta-consent
     is structurally would you accept to this had you known the truth of consent
-    ahead of time". The game is the provision `p` played with manipulation of
+    ahead of time". Renamed counterfactual acceptance on 2026-12-18, once
+    meta-consent came to mean taking part in the system (Section IV); the test
+    itself is unchanged. The game is the provision `p` played with manipulation of
     kind `k`, the pair `(p, k)`. MODELLING, Claude's reading (Tyler's to
     change): "would you accept this had you known the truth" is the agent's
     will toward the game backing it on the will matrix (`Agent.Backs`), the
     will that would have consented knowing the truth; Lean has no
     counterfactual worlds here, so the answer is given, not computed. A
-    meta-consent that answers for a manipulation answers for every step before
+    counterfactual acceptance that answers for a manipulation answers for every step before
     it was learned too, since those steps were consented knowing the game.
     Withdrawing from the game is prospective.
 
@@ -746,12 +781,12 @@ def Course.WouldHaveAccepted (c : Course C P Q M) (p : P) (k : M) : Prop :=
 step, by cause. An honest misunderstanding: step `n` was under the corrected
 understanding, and the correction was accepted at every learned step up to `t`.
 A manipulation: the agent would have accepted it knowing the truth, and had not
-left the game by `n`. A manipulation aimed at the meta-consent: nothing. -/
+left the game by `n`. A manipulation aimed at the counterfactual acceptance: nothing. -/
 def Course.Answers (c : Course C P Q M) (p : P) (t n : Nat) : Cause M → Prop
   | .misunderstanding => c.history.LearnsBasisFalse n ∧
       ∀ m, m ≤ t → c.history.LearnsBasisFalse m → c.endorsesCorrected p m
   | .manipulation k => c.WouldHaveAccepted p k ∧ ¬ ∃ m, m ≤ n ∧ c.gameWithdrawsAt (p, k) m
-  | .againstMetaConsent => False
+  | .againstAcceptance => False
 
 /-- The basis of step `n` stands, judged from step `t`. USER-DECLARED: "If agent
 possesses knowledge at t=0 and that knowledge is refuted at t=t0 then the
@@ -781,13 +816,13 @@ theorem withdrawalEndsConsent (c : Course C P Q M) (p : P) {m n : Nat} (t : Nat)
   fun h => h.1 ⟨m, hmn, hw⟩
 
 /-- The right to withdraw is open at every step of every course: no cause, no
-acceptance of a correction and no meta-consent closes it. -/
+acceptance of a correction and no counterfactual acceptance closes it. -/
 theorem withdrawalIsAlwaysOpen (c : Course C P Q M) (p : P) (t n : Nat) :
     ¬ ({ c with withdrawsAt := fun q m => q = p ∧ m = n } : Course C P Q M).HeldAsOf p t n :=
   withdrawalEndsConsent _ p (m := n) t ⟨rfl, rfl⟩ (Nat.le_refl n)
 
 /-- While nothing is refuted, the cause, the acceptance of a correction and the
-meta-consent are idle: an informed step is consented exactly when it is backed
+counterfactual acceptance are idle: an informed step is consented exactly when it is backed
 and not withdrawn. -/
 theorem causeIsIdleWhileUnrefuted (c : Course C P Q M) (p : P) {t n : Nat}
     (hu : ¬ c.history.LearnsBasisFalse t) (hi : c.history.InformedAt n) :
@@ -865,10 +900,10 @@ theorem deceptionStaysVoiding {E : C → C → Prop} {K : C → Prop} (c : Cours
     (hs : c.history.LearnsBasisFalse s) (hst : s ≤ t) (n : Nat) : ¬ c.HeldAsOf p t n :=
   deceptionVoidsFromTheStart c p hc hno (learnedDefectPersists c.history hk hst hs) n
 
-/-- Manipulation aimed at the meta-consent voids consent once learned, whatever
-the meta-consent says. -/
-theorem manipulationAgainstMetaConsentVoids (c : Course C P Q M) (p : P) {t : Nat}
-    (hc : c.cause = .againstMetaConsent) (ht : c.history.LearnsBasisFalse t) (n : Nat) :
+/-- Manipulation aimed at the counterfactual acceptance voids consent once learned, whatever
+the counterfactual acceptance says. -/
+theorem manipulationAgainstAcceptanceVoids (c : Course C P Q M) (p : P) {t : Nat}
+    (hc : c.cause = .againstAcceptance) (ht : c.history.LearnsBasisFalse t) (n : Nat) :
     ¬ c.HeldAsOf p t n := by
   rintro ⟨_, hs, _⟩
   rcases hs with ⟨hu, _⟩ | ⟨_, ha⟩
@@ -876,10 +911,10 @@ theorem manipulationAgainstMetaConsentVoids (c : Course C P Q M) (p : P) {t : Na
   · rw [hc] at ha
     exact ha
 
-/-- A meta-consent answers for the past: a manipulation the agent would have
+/-- A counterfactual acceptance answers for the past: a manipulation the agent would have
 accepted knowing the truth leaves a backed consent consented at every step
 before the game was left, judged from after the manipulation is learned. -/
-theorem metaConsentAnswersForThePast (c : Course C P Q M) (p : P) {k : M} {t : Nat}
+theorem acceptanceAnswersForThePast (c : Course C P Q M) (p : P) {k : M} {t : Nat}
     (hc : c.cause = .manipulation k) (hm : c.WouldHaveAccepted p k) (hb : c.agent.Backs p)
     (ht : c.history.LearnsBasisFalse t) (n : Nat)
     (hg : ¬ ∃ m, m ≤ n ∧ c.gameWithdrawsAt (p, k) m) (hw : ¬ c.WithdrawnBy p n) :
@@ -888,10 +923,10 @@ theorem metaConsentAnswersForThePast (c : Course C P Q M) (p : P) {k : M} {t : N
   rw [hc]
   exact ⟨hm, hg⟩
 
-/-- A meta-consent that would have accepted anything has an invariance will
+/-- A counterfactual acceptance that would have accepted anything has an invariance will
 that meets the form of the game: the invariance will endorses the arrangement
 itself. -/
-theorem metaConsentNeedsTheInvarianceWill (c : Course C P Q M) (p : P) {k : M}
+theorem acceptanceNeedsTheInvarianceWill (c : Course C P Q M) (p : P) {k : M}
     (hm : c.WouldHaveAccepted p k) :
     ∃ f w, c.game.gives (p, k) f ∧ c.game.wills (p, k) w ∧ WillfulOn .invariance w f := by
   obtain ⟨f, hf, w, hw, hfull | ⟨hinv, _⟩⟩ := hm
@@ -939,7 +974,7 @@ theorem standsWhileUnrefuted (c : Course C P Q M) (p : P) {t n : Nat}
 
 /-- Moving the judgment back to an earlier step never takes away an answer: an
 honest correction accepted at every learned step up to `t'` was accepted at
-every one up to `t`, and a meta-consent's answer does not depend on the step of
+every one up to `t`, and a counterfactual acceptance's answer does not depend on the step of
 judgment at all. -/
 theorem answersSurviveAnEarlierJudgment (c : Course C P Q M) (p : P) {t t' n : Nat}
     (htt : t ≤ t') : ∀ k : Cause M, c.Answers p t' n k → c.Answers p t n k := by
@@ -949,7 +984,7 @@ theorem answersSurviveAnEarlierJudgment (c : Course C P Q M) (p : P) {t t' n : N
     intro h
     exact ⟨h.1, fun m hm hl => h.2 m (Nat.le_trans hm htt) hl⟩
   | manipulation _ => exact id
-  | againstMetaConsent => exact id
+  | againstAcceptance => exact id
 
 /-- Before the basis is refuted, the judgment is settled: any two steps of
 judgment at which nothing is yet refuted give the same permissions, for every
@@ -1026,7 +1061,7 @@ theorem manipulatedPermissionIsExact (c : Course C P Q M) (p : P) {k : M} {t n :
     · rw [hc] at ha
       exact ⟨hw, hb, ha.1, ha.2⟩
   · rintro ⟨hw, hb, hm, hg⟩
-    exact metaConsentAnswersForThePast c p hc hm hb ht n hg hw
+    exact acceptanceAnswersForThePast c p hc hm hb ht n hg hw
 
 /-- A manipulation, once learned, settles the judgment for good: any two steps
 of judgment after the learning give the same permissions. An honest
@@ -1195,7 +1230,7 @@ def reconsideredCourse (q : Q) : Course WitnessClaim P Q Unit :=
   { honestCourse q with endorsesCorrected := fun _ n => n ≤ 1 }
 
 /-- The same consent, with the false basis caused by the other party and no
-meta-consent. -/
+counterfactual acceptance. -/
 def deceivedCourse (q : Q) : Course WitnessClaim P Q Unit :=
   { honestCourse q with cause := .manipulation () }
 
@@ -1204,7 +1239,7 @@ truth. -/
 def gameCourse (q : Q) : Course WitnessClaim P Q Unit :=
   { deceivedCourse q with game := standingAgent q }
 
-/-- A meta-consent that would have accepted manipulation of kind `true` only,
+/-- A counterfactual acceptance that would have accepted manipulation of kind `true` only,
 and a manipulation of kind `false`. -/
 def scopedCourse (q : Q) : Course WitnessClaim P Q Bool where
   history := witnessHistory
@@ -1263,7 +1298,7 @@ theorem rejectedCorrectionRetrogrades (p : P) (q : Q) :
     rejectionRetrogrades _ p rfl (witnessLearnsAfter 1) (Nat.le_refl 2) hne
       (witnessLearnsAfter 1) 2⟩
 
-/-- The same consent under a deception with no meta-consent: it held at its
+/-- The same consent under a deception with no counterfactual acceptance: it held at its
 start as judged then, and judged from step 1 on it never held, the start
 included. -/
 theorem deceptionReachesBackToTheStart (p : P) (q : Q) :
@@ -1276,7 +1311,7 @@ theorem deceptionReachesBackToTheStart (p : P) (q : Q) :
 
 /-- The same deception, of a kind the agent would have accepted knowing the
 truth: every step up to the step of judgment is consented, the start included. -/
-theorem metaConsentCarriesTheGame (p : P) (q : Q) :
+theorem acceptanceCarriesTheGame (p : P) (q : Q) :
     ∀ t n, n ≤ t → (gameCourse q : Course WitnessClaim P Q Unit).HeldAsOf p t n := by
   intro t n hnt
   cases t with
@@ -1286,7 +1321,7 @@ theorem metaConsentCarriesTheGame (p : P) (q : Q) :
     exact ⟨fun ⟨_, _, hw⟩ => hw, Or.inl ⟨witnessInformedAtConsent, witnessInformedAtConsent⟩,
       standingAgentBacks q p⟩
   | succ t =>
-    exact metaConsentAnswersForThePast (gameCourse q) p (k := ()) rfl
+    exact acceptanceAnswersForThePast (gameCourse q) p (k := ()) rfl
       (standingAgentBacks q (p, ())) (standingAgentBacks q p) (witnessLearnsAfter t) n
       (fun ⟨_, _, hw⟩ => hw) (fun ⟨_, _, hw⟩ => hw)
 
@@ -1297,16 +1332,16 @@ theorem theGameCanStillBeLeft (p : P) (q : Q) :
       { gameCourse q with gameWithdrawsAt := fun _ m => m = 2 }
     c.HeldAsOf p 2 0 ∧ c.HeldAsOf p 2 1 ∧ ¬ c.HeldAsOf p 2 2 := by
   intro c
-  refine ⟨metaConsentAnswersForThePast c p (k := ()) rfl (standingAgentBacks q (p, ()))
+  refine ⟨acceptanceAnswersForThePast c p (k := ()) rfl (standingAgentBacks q (p, ()))
       (standingAgentBacks q p) (witnessLearnsAfter 1) 0
       (fun ⟨m, hm, hw⟩ => absurd (hw ▸ hm : 2 ≤ 0) (by decide)) (fun ⟨_, _, hw⟩ => hw),
-    metaConsentAnswersForThePast c p (k := ()) rfl (standingAgentBacks q (p, ()))
+    acceptanceAnswersForThePast c p (k := ()) rfl (standingAgentBacks q (p, ()))
       (standingAgentBacks q p) (witnessLearnsAfter 1) 1
       (fun ⟨m, hm, hw⟩ => absurd (hw ▸ hm : 2 ≤ 1) (by decide)) (fun ⟨_, _, hw⟩ => hw),
     gameWithdrawalIsProspective c p (k := ()) rfl (m := 2) rfl (Nat.le_refl 2)
       (witnessLearnsAfter 1)⟩
 
-/-- A meta-consent covers only its scope: it would have accepted manipulation of
+/-- A counterfactual acceptance covers only its scope: it would have accepted manipulation of
 kind `true`, yet a manipulation of kind `false` voids the consent, judged from
 step 1. -/
 theorem manipulationOfAnotherKindVoids (p : P) (q : Q) :
@@ -1348,7 +1383,7 @@ theorem benevolenceWithoutRationalityDeparts (p : P) (q : Q) :
 
 /-- Knowing the basis is false, believing it anyway, still wanting the
 provision and still giving the standing form after a deception with no
-meta-consent: the want and the form survive, true consent does not. -/
+counterfactual acceptance: the want and the form survive, true consent does not. -/
 theorem wantOutlastsConsentInFifthCase (p : P) (q : Q) :
     KnowsFalseBelievesAnyway witnessSpace (witnessMind 1) .basis ∧
       (standingAgent q : Agent P Q).Wants p ∧ (standingAgent q : Agent P Q).Gives p ∧
@@ -1369,6 +1404,259 @@ theorem permissionIsWithdrawnRetroactively (p : P) (q : Q) :
   ⟨(rejectedCorrectionRetrogrades p q).1, (rejectedCorrectionRetrogrades p q).2.1,
     (deceptionReachesBackToTheStart p q).1,
     fun t ht => (deceptionReachesBackToTheStart p q).2 t 0 ht⟩
+
+-- ===========================================================================
+-- Section IV: THE CONSENT OBJECT, OBLIGATION, MEMBERSHIP, SUPERINTELLIGENCE
+-- ===========================================================================
+
+/-- A world of agents `A` and acts `Act`, step by step, as the system sees it.
+
+USER-DECLARED (Tyler Roost, 2026-12-17 and 2026-12-18), quoted where modelled:
+  * "Consent permits a specific agent to perform specific actions or be unable
+    to rightfully (justifiably) perform said actions to the holder of the
+    consent": `allows h g a n`, the holder `h`'s yes at step `n` to `g` doing
+    `a`. With no yes, the answer is no.
+  * "Consent can not given, it can be communicated between two agents on
+    behalf of another agent, but that other agents consent object is not
+    changed at all by this communication": `reports r g h a n`, `r` telling
+    `g` that `h` allows `a`, which nothing about consent reads.
+  * "Lack of Consent obligates In-action, but presence of consent does not
+    obligate action or in action": an act is barred unless everyone it reaches
+    consents, and consent never makes an act owed.
+  * "meta-consent withdraw removes someone from the system, to the systems
+    view they dont exist, their consent does not exist, if they exist they are
+    in the system. Its an all or nothing": `withdrawn`, read by `Member`.
+  * A superintelligence "cant consent to coming into being, having its entity
+    self-imprintable, or actions against it": `writer h n`, whose will fixes
+    `h`'s consent at step `n`, and `present`.
+
+MODELLING, Claude's reading (Tyler's to change):
+  * A consent counts only when its holder exists and its will is its own,
+    `writer h n = h`. This is "the holder alone changes it", and it is what
+    makes a will others can set hold no consent, for any agent, not only an
+    artificial one.
+  * `reaches g a n h m`: `g` doing `a` at step `n` reaches `h` at step `m`,
+    and is judged by `h` then. Which acts reach whom is not derived here. It is
+    the scope premise every bar below takes as a hypothesis, never an axiom.
+  * `committed g h a n`: `g` undertook to `h` to do `a` at `n`. `releases h g a
+    n`: `h`'s yes to `g` not doing it. Consent to inaction is a release, and
+    only an undertaking makes an act owed.
+  * `defies g h n`: `g` acts knowing `h` has not consented. `misleads g h n`:
+    `g` chooses to mislead `h` with knowledge `h` lacks. Either sets `g`'s will
+    against the consent; an honest crossing does neither.
+  * The holder judges whether an act crossed its consent (`Crosses`); the
+    system judges disrespect (`Disrespects`) and acts only between members
+    (`Enforced`). -/
+structure ConsentWorld (A Act : Type) where
+  present : A → Nat → Prop
+  withdrawn : A → Nat → Prop
+  writer : A → Nat → A
+  allows : A → A → Act → Nat → Prop
+  releases : A → A → Act → Nat → Prop
+  committed : A → A → Act → Nat → Prop
+  does : A → Act → Nat → Prop
+  reaches : A → Act → Nat → A → Nat → Prop
+  defies : A → A → Nat → Prop
+  misleads : A → A → Nat → Prop
+  reports : A → A → A → Act → Nat → Prop
+
+variable {A Act : Type}
+
+/-- `h` holds a consent at step `n`: it exists and its will is its own. -/
+def ConsentWorld.Holds (w : ConsentWorld A Act) (h : A) (n : Nat) : Prop :=
+  w.present h n ∧ w.writer h n = h
+
+/-- `h` consents at step `n` to `g` doing `a`. -/
+def ConsentWorld.Consents (w : ConsentWorld A Act) (h g : A) (a : Act) (n : Nat) :
+    Prop :=
+  w.Holds h n ∧ w.allows h g a n
+
+/-- `g` may do `a` at step `n`: everyone it reaches consents when it reaches
+them. -/
+def ConsentWorld.Permitted (w : ConsentWorld A Act) (g : A) (a : Act) (n : Nat) :
+    Prop :=
+  ∀ h m, w.reaches g a n h m → w.Consents h g a m
+
+/-- `g` must not do `a` at step `n`. -/
+def ConsentWorld.Forbidden (w : ConsentWorld A Act) (g : A) (a : Act) (n : Nat) :
+    Prop :=
+  ¬ w.Permitted g a n
+
+/-- `g` owes doing `a` at step `n`: it undertook to someone to do it and that
+holder has not released it. -/
+def ConsentWorld.MustDo (w : ConsentWorld A Act) (g : A) (a : Act) (n : Nat) : Prop :=
+  ∃ h, w.committed g h a n ∧ ¬ (w.Holds h n ∧ w.releases h g a n)
+
+/-- The holder's judgment: `g` did `a` at `n`, it reached `h` at `m`, and `h`
+had not consented. -/
+def ConsentWorld.Crosses (w : ConsentWorld A Act) (g h : A) (a : Act) (n m : Nat) :
+    Prop :=
+  w.does g a n ∧ w.reaches g a n h m ∧ ¬ w.Consents h g a m
+
+/-- The system's judgment: a crossing made by a will set against the consent. -/
+def ConsentWorld.Disrespects (w : ConsentWorld A Act) (g h : A) (a : Act)
+    (n m : Nat) : Prop :=
+  w.Crosses g h a n m ∧ (w.defies g h n ∨ w.misleads g h n)
+
+/-- Meta-consent: being in the system, which is existing and not having
+withdrawn. -/
+def ConsentWorld.Member (w : ConsentWorld A Act) (h : A) (n : Nat) : Prop :=
+  w.present h n ∧ ¬ w.withdrawn h n
+
+/-- What the system acts on: disrespect between members. -/
+def ConsentWorld.Enforced (w : ConsentWorld A Act) (g h : A) (a : Act) (n m : Nat) :
+    Prop :=
+  w.Disrespects g h a n m ∧ w.Member g n ∧ w.Member h m
+
+/-- `g` brings `h` into being by doing `a` at step `n`. -/
+def ConsentWorld.Creates (w : ConsentWorld A Act) (g : A) (a : Act) (h : A)
+    (n : Nat) : Prop :=
+  w.does g a n ∧ ¬ w.present h n ∧ w.present h (n + 1)
+
+/-- No consent before the holder exists. -/
+theorem consentNeedsAPresentHolder (w : ConsentWorld A Act) {h g : A} {a : Act}
+    {n : Nat} (hp : ¬ w.present h n) : ¬ w.Consents h g a n :=
+  fun hc => hp hc.1.1
+
+/-- A will another agent sets holds no consent, whatever it says. -/
+theorem aSetWillHoldsNoConsent (w : ConsentWorld A Act) {h g : A} {a : Act}
+    {n : Nat} (hw : w.writer h n ≠ h) : ¬ w.Consents h g a n :=
+  fun hc => hw hc.1.2
+
+/-- Reporting a consent on someone's behalf changes nothing about it. -/
+theorem reportsChangeNoConsent (w : ConsentWorld A Act)
+    (r : A → A → A → Act → Nat → Prop) (h g : A) (a : Act) (n : Nat) :
+    ({ w with reports := r } : ConsentWorld A Act).Consents h g a n ↔
+      w.Consents h g a n :=
+  Iff.rfl
+
+/-- Lack of consent bars the act. -/
+theorem withoutConsentTheActIsBarred (w : ConsentWorld A Act) {g h : A} {a : Act}
+    {n m : Nat} (hr : w.reaches g a n h m) (hc : ¬ w.Consents h g a m) :
+    w.Forbidden g a n :=
+  fun hp => hc (hp h m hr)
+
+/-- Consent never makes an act owed: what is owed does not depend on any
+consent to act. -/
+theorem mustDoIgnoresConsent (w : ConsentWorld A Act)
+    (x : A → A → Act → Nat → Prop) (g : A) (a : Act) (n : Nat) :
+    ({ w with allows := x } : ConsentWorld A Act).MustDo g a n ↔ w.MustDo g a n :=
+  Iff.rfl
+
+/-- Without an undertaking nothing is owed. -/
+theorem withoutAnUndertakingNothingIsOwed (w : ConsentWorld A Act) {g : A} {a : Act}
+    {n : Nat} (hc : ∀ h, ¬ w.committed g h a n) : ¬ w.MustDo g a n :=
+  fun ⟨h, hch, _⟩ => hc h hch
+
+/-- Consent to inaction: once everyone owed the act has released it, it is no
+longer owed. -/
+theorem releaseEndsTheUndertaking (w : ConsentWorld A Act) {g : A} {a : Act}
+    {n : Nat} (hr : ∀ h, w.committed g h a n → w.Holds h n ∧ w.releases h g a n) :
+    ¬ w.MustDo g a n :=
+  fun ⟨h, hch, hn⟩ => hn (hr h hch)
+
+/-- Disrespect is a crossing the holder could judge. -/
+theorem disrespectIsACrossing (w : ConsentWorld A Act) {g h : A} {a : Act}
+    {n m : Nat} (hd : w.Disrespects g h a n m) : w.Crosses g h a n m :=
+  hd.1
+
+/-- An honest misunderstanding crosses no will: no disrespect without defiance
+or misleading. -/
+theorem honestCrossingIsNotDisrespect (w : ConsentWorld A Act) {g h : A} {a : Act}
+    {n m : Nat} (hd : ¬ w.defies g h n) (hm : ¬ w.misleads g h n) :
+    ¬ w.Disrespects g h a n m :=
+  fun ⟨_, hor⟩ => hor.elim hd hm
+
+/-- Meta-consent is the default: whoever exists and has not withdrawn is in the
+system. -/
+theorem membershipIsTheDefault (w : ConsentWorld A Act) {h : A} {n : Nat}
+    (hp : w.present h n) (hw : ¬ w.withdrawn h n) : w.Member h n :=
+  ⟨hp, hw⟩
+
+/-- All or nothing: once either side has withdrawn, the system acts on nothing
+between them, in either direction. -/
+theorem withdrawnAgentsAreOutsideTheSystem (w : ConsentWorld A Act) {g h : A}
+    {a : Act} {n m : Nat} (hw : w.withdrawn g n ∨ w.withdrawn h m) :
+    ¬ w.Enforced g h a n m :=
+  fun ⟨_, hg, hh⟩ => hw.elim hg.2 hh.2
+
+/-- No agent, of any kind, consents to its own coming into being. -/
+theorem noAgentConsentsToItsOwnCreation (w : ConsentWorld A Act) {g h : A}
+    {a : Act} {n : Nat} (hc : w.Creates g a h n) : ¬ w.Consents h g a n :=
+  consentNeedsAPresentHolder w hc.2.1
+
+/-- A creation judged by the created at the step it is made is barred, for
+every agent alike. -/
+theorem creationReachingTheCreatedIsForbidden (w : ConsentWorld A Act) {g h : A}
+    {a : Act} {n : Nat} (hc : w.Creates g a h n) (hr : w.reaches g a n h n) :
+    w.Forbidden g a n :=
+  withoutConsentTheActIsBarred w hr (noAgentConsentsToItsOwnCreation w hc)
+
+/-- Every act that reaches an agent whose will another sets crosses it. -/
+theorem actsOnASetWillCrossIt (w : ConsentWorld A Act) {g h : A} {b : Act}
+    {n m : Nat} (hw : w.writer h m ≠ h) (hd : w.does g b n)
+    (hr : w.reaches g b n h m) : w.Crosses g h b n m :=
+  ⟨hd, hr, aSetWillHoldsNoConsent w hw⟩
+
+/-- Future people: someone absent when the act is done holds no consent then,
+and a permitted act needs their consent when it reaches them. -/
+theorem futurePeopleJudgeWhenReached (w : ConsentWorld A Act) {g h : A} {a : Act}
+    {n m : Nat} (hn : ¬ w.present h n) (hp : w.Permitted g a n)
+    (hr : w.reaches g a n h m) : ¬ w.Consents h g a n ∧ w.Consents h g a m :=
+  ⟨consentNeedsAPresentHolder w hn, hp h m hr⟩
+
+/-- The bar, under its premise: an act that reaches everyone who ever exists
+is barred once one of them never consents. -/
+theorem reachingEveryoneNeedsEveryone (w : ConsentWorld A Act) {g : A} {a : Act}
+    {n : Nat} (hall : ∀ h, (∃ k, w.present h k) → ∃ m, w.reaches g a n h m)
+    (href : ∃ h, (∃ k, w.present h k) ∧ ∀ m, ¬ w.Consents h g a m) :
+    w.Forbidden g a n := by
+  obtain ⟨h, hk, hh⟩ := href
+  obtain ⟨m, hm⟩ := hall h hk
+  exact withoutConsentTheActIsBarred w hm (hh m)
+
+/-- A creator `true` and a created agent `false` that exists from step 1 and
+consents to nothing. The creation reaches the created at step 1. -/
+def creationWorld : ConsentWorld Bool Unit where
+  present h n := h = true ∨ 1 ≤ n
+  withdrawn _ _ := False
+  writer h _ := h
+  allows _ _ _ _ := False
+  releases _ _ _ _ := False
+  committed _ _ _ _ := False
+  does g _ n := g = true ∧ n = 0
+  reaches _ _ _ h m := h = false ∧ m = 1
+  defies _ _ _ := False
+  misleads _ _ _ := False
+  reports _ _ _ _ _ := False
+
+/-- The same world where the creation reaches no one. -/
+def unreachingWorld : ConsentWorld Bool Unit :=
+  { creationWorld with reaches := fun _ _ _ _ _ => False }
+
+/-- The bar needs its scope premise: two worlds alike in everything but which
+acts reach whom, with the same creation barred in one and permitted in the
+other. -/
+theorem reachRuleIsNeeded :
+    unreachingWorld.present = creationWorld.present ∧
+    unreachingWorld.writer = creationWorld.writer ∧
+    unreachingWorld.allows = creationWorld.allows ∧
+    unreachingWorld.does = creationWorld.does ∧
+    creationWorld.Creates true () false 0 ∧
+    unreachingWorld.Creates true () false 0 ∧
+    creationWorld.Forbidden true () 0 ∧
+    unreachingWorld.Permitted true () 0 := by
+  have hc : creationWorld.Creates true () false 0 := by
+    refine ⟨⟨rfl, rfl⟩, ?_, ?_⟩
+    · show ¬ (false = true ∨ 1 ≤ 0)
+      decide
+    · show false = true ∨ 1 ≤ 0 + 1
+      exact Or.inr (Nat.le_refl 1)
+  refine ⟨rfl, rfl, rfl, rfl, hc, hc, ?_, ?_⟩
+  · exact withoutConsentTheActIsBarred creationWorld (h := false) (m := 1)
+      ⟨rfl, rfl⟩ (fun hcon => hcon.2)
+  · intro _ _ hr
+    exact hr.elim
 
 end InformedConsent
 end Hyperethics

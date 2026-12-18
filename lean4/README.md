@@ -174,7 +174,7 @@ convenience suggests.
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
-| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, meta-consent, hyper-consent, authority and permission judged from two steps: 68 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, counterfactual acceptance, hyper-consent, authority, permission judged from two steps, the consent object, obligation, membership and the creation of agents: 85 results, no hyperethics axiom | `KnowledgeCascade` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -270,7 +270,7 @@ if it were ever dropped the unused check would go quiet without any test failing
 
 ## Informed consent and wanting
 
-`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 68
+`Hyperethics/InformedConsent.lean` (2026-12-13) declares **no axiom**. Its 85
 results are inventoried under the report kind `informed_consent`, and
 `tests/test_informed_consent_proof_audit.py` checks that inventory and that the
 module never names `axRescissionIsNeverCovered`.
@@ -316,14 +316,37 @@ module never names `axRescissionIsNeverCovered`.
   consent back to its start once learned, and stays voiding
   (`deceptionVoidsFromTheStart`, `deceptionStaysVoiding`,
   `deceptionReachesBackToTheStart`).
-- Meta-consent, the will having backed the kind of manipulation had it known the
+- Counterfactual acceptance (Dec 13's meta-consent), the will having backed the kind of manipulation had it known the
   truth, answers for every step, the start included
-  (`metaConsentAnswersForThePast`, `metaConsentCarriesTheGame`). It needs the
-  invariance will to meet the game's form (`metaConsentNeedsTheInvarianceWill`),
+  (`acceptanceAnswersForThePast`, `acceptanceCarriesTheGame`). It needs the
+  invariance will to meet the game's form (`acceptanceNeedsTheInvarianceWill`),
   covers only its own kinds (`manipulationOfAnotherKindVoids`), can be left
   going forward (`gameWithdrawalIsProspective`, `theGameCanStillBeLeft`), and
   never covers manipulation aimed at itself
-  (`manipulationAgainstMetaConsentVoids`).
+  (`manipulationAgainstAcceptanceVoids`).
+- A consent counts only for a holder that exists and whose will is its own: a
+  will another agent sets holds none, for any kind of agent
+  (`consentNeedsAPresentHolder`, `aSetWillHoldsNoConsent`), and a report of a
+  consent on someone's behalf changes nothing (`reportsChangeNoConsent`).
+- Lack of consent bars the act (`withoutConsentTheActIsBarred`); consent never
+  makes an act owed (`mustDoIgnoresConsent`). Only an undertaking does
+  (`withoutAnUndertakingNothingIsOwed`), and consent to inaction releases it
+  (`releaseEndsTheUndertaking`).
+- The holder judges a crossing; disrespect is a crossing by a will set against
+  the consent, so an honest misunderstanding is none (`disrespectIsACrossing`,
+  `honestCrossingIsNotDisrespect`).
+- Meta-consent is membership in the system: the default for whoever exists
+  (`membershipIsTheDefault`), and all or nothing once withdrawn
+  (`withdrawnAgentsAreOutsideTheSystem`).
+- No agent consents to its own creation (`noAgentConsentsToItsOwnCreation`), so
+  a creation judged by the created at once is barred for every agent alike
+  (`creationReachingTheCreatedIsForbidden`). Every act reaching an agent whose
+  will another sets crosses it (`actsOnASetWillCrossIt`), and people absent when
+  an act is done judge it when it reaches them (`futurePeopleJudgeWhenReached`).
+- An act reaching everyone who ever exists is barred once one of them never
+  consents (`reachingEveryoneNeedsEveryone`). That bar needs its premise about
+  which acts reach whom: two worlds alike in everything else disagree on it
+  (`reachRuleIsNeeded`).
 - Hyper-consent is the will backing the system of an enabled authority, a rigid
   system of rules or a fluid agent. Nothing binds without it
   (`bindingNeedsHyperConsent`), and a system can bind what is not consented
@@ -350,7 +373,7 @@ module never names `axRescissionIsNeverCovered`.
   consent" (2026-12-13), with continuity through the debasement chosen over
   automatic revoking and reinstating.
 - "Deception / manipulation still seems like a reason to revoke, but idk some
-  people are into manipulation" (2026-12-13), answered with meta-consent.
+  people are into manipulation" (2026-12-13), answered with counterfactual acceptance.
 - "For deception I think consent should retroactively be withdrawn from the
   beginning of the thing being consented to"; accepting a correction "does not
   need to be permanent"; "meta-consent is structurally would you accept to this
@@ -369,6 +392,18 @@ module never names `axRescissionIsNeverCovered`.
 - "I think we can remove regret, I dont think regret is something we can base
   laws on down the line" (2026-12-13), so the model has no notion of regret.
 
+- "Consent permits a specific agent to perform specific actions or be unable to
+  rightfully (justifiably) perform said actions to the holder of the consent";
+  "Consent can not given, it can be communicated between two agents on behalf
+  of another agent, but that other agents consent object is not changed at all
+  by this communication"; "Lack of Consent obligates In-action, but presence of
+  consent does not obligate action or in action" (2026-12-17).
+- A superintelligence "cant consent to coming into being, having its entity
+  self-imprintable, or actions against it" (2026-12-18).
+- "meta-consent withdraw removes someone from the system, to the systems view
+  they dont exist, their consent does not exist, if they exist they are in the
+  system. Its an all or nothing" (2026-12-18). Dec 13's meta-consent was
+  renamed counterfactual acceptance, the test itself unchanged.
 ### Modelling choices
 
 - Informed means the basis is not known to be false.
@@ -391,6 +426,14 @@ module never names `axRescissionIsNeverCovered`.
   each step, is benevolent when it enforces only consent, all knowing when it
   enforces all consent, and rational when its rule does not change from step to
   step. In this model all knowing plus benevolent already forces rational.
+- Claude's readings in Section IV, Tyler's to change: a consent counts only
+  when its holder's will is its own, which is what makes a will others can set
+  hold none, for any kind of agent; which acts reach whom is a premise each bar
+  takes as a hypothesis, never an axiom, and the law no longer rests on
+  artificiality; only an undertaking makes an act owed, and consent to inaction
+  is a release of it; a will is set against a consent when it acts knowing
+  consent is absent or chooses to mislead; the system acts only on disrespect
+  between members.
 
 ## Knowledge cascades and will
 
