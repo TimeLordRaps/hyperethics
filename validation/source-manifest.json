@@ -62,6 +62,7 @@
     "tests/test_alternative_evidence_translation.py": "6d3099f5e86ce0b1c674fbe0482ec47ef12af7524b3db3fd6442d40f10cba396",
     "tests/test_alternative_necessity_proof_audit.py": "3499fa9dcb442c56d54cfb3209c0253f4ed956d5a0cf0dc2d0a983676b747893",
     "tests/test_architect.py": "00b9544b28ec4f0c2313797ea3fe7ffef0747bdf71654c87d83d2964deca2f8c",
+    "tests/test_artificial_conduct_proof_audit.py": "50dc57e89be3ca1fea9db98da50aa3a0298c622fb5a5bb239f13c177dc519826",
     "tests/test_aspect_net.py": "657dbb6ff464626e3dd94b18e411cbfeffa1b301ab9cfc6ad0b4427d78089ad7",
     "tests/test_authority_alternative.py": "d40c4c09cf2fa104a045a29a7e48fc76ab818bcf8212173abe68b06b397ae980",
     "tests/test_authority_causal_countermodels.py": "09e137e37440a3133a48c79e4af8e1c9bca0a105310bdaf94ef594fef2b621a1",
@@ -147,5 +148,5 @@
     "tests/test_will_proof_audit.py": "dea1bfa95d11c420de277596c81f4b58b67c9fbb0fabf3b0b081255a73b2895e",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "3c585c0fa8e719d2213f5ddda2543928f6a4b5f9f9e595aa65f49c8a997abc3f"
+  "manifest_sha256": "eb17fe097bfeb0b06014f74d94993e756feeed36ff4c3922b85bba90aeb39784"
 }

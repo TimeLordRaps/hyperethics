@@ -175,6 +175,7 @@ convenience suggests.
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
 | `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
 | `Hyperethics/InformedConsent.lean` | informed consent over a knowledge cascade, and wanting apart from consenting, consent through a false basis, counterfactual acceptance, hyper-consent, authority, permission judged from two steps, the consent object, obligation, membership and the creation of agents: 85 results, no hyperethics axiom | `KnowledgeCascade` |
+| `Hyperethics/ArtificialConduct.lean` | one law of prohibited behavior states for every entity type, binding every artificial entity, constructed by people directly or downstream: 12 results, no hyperethics axiom | `InformedConsent` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -434,6 +435,47 @@ module never names `axRescissionIsNeverCovered`.
   is a release of it; a will is set against a consent when it acts knowing
   consent is absent or chooses to mislead; the system acts only on disrespect
   between members.
+
+## Artificial conduct
+
+`Hyperethics/ArtificialConduct.lean` (2026-12-18) declares **no axiom**. Its 12
+results are inventoried under the report kind `artificial_conduct`, and
+`tests/test_artificial_conduct_proof_audit.py` checks that inventory, that
+artificiality rests on provenance alone, and that the law is a parameter.
+
+Tyler (2026-12-18): "We need some way to bridge the framing of hyperethics
+around superintelligence, and self-replication, self modification, and self
+assembly, also for nanotech. Ie if we have a deontological representation of
+prohibited behavior states for any and every entity type, those entities /
+agents that are artificial in nature, man constructed, either directly or
+downstream, follows this representational foundational computational law set."
+
+### What is proved
+
+- Artificiality is inherited: whatever an artificial entity constructs is
+  artificial, and so is every descendant, however many generations down
+  (`constructedIsArtificial`, `artificialityIsInherited`,
+  `everyDescendantIsArtificial`). So self-replication and self-assembly from an
+  artificial part never leave the law (`assemblyFromAnArtificialPartIsArtificial`,
+  `lawBindsEveryDescendant`, `replicaInheritsTheLaw`).
+- Self-modification cannot shed artificiality, which rests on history, not on
+  type or state (`selfModificationKeepsArtificiality`).
+- A law indexed by type can be escaped by an entity changing its own type
+  (`typeIndexedLawCanBeEscaped`); a law that prohibits the same states for every
+  type cannot (`typeInvariantLawCannotBeEscaped`).
+- Entities nobody constructed are not bound (`naturalEntitiesAreUnbound`).
+- A replica an artificial entity creates is bound by the law and never consented
+  to its creation (`replicaIsBoundAndNeverConsented`), joining this module to the
+  consent object of `InformedConsent`.
+
+### Modelling choices
+
+- Claude's readings, Tyler's to change: "man constructed" is a `constructs`
+  relation given as data, and birth is not construction, since otherwise every
+  child would be artificial; self-replication is constructing an entity of one's
+  own type, self-assembly is being constructed by one's parts, and
+  self-modification is changing one's own type or state; the prohibited states
+  are the law's input, and nothing here says which they are.
 
 ## Knowledge cascades and will
 

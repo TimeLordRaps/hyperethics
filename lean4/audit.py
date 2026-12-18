@@ -1082,6 +1082,14 @@ def check_informed_consent_dependencies(deps: dict[str, tuple[str, set[str]]]) -
     _check_structural_dependencies(deps, "InformedConsent", "informed_consent")
 
 
+def check_artificial_conduct_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """One law of prohibited behavior states binding every artificial entity.
+
+    Added 2026-12-18. The law is a parameter and the reach of construction is
+    data, so no result may rest on a hyperethics axiom."""
+    _check_structural_dependencies(deps, "ArtificialConduct", "artificial_conduct")
+
+
 def check_will_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Every L2 will theorem is reported, and none rests on a theory axiom.
 
@@ -1119,6 +1127,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_alternative_evidence_dependencies(deps)
     check_knowledge_cascade_dependencies(deps)
     check_informed_consent_dependencies(deps)
+    check_artificial_conduct_dependencies(deps)
     check_will_dependencies(deps)
     check_measure_dependencies(deps)
     check_transition_dependencies(deps)
