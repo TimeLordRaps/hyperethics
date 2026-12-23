@@ -3,10 +3,10 @@
     "L0_creation.hm": "52f5f1728d1921c3aee9a7c2e3a7db7fe9ee062ea6556a79a079ddc6f97a13bc",
     "L1_entity.hm": "1de324083cc1154b91123f2838446acc7d511d6d4b4a09f6eef113d96b98ebcf",
     "L2_will.hm": "3f703d9c4e778153d0898876ef2fbf53b32f0394b673f12dca89780169f16475",
-    "L3_consciousness.hm": "55451002e0f6bdae51f6697c496b1a5345c5c518b5984f5d3e238e739fb4065e",
+    "L3_consciousness.hm": "855ada199926778494759cb5bcd2e9566f43944474c5bc15763fc0957f5e01c7",
     "L4_consent.hm": "cef14b8b8f998c765bb8fb91150571593617dd2b564a65c011ee1a3064e3afe2",
     "pyproject.toml": "465246c332e6b9ac3978c9aacb9e64e6423680a73b215f7deea22501d09032e4",
-    "src/hyperethics/__init__.py": "a13278659add67dac6d8e9fd27bc4e22396c9065cb99c8b52b3d79318c9b02a3",
+    "src/hyperethics/__init__.py": "46ad32d5d7c00a329f9b7847b3e8ffca51847d572f48997c5ffbacc53b4c0c7b",
     "src/hyperethics/__main__.py": "83a88826a66b3c06d27bc400b490d249e94e558b7d62863cc4aa513399de03f3",
     "src/hyperethics/access.py": "898f6e3f1afb0b2ab5856d998556bcccb1b113e78ee921e70288a0703a26ecc5",
     "src/hyperethics/access_measurement.py": "41e363f77dd867c079403340ac7db0e7717333f2535ffd37b3ec509890bb2b37",
@@ -19,7 +19,7 @@
     "src/hyperethics/capture.py": "135190a967b201e31eda599e2419d54b483b3a43605d3fa69b0d3b52753239c1",
     "src/hyperethics/causal_protocol.py": "0de587421aaae04c57554b258ab881b7201dbe7af3c2553f1152d823c9cd507b",
     "src/hyperethics/compassion.py": "827820ba5618d39b955d914accd5242631b7685a2ebc31b7b9412c80e04370cf",
-    "src/hyperethics/consciousness.py": "a2bbc60eff83101593431575ab764cf4b594103256b0bb2917ddd1ed1d576f2d",
+    "src/hyperethics/consciousness.py": "277f6c5c9ef9bbb572bcafdcd535490763031ef60c2795c997ea152bf998b87c",
     "src/hyperethics/consent.py": "bddebbd602dd0a7fbcc5ab50c41fca66839e59bc7b776f3b14b38112bc1d66b4",
     "src/hyperethics/constitutions.py": "f76922c2f5078fb9ef4136dd5ca635029a986266ed91f7bc2cc52da368c548e7",
     "src/hyperethics/controlled_mediator.py": "55277a8aa6ced65e41f4c5126d3e3b2016552df39c5ef41e644609718fcb1ff9",
@@ -148,8 +148,8 @@
     "tests/test_spec.py": "403ac71789d7a9fc5174841413293f5ee4a7b1ce8000efea6239414098ad223f",
     "tests/test_will.py": "bb9140a6bd7177cc575e69fe3d63e3b640d72fdc728feddaa78773abbd3d05b8",
     "tests/test_will_dynamics.py": "8bda1ced7a413f3080ee5291959cc6dcef35af96a4752b11a2c8793b8bdceee2",
-    "tests/test_will_proof_audit.py": "c8b1852bb947fe290a1d41839ee732c4b1c60c748513e755c533855bd0d21f80",
+    "tests/test_will_proof_audit.py": "a0e3cdf960a50170d5cf4814ff022975cd19de75cc6b70ea9518405d4c4c5c9b",
     "tests/test_world_contact.py": "62812bfe7fb732e08b1272bacedd0427e440f4aced06a407efb964fd335f4369"
   },
-  "manifest_sha256": "5b8f5ed8d0025540bd6feaeed66798ac41d621700bd2e2b8b868d89ccdc6ee3d"
+  "manifest_sha256": "b0863187567294015b529d57330f1459bed27fa7afc7d920b44fb6a9c1317ade"
 }

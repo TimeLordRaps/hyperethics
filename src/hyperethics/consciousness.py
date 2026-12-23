@@ -91,7 +91,7 @@ from dataclasses import dataclass
 from . import entity
 from .ground import NotAModel, Status, Verdict, _name
 
-#: The three positions of L2's temporal chain, in derivative order.
+#: The three positions of L2's time axis, with no derivative interpretation.
 #:
 #: CARRIED AS BARE NAMES. `Index` in the spec has no order, no metric and no
 #: direction, and this tuple supplies none either. Membership is all that is ever

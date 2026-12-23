@@ -121,3 +121,17 @@ def test_source_spec_retires_role_and_has_three_axes():
     assert not re.search(r"(?m)^axiom ax-role-division:", code)
     assert "Time × Relation(Q) × Invariance" in source
     assert "supplies no derivative law" in source
+
+
+def test_l3_descriptions_do_not_reintroduce_retired_will_dynamics():
+    """An opaque L3 convergence predicate does not get a law from the L2 product."""
+    hm = (ROOT / "L3_consciousness.hm").read_text(encoding="utf-8")
+    lean = (ROOT / "lean4/Hyperethics/L3Consciousness.lean").read_text(encoding="utf-8")
+    py = (ROOT / "src/hyperethics/consciousness.py").read_text(encoding="utf-8")
+    for source in (hm, lean, py):
+        assert "derivative order" not in source
+        assert "three state components" not in source.lower()
+    assert "no convergence law is inherited from L2" in hm
+    assert "no convergence\nlaw follows from the product" in lean
+    assert "Index carries NO ORDER, NO METRIC" in hm
+    assert "Index" in lean and "stays opaque" in lean
