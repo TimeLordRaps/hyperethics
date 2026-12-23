@@ -1,5 +1,10 @@
 # Architecture and research ancestry
 
+**Will migration note (2026-12-22):** the original six-slot role division and
+electrical-reading references below describe the historical design or dated
+evidence. They do not supply the current three-axis L2, a conversion to it, or
+a current validation result. See the root README and migration guide.
+
 Status: implemented L0 ground, L1 entity (two declarations), L2 will, L3
 consciousness and L4 consent, translated into Lean 4, plus a proposed layer
 stack. Date: 2026-09-22. This is not a proof of the research program, and no part
@@ -51,8 +56,7 @@ sketch presupposes — a ground for normativity that is not itself a stipulated
 norm.
 
 A bridge now exists, and it runs in that direction rather than this one.
-`metamathethicology.will_electrophysics` transports electrical form onto the will
-tensor stated here, as a staged operation space in which every cross-domain step
+`metamathethicology.will_electrophysics` transported electrical form onto the historical six-slot schema, as a staged operation space in which every cross-domain step
 is a `Rule` that could not have been constructed without naming its bridge. It
 cites this package and does not import it, and this package neither imports nor
 mentions it in any derivation. Its soundness is open; what it establishes is that
@@ -63,8 +67,8 @@ the declaration is enforced, not that the declaration is true.
 `hyperethics` depends on nothing outside the standard library, and that is a
 design commitment rather than an accident of scope.
 
-L2 is where this was tested, and the test was resolved twice. The will tensor
-admits a reading onto electrical law, and those laws are stated in
+L2 is where this was tested, and the test was resolved twice. The historical six-slot will schema
+admitted a reading onto electrical law, and those laws are stated in
 `hyperphysics`. The first resolution was to **cite** rather than import: law name
 plus quoted form, carried as data, cross-checked against the source whenever that
 package happened to be importable. That kept the citation verifiable — a
@@ -85,10 +89,9 @@ only document, that field enforces.
 What is left here is what a will IS, stated without borrowing anything to state
 it. A foundation that had to cite another field in order to say what its own
 subject matter is would not be a foundation, which is the same argument as the
-ordinal one below, applied to physics instead of to notation. The tensor's
-structure — three states, two dispositions, one driving term — is what *makes* an
-electrical reading available to a field that wants one, and it is not established
-by any such reading.
+ordinal one below, applied to physics instead of to notation. The historical role division enabled that electrical reading; the three-axis
+L2 does not supply it. A new cross-domain bridge would need a separate stated
+correspondence.
 
 Metamathethicology is Ordinatics-first: every judgment carries an exact ordinal
 stage. That is correct for an operation space, where stages order the
@@ -481,8 +484,8 @@ elided.
    break the operant. (Noted 2026-09-23. L0 has five axioms since that day. The
    fifth concerns values and operations and says nothing about exposure, so an
    axiom restoring exposure must be independent of all five.)
-6. **The role assignment, L2 `GC-4`.** That the six components divide 3/2/1 is
-   declared structure. Either derive the division from the tensor, or state what
+6. **Historical role assignment, L2 `GC-4` (retired).** The former six-component 3/2/1 claim was
+   declared structure and is no longer active. This historical obligation asked what
    a derivation would need. It is the claim an electrical reading depends on, and
    it is not established by one.
 7. **Obligations that left with the transport, listed so the move is not

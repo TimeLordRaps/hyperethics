@@ -177,7 +177,7 @@ def obligations : List Obligation :=
         "theorem, which is what an unused seam looks like from the kernel." },
     { id := "GC-4"
       layer := "L2"
-      summary := "that the six components divide 3/2/1 as ax-role-division declares"
+      summary := "historical six-slot role division (retired on 2026-12-13)"
       status := .notStatableHere
       reason :=
         "Until 2026-12-13 Will.roleOf fixed the division by construction, and " ++
@@ -188,7 +188,7 @@ def obligations : List Obligation :=
         "coefficient pair, relational and invariant, now lies on two different " ++
         "axes, and the invariance axis holds both a coefficient (invariant) and " ++
         "the driving term (variable), so no role is a function of an axis. " ++
-        "L2_will.hm and the Python package still declare it. It is the structure " ++
+        "L2_will.hm and the Python package now agree; only the explicit legacy interface retains it. " ++
         "an electrical reading depends on, and nothing here now supplies it." },
     { id := "d-temporal-chain"
       layer := "L2"

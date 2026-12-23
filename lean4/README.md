@@ -371,10 +371,9 @@ What has no home in the new axes:
 
 The discriminator (`InvariantSource`, `isTrueMoralOperator` and its four
 results) is unchanged: it reads where an invariant will comes from, which no
-coordinate of a point records. `L2_will.hm` and the Python package
-`hyperethics.will` still declare the six components and the role division; this
-change touches only the Lean layer, so the translation now departs from that
-source on purpose.
+coordinate of a point records. PR #3 initially changed Lean only; `L2_will.hm` and `hyperethics.will`
+now agree on the three axes. Historical role computations are available solely
+via the explicit legacy modules, without automatic conversion.
 
 ### Conjecture
 

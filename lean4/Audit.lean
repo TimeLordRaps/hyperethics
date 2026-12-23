@@ -1336,3 +1336,39 @@ set_option pp.fullNames true
 #eval IO.println "HE_OBLIGATIONS_BEGIN"
 #eval IO.println Hyperethics.OpenObligations.report
 #eval IO.println "HE_OBLIGATIONS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.weakDominanceTrans"
+#print axioms Hyperethics.Compassion.weakDominanceTrans
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.dominanceIrrefl"
+#print axioms Hyperethics.Compassion.dominanceIrrefl
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.dominanceTrans"
+#print axioms Hyperethics.Compassion.dominanceTrans
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.refuseExcludes"
+#print axioms Hyperethics.Compassion.refuseExcludes
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.floorExcludes"
+#print axioms Hyperethics.Compassion.floorExcludes
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.unknownConsentNotSupported"
+#print axioms Hyperethics.Compassion.unknownConsentNotSupported
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.authorityNotSufficient"
+#print axioms Hyperethics.Compassion.authorityNotSufficient
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.observedDoesNotChangeSupport"
+#print axioms Hyperethics.Compassion.observedDoesNotChangeSupport
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.fixtureMarginalsNotJoint"
+#print axioms Hyperethics.Compassion.fixtureMarginalsNotJoint
+#eval IO.println "HE_AXIOMS_END"

@@ -1081,6 +1081,11 @@ def check_will_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     _check_structural_dependencies(deps, "L2Will", "will", namespace="Will")
 
 
+def check_compassion_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Conditional geometry, not moral truth or empirical correspondence."""
+    _check_structural_dependencies(deps, "Compassion", "compassion")
+
+
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Finite numerator proofs, not ethical calibration or a Python refinement proof."""
     _check_structural_dependencies(deps, "FiniteMeasure", "measure")
@@ -1110,6 +1115,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_knowledge_cascade_dependencies(deps)
     check_will_dependencies(deps)
     check_measure_dependencies(deps)
+    check_compassion_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)
     check_consent_model_dependencies(deps)
@@ -1206,6 +1212,8 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     say(f"  {len(formation)} proposed formation-order results rest on no hyperethics axiom")
     measures = [n for n, (k, _) in deps.items() if k == "measure"]
     say(f"  {len(measures)} finite-measure numerator results rest on no hyperethics axiom")
+    compassion = [n for n, (k, _) in deps.items() if k == "compassion"]
+    say(f"  {len(compassion)} conditional compassion geometry results rest on no hyperethics axiom")
     transitions = [n for n, (k, _) in deps.items() if k == "transition"]
     say(f"  {len(transitions)} proposed space-transition results rest on no hyperethics axiom")
     causal = [n for n, (k, _) in deps.items() if k == "causal"]

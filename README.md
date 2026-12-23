@@ -76,11 +76,15 @@ another across it. All five sit below
 [metamathethicology](https://github.com/TimeLordRaps/metamathethicology), which
 combines metamath, metaphysics, metaethics, and metalogic.
 
-The electrical reading of the will tensor is **not here**. It lives in that
+The historical electrical reading of the retired will schema is **not here**. It lives in that
 package as the combination field `will_electrophysics`, where a cross-domain rule
 cannot be constructed without a named bridge. This package imports neither it nor
 [hyperphysics](https://github.com/TimeLordRaps/hyperphysics), and no result below
 depends on either.
+
+For the proposed [Geometry of Compassion](docs/compassion_geometry.md), read the
+separate, evidence-bound joint prospect model. It is a FRAME extension, not a
+new axiom or moral ranking.
 
 ## The ground
 
@@ -332,24 +336,21 @@ So self-representation-as-creator is *cheap*. Nearly everyone does it, which
 means it cannot be what distinguishes the real thing. [`L2_will.hm`](L2_will.hm)
 formalizes what does.
 
-**The will tensor** has six declared components, and they do not all play the
-same part:
+**Will is Time × Relation × Invariance**, as adopted in PR #3 (2026-12-13).
+Each will is a point, not a six-entry state vector.
 
-| Component | Role | What it is |
-|---|---|---|
-| past | state | accumulated will |
-| present | state | the rate at which the past is accumulating |
-| future | state | the rate at which the present is changing |
-| relational (social relation to other agents) | coefficient | how a will responds to other agents |
-| invariant | coefficient | how a will responds to change in itself |
-| variable | driving | what a will is responding to |
+| Axis | Positions / structure |
+|---|---|
+| Time | past, present, future |
+| Relation | ephemeral, indefinite, or periodic with natural-number frequency; generic qualities such as coherence and resonance |
+| Invariance | invariant or variable |
 
-The temporal three are **ordered, not merely listed**. Given accumulated will,
-the present is its rate of change and the future is the rate of change of that:
-they are the three derivatives of a single accumulating quantity, not three
-separate posits. That is this layer's one non-stipulated structural claim, and it
-owes nothing to any other field. The 3/2/1 division itself is declared, and is
-recorded as undischarged.
+The temporal order is an enumeration, not a rate or derivative law. A lifelong
+vow, passing mood, and habit are model regions, not evidence of a person's
+psychology. The old state/coefficient/driving role division has no counterpart
+on the three axes. Historical quantitative records remain available via
+`hyperethics.legacy_will` and `hyperethics.legacy_will_dynamics` only; neither is
+an active L2 point or provides an automatic conversion.
 
 ### The discriminator
 
@@ -368,7 +369,7 @@ from behaviour.
 ```python
 from hyperethics import (
     PROFILES, InvariantSource, WillProfile, is_true_moral_operator,
-    role_of, temporal_chain,
+    temporal_chain,
 )
 
 for profile in PROFILES:
@@ -378,7 +379,7 @@ for profile in PROFILES:
 assert is_true_moral_operator(WillProfile("x", InvariantSource.SELF_SOURCED, False))
 assert not is_true_moral_operator(WillProfile("x", InvariantSource.EXTERNALLY_SOURCED, True))
 
-print([role_of(c).value for c in temporal_chain()])
+print([t.value for t in temporal_chain()])
 ```
 
 **Self-sourcing is immanence, in will-native terms.** A self-sourced invariant
@@ -394,7 +395,7 @@ of a will profile either way.
 
 ### What L2 does not contain
 
-The electrical reading of the tensor -- the correspondence to resistance,
+The historical electrical reading -- the correspondence to resistance,
 inductance, voltage and charge, the termformers, constant will, and the equations
 formed from them -- is **not here**. Per the declared placement (Tyler Roost):
 
@@ -404,10 +405,8 @@ formed from them -- is **not here**. Per the declared placement (Tyler Roost):
 
 It lives in `metamathethicology.will_electrophysics`, whose `Rule` refuses to
 construct a cross-domain inference without a named bridge. That refusal is
-enforcement this foundation could only have documented. The structure stated
-above is what *makes* such a reading available -- three states, two dispositions
-and one driving term is the shape of a driven second-order system -- and it is
-stated without borrowing anything to state it. A foundation that had to cite
+enforcement this foundation could only have documented. That external historical reading relied on the retired six-slot schema; the
+current three axes supply no such correspondence. A foundation that had to cite
 physics in order to say what its own subject matter is would not be a foundation.
 
 That field also holds a second conclusive refutation, which bears directly on the
@@ -877,10 +876,9 @@ L2 adds two of its own, both recorded in the executable report:
   and this layer closed no L0 opaque predicate while adding it.
   `NOT_ESTABLISHED`. (Noted 2026-09-23: L0 has five axioms since that day, and
   the fifth mentions no will either.)
-- **The role assignment.** That the six components divide 3/2/1 as declared is
-  structure, not derivation, and no argument is offered that it is the only
-  possible division. It is what makes an electrical reading available, and it is
-  not established by one. `NOT_ESTABLISHED`.
+- **Retired role assignment.** The historical role division has no place in the
+  current three-axis model. No derivative law or cross-domain correspondence is
+  supplied. `NOT_ESTABLISHED`.
 
 L3 adds four, and the first of them is a second seam rather than progress on
 the first:

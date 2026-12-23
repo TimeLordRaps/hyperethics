@@ -9,8 +9,8 @@ are gone from the Lean layer rather than left beside the new axes, that the
 user-declared vocabulary is the stated vocabulary, and that the README says what
 changed and what the new axes do not carry over.
 
-`L2_will.hm` and the Python package `hyperethics.will` still declare the six
-components; `tests/test_will.py` covers those and is unchanged.
+`L2_will.hm` and `hyperethics.will` now share the declared three axes.
+Historical six-slot data is isolated in the explicit legacy interface.
 """
 
 import importlib.util
@@ -112,3 +112,12 @@ def test_readme_says_what_changed_and_what_has_no_home():
     change = " ".join(change.split())
     for phrase in ("time × relation × invariance", "role", "L2_will.hm", "no home"):
         assert phrase in change, phrase
+
+
+def test_source_spec_retires_role_and_has_three_axes():
+    source = (ROOT / "L2_will.hm").read_text(encoding="utf-8")
+    code = "\n".join(line.split("--", 1)[0] for line in source.splitlines())
+    assert not re.search(r"(?m)^primitive Role\b", code)
+    assert not re.search(r"(?m)^axiom ax-role-division:", code)
+    assert "Time × Relation(Q) × Invariance" in source
+    assert "supplies no derivative law" in source

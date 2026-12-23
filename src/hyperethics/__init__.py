@@ -11,8 +11,8 @@ assessment sits above these declarations; it is FRAME, not a sixth grounded
 layer. Its evidence states do not replace the layers' finite-model verdicts. It is
 dependency-free by design and by placement: L1 states which objects can be
 occupied from the inside without borrowing a theory of mind to say it, L2 states
-what a will IS -- six components, three roles, an ordering on the temporal three,
-and the source of the invariant -- without borrowing anything to state it, L3
+what a will IS -- time × relation × invariance, with the source of invariant will
+recorded independently -- without borrowing anything to state it, L3
 states what a mind is without citing a field whose subject that would be, and L4
 states what will between minds does to a space without borrowing a jurisdiction,
 a procedure or a measure to say it.
@@ -160,7 +160,7 @@ from .consent import (
     RESCISSION,
     SAFETIES,
     SCANNER_NAMES,
-    WILL_COMPONENTS,
+    WILL_COORDINATE_NAMES,
     ConsentModel,
     NotAConsentModel,
     act_came_after,
@@ -186,7 +186,7 @@ from .consent import (
     compliance_is_consent,
     consent_is_a_contract,
     consent_is_good,
-    consent_is_in_the_will_tensor,
+    consent_is_a_will_coordinate,
     consent_is_meta_consent,
     consent_is_symmetric,
     consent_refuted_by,
@@ -338,14 +338,21 @@ from .norms import (
 from .will import (
     ELECTROPHYSICS_LIVES_IN,
     PROFILES,
-    ROLE_OF,
-    Component,
+    Axis,
+    Invariance,
     InvariantSource,
-    Role,
+    Progression,
+    ProgressionKind,
+    Relation,
+    TimeAxis,
+    WillPoint,
     WillProfile,
-    components_with_role,
+    axes,
+    invariances,
+    is_habit,
+    is_lifelong_vow,
+    is_passing_mood,
     is_true_moral_operator,
-    role_of,
     self_representation_does_not_entail_self_sourcing,
     temporal_chain,
 )
@@ -378,9 +385,10 @@ __all__ = [
     "only_the_archetype_creates", "operation_refuted_by", "second_half_only",
     "with_operations",
     # L2 will
-    "ELECTROPHYSICS_LIVES_IN", "PROFILES", "ROLE_OF", "Component",
-    "InvariantSource", "Role", "WillProfile", "components_with_role",
-    "is_true_moral_operator", "role_of",
+    "ELECTROPHYSICS_LIVES_IN", "PROFILES", "Axis", "TimeAxis", "Relation",
+    "Progression", "ProgressionKind", "Invariance", "InvariantSource", "WillPoint",
+    "WillProfile", "axes", "invariances", "is_habit", "is_lifelong_vow",
+    "is_passing_mood", "is_true_moral_operator",
     "self_representation_does_not_entail_self_sourcing", "temporal_chain",
     # L2 Section IV, the archetype architect (2026-10-19). NEITHER `MODELS` NOR
     # `canonical_model` IS EXPORTED: L0, L1, L3 and L4 each define a
@@ -435,7 +443,7 @@ __all__ = [
     "ConsentModel", "DEONTIC_TOKENS", "DIRECTIONS", "JUSTIFICATIONS",
     "LEGAL_TOKENS", "NON_DERIVES", "NotAConsentModel", "OPERATIONS",
     "ORDER_TOKENS", "RESCISSION", "SAFETIES", "SCANNER_NAMES",
-    "WILL_COMPONENTS", "act_came_after", "authority_has_standing",
+    "WILL_COORDINATE_NAMES", "act_came_after", "authority_has_standing",
     "authority_is_a_mind", "authority_is_unique", "ax_consent_is_bridged",
     "ax_continuation_is_recreation", "ax_every_system_is_authored",
     "ax_meta_consent_is_bridged", "ax_meta_consent_is_converged",
@@ -446,7 +454,7 @@ __all__ = [
     "ax_unjustified_removal_is_negative", "benefit_outweighs",
     "bridge_is_consent", "cessation_is_decidable", "compliance_is_consent",
     "consent_is_a_contract", "consent_is_good",
-    "consent_is_in_the_will_tensor", "consent_is_meta_consent",
+    "consent_is_a_will_coordinate", "consent_is_meta_consent",
     "consent_is_symmetric", "consent_refuted_by", "d_consent_cannot_be_waived",
     "d_consent_has_a_language", "d_consent_is_minded",
     "d_good_and_bad_are_operations", "d_meta_consent_has_an_authority",

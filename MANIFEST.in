@@ -38,3 +38,4 @@ include validation/effect-identity-countermodels.json
 include validation/responsibility-countermodels.json
 recursive-include examples *.json
 recursive-include docs/governance-profile *.md *.hm
+include docs/compassion_geometry.md

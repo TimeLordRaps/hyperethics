@@ -1,5 +1,10 @@
 # Local validation receipt
 
+**Will migration note (2026-12-22):** the original six-slot role division and
+electrical-reading references below describe the historical design or dated
+evidence. They do not supply the current three-axis L2, a conversion to it, or
+a current validation result. See the root README and migration guide.
+
 Read each entry as a dated claim about its recorded source, inputs and checks.
 The `.benchmarks/` paths below name ignored local logs; those logs are not
 tracked or included in the source archive, so a public reader cannot open them
@@ -10,6 +15,33 @@ code bytes, not the truth of an ethical interpretation. Start with the
 [layer map](README.md#start-here) and
 [Lean audit limits](lean4/README.md#what-exit-zero-does-not-mean) before
 carrying a dated result to the current checkout.
+
+## 2026-12-22: three-axis will synchronization and compassion FRAME
+
+Local review candidate based on `9785d0b` (merged PR #3 included).
+The source declaration, Python point API, default reports, and existing Lean
+model agree on Time × Relation(Q) × Invariance. Removed the active six-slot
+role axiom and primitive; historical transitions moved to explicitly named
+legacy modules without changing their recorded digest semantics. No automatic
+conversion is supplied. Consent vocabulary guards now follow the current axes.
+The [compassion framework](docs/compassion_geometry.md) is a separate FRAME
+assessment of finite joint prospective plans, not an inference from coordinates.
+
+Full Python suite: **1892 passed, zero failures** (23.50 seconds, command
+`python -B -m pytest -q -o addopts='' -p no:cacheprovider`).
+Initial declaration-census failure exposed the expected removal of Role and
+ax-role-division; the census now explicitly accounts for both retired declarations.
+The focused migration/geometry/consent/audit run passed 246 tests before that
+census update. Source and changed-test lint checks passed.
+Pinned Lean 4.14.0 normal audit (`cd lean4; python -u audit.py --timeout 180`)
+passed: 27 source files, 365 theorems, 271 definitions/abbreviations,
+144 declared assumptions, 43 open obligations, no admitted proofs.
+Nine conditional compassion theorems rest on no Hyperethics axioms. Existing
+will proofs are unchanged; no empirical, moral, or Python refinement proof
+is implied. The selected-source manifest binds 150 files, digest
+`5b8f5ed8d0025540bd6feaeed66798ac41d621700bd2e2b8b868d89ccdc6ee3d`.
+All checks ran locally; no source distribution or release was built.
+
 
 ## 2026-09-27: checkpoint 115 contact/agency counterexample
 
