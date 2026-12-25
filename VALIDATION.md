@@ -16,6 +16,26 @@ code bytes, not the truth of an ethical interpretation. Start with the
 [Lean audit limits](lean4/README.md#what-exit-zero-does-not-mean) before
 carrying a dated result to the current checkout.
 
+## 2026-12-25: collective moral agency and Hyperlaw seam
+
+The collective agency FRAME stores per-agent reasons, positions, attribution,
+commitments and explicit rosters; patienthood is optional metadata, not a
+precondition. The law bridge checks independent enactment/authority/scope
+findings and delegates modeled amendment qualification to the existing native
+governance gate. Neither agreement nor case assessment grants actual authority.
+The proof audit adds thirteen structural theorems (378 total; no new logical
+axioms or admitted proofs). The finite model is not a Python refinement or a
+proof of moral value, rights, authentic consent or enforceable law.
+
+Source-manifest coverage follows the existing broader build_manifest inventory
+(specs, scripts, Python and Lean sources and tests). The legacy regeneration
+entry point now delegates to it; the canonical digest algorithm is unchanged.
+This is a new receipt, not a rewrite of historical receipts. The source archive
+also explicitly includes test helpers, including randomsys.py.
+
+Manifest SHA-256: dade7302e534fac4bbe3ae959db13c82cdd5377565be920f1bd02fe7d8b75049.
+Local full Python suite: 1,982 passed (Python 3.11); 89 are new focused tests.
+Source distribution guard: 237 reproduction files checked.
 ## 2026-12-22: three-axis will synchronization and compassion FRAME
 
 Local review candidate based on `9785d0b` (merged PR #3 included).

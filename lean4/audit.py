@@ -1086,6 +1086,11 @@ def check_compassion_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None
     _check_structural_dependencies(deps, "Compassion", "compassion")
 
 
+def check_collective_agency_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Conditional structural composition, not moral or legal validity."""
+    _check_structural_dependencies(deps, "CollectiveAgency", "collective_agency")
+
+
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Finite numerator proofs, not ethical calibration or a Python refinement proof."""
     _check_structural_dependencies(deps, "FiniteMeasure", "measure")
@@ -1116,6 +1121,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_will_dependencies(deps)
     check_measure_dependencies(deps)
     check_compassion_dependencies(deps)
+    check_collective_agency_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)
     check_consent_model_dependencies(deps)
@@ -1214,6 +1220,8 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     say(f"  {len(measures)} finite-measure numerator results rest on no hyperethics axiom")
     compassion = [n for n, (k, _) in deps.items() if k == "compassion"]
     say(f"  {len(compassion)} conditional compassion geometry results rest on no hyperethics axiom")
+    collective = [n for n, (k, _) in deps.items() if k == "collective_agency"]
+    say(f"  {len(collective)} collective agency results rest on no hyperethics axiom")
     transitions = [n for n, (k, _) in deps.items() if k == "transition"]
     say(f"  {len(transitions)} proposed space-transition results rest on no hyperethics axiom")
     causal = [n for n, (k, _) in deps.items() if k == "causal"]

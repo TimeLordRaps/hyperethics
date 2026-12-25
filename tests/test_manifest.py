@@ -35,9 +35,21 @@ def test_every_listed_file_hashes_to_the_value_recorded_for_it():
 
 
 def test_every_spec_source_and_test_file_is_listed():
-    expected = {p.name for p in ROOT.glob("L*_*.hm")} | {"pyproject.toml"}
+    expected = {p.name for p in ROOT.glob("*.hm")} | {"pyproject.toml"}
     expected = set(expected)
     expected |= {f"src/hyperethics/{p.name}" for p in (ROOT / "src" / "hyperethics").iterdir()
                  if p.suffix == ".py" or p.name == "py.typed"}
     expected |= {f"tests/{p.name}" for p in (ROOT / "tests").glob("*.py")}
+    expected |= {
+        p.relative_to(ROOT).as_posix() for p in (ROOT / "scripts").glob("*.py")
+    }
+    expected |= {"lean4/lakefile.toml", "lean4/lean-toolchain"}
+    expected |= {
+        p.relative_to(ROOT).as_posix()
+        for folder, patterns in (
+            (ROOT / "lean4", ("*.lean", "*.py")),
+            (ROOT / "lean4" / "Hyperethics", ("*.lean",)),
+        )
+        for pattern in patterns for p in folder.glob(pattern)
+    }
     assert set(MANIFEST["files"]) == expected

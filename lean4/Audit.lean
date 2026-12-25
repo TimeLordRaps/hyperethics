@@ -1372,3 +1372,54 @@ set_option pp.fullNames true
 #eval IO.println "HE_AXIOMS_BEGIN:compassion:Hyperethics.Compassion.fixtureMarginalsNotJoint"
 #print axioms Hyperethics.Compassion.fixtureMarginalsNotJoint
 #eval IO.println "HE_AXIOMS_END"
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.sharedRequiresUnanimity"
+#print axioms Hyperethics.CollectiveAgency.sharedRequiresUnanimity
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.patienthoodOptional"
+#print axioms Hyperethics.CollectiveAgency.patienthoodOptional
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.noEmptyConsensus"
+#print axioms Hyperethics.CollectiveAgency.noEmptyConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.opposingAgentPrecludesConsensus"
+#print axioms Hyperethics.CollectiveAgency.opposingAgentPrecludesConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.disagreementPrecludesConsensus"
+#print axioms Hyperethics.CollectiveAgency.disagreementPrecludesConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.unattributedPrecludesConsensus"
+#print axioms Hyperethics.CollectiveAgency.unattributedPrecludesConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.missingPrecludesConsensus"
+#print axioms Hyperethics.CollectiveAgency.missingPrecludesConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.unqualifiedRosterPrecludesConsensus"
+#print axioms Hyperethics.CollectiveAgency.unqualifiedRosterPrecludesConsensus
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.withheldCommitmentPrecludesShared"
+#print axioms Hyperethics.CollectiveAgency.withheldCommitmentPrecludesShared
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.collectiveSupportDoesNotEnact"
+#print axioms Hyperethics.CollectiveAgency.collectiveSupportDoesNotEnact
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.collectiveDissentDoesNotNegateApplicability"
+#print axioms Hyperethics.CollectiveAgency.collectiveDissentDoesNotNegateApplicability
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.noAuthorityNotApplicable"
+#print axioms Hyperethics.CollectiveAgency.noAuthorityNotApplicable
+#eval IO.println "HE_AXIOMS_END"
+
+#eval IO.println "HE_AXIOMS_BEGIN:collective_agency:Hyperethics.CollectiveAgency.observationDoesNotGrantApplicability"
+#print axioms Hyperethics.CollectiveAgency.observationDoesNotGrantApplicability
+#eval IO.println "HE_AXIOMS_END"

@@ -82,6 +82,10 @@ cannot be constructed without a named bridge. This package imports neither it no
 [hyperphysics](https://github.com/TimeLordRaps/hyperphysics), and no result below
 depends on either.
 
+For [Collective Moral Agency and the Hyperlaw seam](docs/collective_moral_agency.md),
+see the agent-attributed composition of judgments and commitments; patienthood
+is optional and law applicability remains a separate evidence question.
+
 For the proposed [Geometry of Compassion](docs/compassion_geometry.md), read the
 separate, evidence-bound joint prospect model. It is a FRAME extension, not a
 new axiom or moral ranking.

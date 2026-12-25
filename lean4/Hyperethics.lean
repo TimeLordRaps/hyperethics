@@ -24,3 +24,4 @@ import Hyperethics.AlternativeEvidence
 import Hyperethics.KnowledgeCascade
 
 import Hyperethics.Compassion
+import Hyperethics.CollectiveAgency
