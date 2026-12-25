@@ -1091,6 +1091,11 @@ def check_collective_agency_dependencies(deps: dict[str, tuple[str, set[str]]]) 
     _check_structural_dependencies(deps, "CollectiveAgency", "collective_agency")
 
 
+def check_collective_consent_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Finite native L4 projection, not real-world consent or authority."""
+    _check_structural_dependencies(deps, "CollectiveConsent", "collective_consent")
+
+
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Finite numerator proofs, not ethical calibration or a Python refinement proof."""
     _check_structural_dependencies(deps, "FiniteMeasure", "measure")
@@ -1122,6 +1127,7 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_measure_dependencies(deps)
     check_compassion_dependencies(deps)
     check_collective_agency_dependencies(deps)
+    check_collective_consent_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)
     check_consent_model_dependencies(deps)
@@ -1222,6 +1228,8 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     say(f"  {len(compassion)} conditional compassion geometry results rest on no hyperethics axiom")
     collective = [n for n, (k, _) in deps.items() if k == "collective_agency"]
     say(f"  {len(collective)} collective agency results rest on no hyperethics axiom")
+    collective_consent = [n for n, (k, _) in deps.items() if k == "collective_consent"]
+    say(f"  {len(collective_consent)} collective consent results rest on no hyperethics axiom")
     transitions = [n for n, (k, _) in deps.items() if k == "transition"]
     say(f"  {len(transitions)} proposed space-transition results rest on no hyperethics axiom")
     causal = [n for n, (k, _) in deps.items() if k == "causal"]

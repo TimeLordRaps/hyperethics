@@ -16,6 +16,23 @@ code bytes, not the truth of an ethical interpretation. Start with the
 [Lean audit limits](lean4/README.md#what-exit-zero-does-not-mean) before
 carrying a dated result to the current checkout.
 
+## 2026-12-25: native L4 collective consent projection
+
+The new `collective_consent` projection consumes a valid native L4/L3/L1 model
+and binds explicit agent/giver/grantee/provision identities to a collective
+proposition and native system. Actual modeled consent, rescission, sufficient
+information, convergence, meta-consent, authored frame, responsibility, and
+standing remain separate. A simultaneous gift and rescission is reported as
+unresolved chronology. The confinement review retains both the independent
+law finding and native projection without inferring authorization.
+
+Local full Python suite: 2,056 passed (74 new tests, including 61 dependency
+inventory controls). Lean audit: 393 theorems, including 15 new finite native
+collective-consent results; 37 original logical axioms, none added, no sorry.
+The native model counterexamples are structural results, not a proof of
+real-world consent or a Python refinement theorem.
+
+Manifest SHA-256: 04de80b4b2b393cb08ea74c95609ffabb064c9568d021eb3af0d17685b159a79.
 ## 2026-12-25: collective moral agency and Hyperlaw seam
 
 The collective agency FRAME stores per-agent reasons, positions, attribution,

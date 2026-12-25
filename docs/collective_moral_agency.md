@@ -103,3 +103,50 @@ Further work: actual identity and authority bindings, decision rules for
 non-unanimous groups, conflict between scopes, temporal revisions, procedure
 and appeal, independently observed enforcement, interoperability with native
 L4 consent and the exact existing love/compassion operators.
+
+
+
+## Native L4 binding (checked finite model)
+
+The collective relation can now be projected through the existing
+`hyperethics.consent.ConsentModel` using `collective_consent.project`. Every
+link declares an exact collective proposition, native L4 snapshot and native
+system. An actor may have a scoped `ProvisionLink` identifying a giver medium,
+a grantee medium and a provision; both must be native L3 minds, the provision
+must belong to the selected system, and the same giver may not be counted
+under two agent identities. The moral recipient may be a forest, a rock or a
+person; it is not automatically the grantee. Missing or unsubstantiated links
+do not assign any native consent predicate to an agent. The projection checks
+all native L1/L3/L4 axioms first and treats correspondence as supplied evidence,
+not authentication.
+
+- **Consent:** read the exact directional `consent` triple, and read the
+  separate giver/provision `rescinds` pair. If both are recorded, chronology
+  is unresolved: native L4 does not yet order acts. Neither a collective
+  commitment nor a predicted choice supplies actual consent.
+- **Meta-consent:** read the exact `meta_consent` triple, sufficiency and
+  convergence predicates. These remain independent of the actual gift and
+  of the agent's stated moral position. The native model enforces the
+  one-way information/convergence/bridge requirements.
+- **Hyper-consent:** obtain the system's native authority via its existing
+  total `authority_of` map and read the `hyper_consent` pair. Attributing
+  that authority to the collective requires a separate authorship finding
+  and frame correspondence. Native responsibility and standing are read
+  independently: even an authored frame with a responsible authority can
+  lack standing. A collective vote never manufactures standing.
+
+`law_bridge.assess_with_consent` binds a confinement case to the exact same
+collective proposition, and carries the legal assessment and native consent
+projection side by side. The jurisdiction-to-frame correspondence is
+independent; compliance does not provide consent, and even modeled standing
+never authorizes actual enforcement.
+
+The Lean `CollectiveConsent` module imports the existing **finite**
+`ConsentModels` and `CollectiveAgency` structures. It checks a concrete
+valid native countermodel where a unanimously committed collective coexists
+with meta-consent but no given consent, and where its independently attributed
+authorship coexists with responsibility but not standing. It also verifies
+a valid native model recording a gift and rescission simultaneously, without
+asserting temporal precedence. These are structural proofs and countermodels,
+not additional abstract L4 axioms, proof of Python refinement, or
+inferences about real-world agent identity, free will or consent.

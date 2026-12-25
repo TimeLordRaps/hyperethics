@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from .collective_agency import CollectiveMoralAgency, compose
+from .collective_consent import CollectiveConsentFinding, CollectiveConsentLink, project
 from .formation import Evidence, EvidenceState
 from .governance import Governance
 from .ground import _name
@@ -149,3 +150,34 @@ def check_governance_link(link: GovernanceLink) -> GovernanceLinkFinding:
     return GovernanceLinkFinding(
         link, operational_enact(link.system, link.amendment, link.authorization)
     )
+
+
+
+@dataclass(frozen=True, slots=True)
+class ConfinementConsentReview:
+    """Side-by-side legal and consent findings, not authorization to enforce."""
+
+    law: LawFinding
+    consent: CollectiveConsentFinding
+    jurisdiction_correspondence: Evidence
+
+    @property
+    def native_standing_for_bound_frame(self) -> bool:
+        return (
+            self.jurisdiction_correspondence.state is EvidenceState.SUPPORTED
+            and self.consent.frame_attribution_supported
+            and self.consent.native_standing
+        )
+
+
+def assess_with_consent(
+    case: Case, link: CollectiveConsentLink, jurisdiction_correspondence: Evidence
+) -> ConfinementConsentReview:
+    """Qualify the exact connection; neither reading supplies the other's evidence."""
+    if type(case) is not Case or type(link) is not CollectiveConsentLink:
+        raise TypeError("exact case and native link required")
+    if type(jurisdiction_correspondence) is not Evidence:
+        raise TypeError("expected Evidence")
+    if case.rule.collective != link.collective or case.rule.proposition_key != link.proposition_key:
+        raise ValueError("native link belongs to a different collective proposition")
+    return ConfinementConsentReview(assess(case), project(link), jurisdiction_correspondence)
