@@ -121,8 +121,7 @@ cointeract with. Collapsing the two would delete that distinction and make one
 commitment out of two. -/
 axiom Medium : Type
 
-/-- A position in L2's temporal chain: past, present, future, in derivative
-order.
+/-- A position corresponding to L2's time axis: past, present, future.
 
 DECLARED HERE, NOT IMPORTED. Since 2026-12-13 `Hyperethics.L2Will` has a
 three-valued `Will.TimeAxis`, but this layer does not identify `Index` with it:
@@ -147,13 +146,14 @@ way to defining minds, would be claiming the harder half as a lemma of the
 easier one. -/
 axiom normConscious : Medium → Norm
 
-/-- `norm-converges m`: the will states in the medium converge derivationally.
+/-- `norm-converges m`: the will states in the medium converge (historically
+called derivational convergence).
 
-Read against `Hyperethics.L2Will`'s temporal chain: the three positions on the
-time axis, in derivative order. What converges is a chain of states, which is why this
-predicate is on a medium rather than on a single will.
+L2's time axis gives positions, not derivatives or a dynamical law. Convergence
+is a predicate on a medium rather than on a single will-point; no convergence
+law follows from the product.
 
-OPAQUE, AND NO CONVERGENCE CRITERION IS SUPPLIED. L2 gives an order, not a limit.
+OPAQUE, AND NO CONVERGENCE CRITERION IS SUPPLIED. L2 enumerates positions, not a limit.
 `OpenObligations` records that the word is doing work no structure here does. -/
 axiom normConverges : Medium → Norm
 

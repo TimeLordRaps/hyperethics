@@ -51,7 +51,7 @@ from hyperethics.consent import (
     ORDER_TOKENS,
     RESCISSION,
     SAFETIES,
-    WILL_COMPONENTS,
+    WILL_COORDINATE_NAMES,
     ConsentModel,
     NotAConsentModel,
     _public_tokens,
@@ -68,8 +68,8 @@ from hyperethics.consent import (
     check_derives,
     compliance_is_consent,
     consent_is_a_contract,
+    consent_is_a_will_coordinate,
     consent_is_good,
-    consent_is_in_the_will_tensor,
     consent_is_meta_consent,
     consent_is_symmetric,
     consent_refuted_by,
@@ -918,11 +918,11 @@ def test_the_layer_carries_no_order_on_l3s_index() -> None:
     assert consciousness.INDICES
 
 
-def test_no_component_of_l2s_will_tensor_is_named_here() -> None:
-    """Consent is not one of the six, and the six are read from L2 itself."""
-    assert WILL_COMPONENTS == {c.value for c in will.Component}
-    assert consent_is_in_the_will_tensor(canonical_model()).status is Status.FAILS_IN_MODEL
-    assert not (_public_tokens() & WILL_COMPONENTS)
+def test_no_coordinate_of_l2s_will_space_is_named_here() -> None:
+    """Consent is not a declared coordinate; the vocabulary comes from L2 itself."""
+    assert WILL_COORDINATE_NAMES == {c.value for typ in (will.Axis, will.TimeAxis, will.ProgressionKind, will.Invariance) for c in typ}
+    assert consent_is_a_will_coordinate(canonical_model()).status is Status.FAILS_IN_MODEL
+    assert not (_public_tokens() & WILL_COORDINATE_NAMES)
 
 
 def test_enough_information_is_absorbed_and_not_analysed() -> None:

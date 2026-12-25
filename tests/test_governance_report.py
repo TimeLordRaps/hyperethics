@@ -77,13 +77,14 @@ def test_the_report_shows_the_independence_result():
     assert "UNEXPECTED" not in text
 
 
-def test_the_report_publishes_the_tensor_and_its_roles():
+def test_the_report_publishes_the_axes():
     """A reader who runs only this must see what a will is taken to be."""
     text = "\n".join(build_report())
     assert "L1 WILL" in text
     assert "temporal chain: past -> present -> future" in text
-    for role in ("state", "coefficient", "driving"):
-        assert role in text
+    assert "time × relation × invariance" in text
+    assert "ephemeral, indefinite, periodic" in text
+    assert "invariant, variable" in text
 
 
 def test_the_report_says_where_the_electrical_reading_went():

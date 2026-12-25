@@ -1,3 +1,4 @@
+# Historical six-slot transition interface; not a current L2 point model.
 """Native six-will state and evidence-bound transitions.
 
 This module implements the owner-form state
@@ -22,9 +23,9 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass, replace
 from enum import Enum
-from typing import TypeAlias
+from typing import ClassVar, TypeAlias
 
-from .will import NativeComponent, NativeWill
+from .legacy_will import LEGACY_WILL_SCHEMA, NativeComponent, NativeWill
 
 
 def _nonempty(value: str, field: str) -> None:
@@ -218,7 +219,9 @@ class WillTransitionEvidence:
 
 @dataclass(frozen=True, slots=True)
 class SixWillState:
-    """One native six-component state with identity and retained provenance."""
+    """One historical six-component state with identity and retained provenance."""
+
+    schema: ClassVar[str] = LEGACY_WILL_SCHEMA
 
     identity: WillIdentity
     revision: int

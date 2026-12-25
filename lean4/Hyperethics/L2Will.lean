@@ -76,9 +76,8 @@ two different axes, and the invariance axis holds both a coefficient (invariant)
 and the driving term (variable), so no role can be read off an axis.
 `Hyperethics.OpenObligations` records this under GC-4.
 
-`L2_will.hm` and the Python package `hyperethics.will` still declare the six
-components and the role division. This module now departs from that source on
-purpose, and says so here so that nobody mistakes the departure for drift.
+`L2_will.hm` and `hyperethics.will` now use the three-axis model too.
+Historical six-slot data remains explicitly isolated in `hyperethics.legacy_will`.
 -/
 
 /-- USER-DECLARED: "Time: past, present and future." -/

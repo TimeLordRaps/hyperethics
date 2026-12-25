@@ -77,6 +77,7 @@ def required_inputs() -> dict[str, str]:
         "docs/responsibility_principles.md", "validation/responsibility-countermodels.json",
         "docs/measurement_supply.md", "docs/native_space_bridge_contract.md",
         "docs/protective_native_boundary.md",
+        "docs/compassion_geometry.md", "docs/collective_moral_agency.md",
     ):
         expected[name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     for path in sorted((ROOT / "scripts").glob("*.py")):

@@ -4,7 +4,7 @@
 --
 -- Imports: L0_creation.hm (Realm, Norm), L1_entity.hm (the entity class AND
 --          norm-linguistic -- see ax-language-reaches-the-entity),
---          L2_will.hm (the will tensor and its temporal chain).
+--          L2_will.hm (the three-axis will point and its time axis).
 -- Cites:   grounded-hypercalculi, BY NAME AND FOR PLACEMENT ONLY -- see
 --          nd-language-calculus-is-here. Nothing in this file imports it,
 --          reproduces it, or depends on it.
@@ -123,7 +123,7 @@
 -- relations and quotation graphs are grounded-hypercalculi's language calculus,
 -- cited and not reproduced. This file states the foundation once; the calculus
 -- states itself once; neither borrows the other's subject matter. The same
--- placement rule sent the electrical reading of the will tensor out of L2.
+-- placement rule sent the historical six-slot electrical reading out of L2.
 --
 -- WHAT IS NOT READ OUT OF THE DECLARATION. "like myself", "Or Im just the
 -- timelord and thats one of my powers", and the rest of the self-description in
@@ -188,11 +188,10 @@ primitive Medium :: Type
     -- distinction and would make commitment 3 say one thing instead of two.
 
 primitive Index :: Type
-    -- A position in L2's temporal chain: past, present, future, the three state
-    -- components in derivative order.
-    -- DECLARED HERE, NOT IMPORTED. L2 orders its three state components but
-    -- declares no type of positions, so this layer supplies one rather than
-    -- citing something that is not there. Index carries NO ORDER, NO METRIC and
+    -- A position corresponding to L2's time axis: past, present, future.
+    -- DECLARED HERE, NOT IDENTIFIED WITH L2. The concrete L2 axis has three
+    -- positions, but L3's opaque Index is not asserted to be that type or to
+    -- have exactly three inhabitants. Index carries NO ORDER, NO METRIC and
     -- NO DIRECTION: it is a bare set of positions.
     -- IT STILL CARRIES NONE. ax-consciousness-precedes-time was added on
     -- 2026-09-21 and adds nothing to this type: it is a dependency BETWEEN Medium
@@ -209,11 +208,10 @@ opaque norm-conscious :: Medium -> Norm
     -- as a lemma of the easier one.
 
 opaque norm-converges :: Medium -> Norm
-    -- That the will states in the medium converge derivationally.
-    -- "Derivational convergence of will states" is read against L2's temporal
-    -- chain: the three STATE components in derivative order. What converges is a
-    -- chain of states, which is why this predicate is on a medium rather than on
-    -- a single will.
+    -- That the will states in the medium converge (historically called
+    -- derivational convergence). L2 gives time-axis positions, not derivatives
+    -- or a dynamical law. Convergence remains a predicate on a medium, not on
+    -- a single will-point; no convergence law is inherited from L2.
     -- OPAQUE. No convergence criterion is supplied, and nd-convergence-criterion
     -- records that as owed rather than letting the word explain itself.
 
@@ -543,7 +541,7 @@ opaque language-of ::
     -- productions, grammars and quotation graphs; this file says where a language
     -- COMES FROM and states no syntax at all. Neither borrows the other's subject
     -- matter -- the same placement rule that sent the electrical reading of the
-    -- will tensor out of L2 and into metamathethicology.
+    -- historical six-slot will schema out of L2 and into metamathethicology.
     -- IT IS A THIRD ASSUMED MAP, priced in GC-13 alongside medium-of and
     -- bearer-of, and it discharges nothing.
 

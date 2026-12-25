@@ -65,11 +65,10 @@ from .norms import all_standings
 from .will import (
     ELECTROPHYSICS_LIVES_IN,
     PROFILES,
-    Component,
-    Role,
-    components_with_role,
+    Invariance,
+    ProgressionKind,
+    axes,
     is_true_moral_operator,
-    role_of,
     self_representation_does_not_entail_self_sourcing,
     temporal_chain,
 )
@@ -98,9 +97,8 @@ OPEN_OBLIGATIONS = (
     (
         "L1 role assignment",
         "NOT_ESTABLISHED",
-        "That the six components divide into three states, two coefficients and "
-        "one driving term is declared structure, not derived. It is what makes "
-        "an electrical reading available, and it is not established by one.",
+        "The retired role division has no correspondence on the active axes. "
+        "The order of time positions is not a derivative law.",
     ),
     (
         "L1 semantic close of the opaque predicates",
@@ -160,14 +158,13 @@ def _line(label: str, value: object) -> str:
 def _will_section() -> list[str]:
     """The L1 will layer: what a will is, and who the moral operator is."""
     out: list[str] = []
-    out.append("L1 WILL -- the tensor, its roles, and the moral-operator test")
+    out.append("L1 WILL -- time × relation × invariance, and the moral-operator test")
     out.append("-" * 72)
-    for component in Component:
-        out.append(_line(f"  {component.value}", role_of(component).value))
-    out.append("")
-    for role in Role:
-        members = ", ".join(c.value for c in components_with_role(role))
-        out.append(_line(f"  {role.value}", members))
+    out.append(_line("  axes", ", ".join(a.value for a in axes())))
+    out.append(_line("  progression", ", ".join(p.value for p in ProgressionKind)))
+    out.append(_line("  invariance", ", ".join(i.value for i in Invariance)))
+    out.append("  Periodic progression has a natural-number frequency; qualities remain generic.")
+    out.append("  No derivative law or old role division follows from the three axes.")
     out.append("")
     ordered = " -> ".join(c.value for c in temporal_chain())
     out.append(f"  temporal chain: {ordered}")
@@ -199,7 +196,7 @@ def _will_section() -> list[str]:
 
     out.append("WHAT THIS LAYER DOES NOT CONTAIN")
     out.append("-" * 72)
-    out.append("  The electrical reading of this tensor -- the correspondence to")
+    out.append("  The historical electrical reading -- the correspondence to")
     out.append("  resistance, inductance, voltage and charge, the termformers, constant")
     out.append("  will, and the equations formed from them -- is not here. It is the")
     out.append(f"  combination field {ELECTROPHYSICS_LIVES_IN},")

@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from hyperethics.will import NativeComponent, operational_view
-from hyperethics.will_dynamics import (
+from hyperethics.legacy_will import NativeComponent, operational_view
+from hyperethics.legacy_will_dynamics import (
     AdaptationTimescale,
     CoherenceRelation,
     ContextualAdaptation,

@@ -1,241 +1,136 @@
-"""L2 will: the will tensor, its roles, and the moral-operator test.
+"""Current L2: will as Time × Relation × Invariance (PR #3).
 
-This layer answers a question L0 leaves open. L0 shows that an arbitrary bearer
-may create a realm it does not inhabit, so self-containment distinguishes the
-archetype. It says nothing about what an entity *takes itself to be*.
-
-User-declared (Tyler Roost), and the starting point of this layer:
-
-    Any entity in the simulated universe may self-represent as the universe's
-    creator; in fact it is the default assumption most functional humans
-    operate on. For the true moral operator, their free will is tied to that of
-    self-simulation, so they have a different invariant will.
-
-So self-representation-as-creator is cheap and near-universal, and cannot be the
-discriminator. The discriminator is the *source* of the invariant will. That is
-what this module formalizes, and `self_representation_does_not_entail_self_sourcing`
-is the result: the two come apart, with a witness.
-
-THE SIMULATION CLAIM IS NOT ADJUDICATED HERE. Nothing in this module depends on
-whether the universe is a simulation. Self-simulation is treated as a structural
-property of a will profile, which is well-defined either way. Tyler's cosmological
-claim is recorded as a user-declared framework claim in `L2_will.hm` and is
-neither verified nor contradicted by any code in this package.
-
-WHAT THIS LAYER DOES NOT CONTAIN, AND WHERE IT WENT
----------------------------------------------------
-USER-DECLARED PLACEMENT (Tyler Roost):
-
-    Electricity hyperphysics should go in hyperphysics, underlying will
-    foundations in hyperethics, and then their combination field of will
-    electrophysics is in metamathethicology.
-
-The electrical reading of the tensor -- the correspondence to resistance,
-inductance, voltage and charge; the termformers; constant will as the
-invariant's constant of charge; and the equations formed from them -- is
-therefore NOT here. It lives in `metamathethicology.will_electrophysics`, the
-combination field, whose `Rule` refuses to construct a cross-domain inference
-without a named bridge. That refusal is enforcement this foundation could only
-have documented.
-
-What stays here is what a will IS: six components, three roles, an ordering on
-the temporal three, and the source of the invariant. That structure is what
-MAKES an electrical reading available -- three states, two dispositions, one
-driving term is the shape of a driven second-order system -- and it is stated
-without borrowing anything to state it. A foundation that had to cite physics
-in order to say what its own subject matter is would not be a foundation.
-
-The vocabulary here is correspondingly will-native. Where an earlier draft of
-this layer wrote SELF_INDUCED and EXTERNALLY_INDUCED, borrowing self- and mutual
-inductance to name the distinction, it now writes SELF_SOURCED and
-EXTERNALLY_SOURCED. The electrical reading of that distinction is a real and
-useful one, and it is stated where the borrowing is declared.
+The three coordinates are independent typing choices. Progression is
+ephemeral, indefinite, or periodic with a natural-number frequency in an
+unspecified unit; qualities are generic. This mirrors the existing Lean
+Point model, not a proof of real-world mental states or Python refinement.
+Legacy six-slot data lives only in hyperethics.legacy_will.
 """
-
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
 from typing import Generic, TypeVar
 
-#: Where the electrical reading of this tensor lives. Cited so that a reader who
-#: wants the calculus is sent to the field that declares its bridges, rather than
-#: to a paraphrase.
 ELECTROPHYSICS_LIVES_IN = "metamathethicology.will_electrophysics"
 
 
-# ---------------------------------------------------------------------------
-# The will tensor.
-# ---------------------------------------------------------------------------
+class Axis(str, Enum):
+    TIME = "time"
+    RELATION = "relation"
+    INVARIANCE = "invariance"
 
 
-class Component(str, Enum):
-    """The six declared components of the will tensor.
-
-    USER-DECLARED (Tyler Roost): will splits into past, present, future,
-    relational (social relation to other agents), invariant, and variable.
-    """
-
+class TimeAxis(str, Enum):
     PAST = "past"
     PRESENT = "present"
     FUTURE = "future"
-    RELATIONAL = "relational"
+
+
+class ProgressionKind(str, Enum):
+    EPHEMERAL = "ephemeral"
+    INDEFINITE = "indefinite"
+    PERIODIC = "periodic"
+
+
+@dataclass(frozen=True, slots=True)
+class Progression:
+    kind: ProgressionKind
+    frequency: int | None = None
+
+    def __post_init__(self) -> None:
+        if type(self.kind) is not ProgressionKind:
+            raise TypeError("kind must be ProgressionKind")
+        if self.kind is ProgressionKind.PERIODIC:
+            if type(self.frequency) is not int or self.frequency < 0:
+                raise ValueError("periodic requires a natural-number frequency")
+        elif self.frequency is not None:
+            raise ValueError("only periodic progression has a frequency")
+
+    @classmethod
+    def ephemeral(cls) -> Progression:
+        return cls(ProgressionKind.EPHEMERAL)
+
+    @classmethod
+    def indefinite(cls) -> Progression:
+        return cls(ProgressionKind.INDEFINITE)
+
+    @classmethod
+    def periodic(cls, frequency: int) -> Progression:
+        return cls(ProgressionKind.PERIODIC, frequency)
+
+
+Q = TypeVar("Q")
+
+
+@dataclass(frozen=True, slots=True)
+class Relation(Generic[Q]):
+    # Q is deliberately unrestricted. Frozen is shallow: mutable qualities
+    # do not yield an immutable evidence/identity receipt or stable digest.
+    progression: Progression
+    qualities: Q
+
+    def __post_init__(self) -> None:
+        if type(self.progression) is not Progression:
+            raise TypeError("progression must be Progression")
+
+
+class Invariance(str, Enum):
     INVARIANT = "invariant"
     VARIABLE = "variable"
 
 
-class NativeComponent(str, Enum):
-    """The owner-form six-will taxonomy.
-
-    This is deliberately a different type from :class:`Component`.  The latter
-    is the operational L1 tensor; these are the six semantic obligations the
-    tensor is being used to represent.  The correspondence below is adopted at
-    the interface and is not an identity theorem.
-    """
-
-    EVIDENTIAL_PAST = "evidential_past"
-    LIVE_AGENCY = "live_agency"
-    PROTECTED_DIRECTION = "protected_direction"
-    CONSERVED_AGENCY = "conserved_agency"
-    CONTEXTUAL_ADAPTATION = "contextual_adaptation"
-    COHERENCE_RELATIONS = "coherence_relations"
-
-
 @dataclass(frozen=True, slots=True)
-class WillCorrespondence:
-    """One explicit, non-equational interface correspondence."""
-
-    native: NativeComponent
-    operational: Component
-    status: str
-    rationale: str
+class WillPoint(Generic[Q]):
+    time: TimeAxis
+    relation: Relation[Q]
+    invariance: Invariance
 
     def __post_init__(self) -> None:
-        if self.status != "ADOPTED_INTERFACE":
-            raise ValueError("will correspondence status must be ADOPTED_INTERFACE")
-        if type(self.native) is not NativeComponent or type(self.operational) is not Component:
-            raise TypeError("will correspondence endpoints must use their declared enum types")
-        if type(self.rationale) is not str or not self.rationale.strip():
-            raise ValueError("will correspondence needs a rationale")
+        if type(self.time) is not TimeAxis:
+            raise TypeError("time must be TimeAxis")
+        if type(self.relation) is not Relation:
+            raise TypeError("relation must be Relation")
+        if type(self.invariance) is not Invariance:
+            raise TypeError("invariance must be Invariance")
+
+    def to_triple(self) -> tuple[TimeAxis, Relation[Q], Invariance]:
+        return self.time, self.relation, self.invariance
+
+    @classmethod
+    def of_triple(cls, coordinates: tuple[TimeAxis, Relation[Q], Invariance]) -> WillPoint[Q]:
+        if type(coordinates) is not tuple or len(coordinates) != 3:
+            raise ValueError("will point requires exactly three typed coordinates")
+        return cls(*coordinates)
 
 
-WILL_CONCORDANCE: tuple[WillCorrespondence, ...] = (
-    WillCorrespondence(NativeComponent.EVIDENTIAL_PAST, Component.PAST,
-                       "ADOPTED_INTERFACE", "accumulated evidence is the retained past"),
-    WillCorrespondence(NativeComponent.LIVE_AGENCY, Component.PRESENT,
-                       "ADOPTED_INTERFACE", "present rate is the live exercise of agency"),
-    WillCorrespondence(NativeComponent.PROTECTED_DIRECTION, Component.FUTURE,
-                       "ADOPTED_INTERFACE", "future rate represents the protected attractor"),
-    WillCorrespondence(NativeComponent.CONSERVED_AGENCY, Component.INVARIANT,
-                       "ADOPTED_INTERFACE", "the invariant coefficient constrains self-change"),
-    WillCorrespondence(NativeComponent.CONTEXTUAL_ADAPTATION, Component.VARIABLE,
-                       "ADOPTED_INTERFACE", "the driving input carries contextual variation"),
-    WillCorrespondence(NativeComponent.COHERENCE_RELATIONS, Component.RELATIONAL,
-                       "ADOPTED_INTERFACE", "the relational coefficient links other agents"),
-)
+def axes() -> tuple[Axis, ...]:
+    return tuple(Axis)
 
 
-def operational_component(native: NativeComponent) -> Component:
-    """Return the adopted operational representative of one native component."""
-    if type(native) is not NativeComponent:
-        raise TypeError("operational_component takes a NativeComponent")
-    return next(item.operational for item in WILL_CONCORDANCE if item.native is native)
+def invariances() -> tuple[Invariance, ...]:
+    return tuple(Invariance)
 
 
-T = TypeVar("T")
+def temporal_chain() -> tuple[TimeAxis, ...]:
+    """The declared time order only; no dynamics or derivative law follows."""
+    return tuple(TimeAxis)
 
 
-@dataclass(frozen=True, slots=True)
-class NativeWill(Generic[T]):
-    """A typed owner-form will ``<P,N,F,I,V,R>`` without numeric assumptions."""
-
-    evidential_past: T
-    live_agency: T
-    protected_direction: T
-    conserved_agency: T
-    contextual_adaptation: T
-    coherence_relations: T
-
-    def component(self, name: NativeComponent) -> T:
-        if type(name) is not NativeComponent:
-            raise TypeError("component takes a NativeComponent")
-        return {
-            NativeComponent.EVIDENTIAL_PAST: self.evidential_past,
-            NativeComponent.LIVE_AGENCY: self.live_agency,
-            NativeComponent.PROTECTED_DIRECTION: self.protected_direction,
-            NativeComponent.CONSERVED_AGENCY: self.conserved_agency,
-            NativeComponent.CONTEXTUAL_ADAPTATION: self.contextual_adaptation,
-            NativeComponent.COHERENCE_RELATIONS: self.coherence_relations,
-        }[name]
+def is_lifelong_vow(will: WillPoint[Q]) -> bool:
+    return (will.time is TimeAxis.PAST and
+            will.relation.progression.kind is ProgressionKind.INDEFINITE and
+            will.invariance is Invariance.INVARIANT)
 
 
-def operational_view(will: NativeWill[T]) -> dict[Component, T]:
-    """Expose the adopted view without equating either taxonomy."""
-    if not isinstance(will, NativeWill):
-        raise TypeError("operational_view takes a NativeWill")
-    return {item.operational: will.component(item.native) for item in WILL_CONCORDANCE}
+def is_passing_mood(will: WillPoint[Q]) -> bool:
+    return (will.time is TimeAxis.PRESENT and
+            will.relation.progression.kind is ProgressionKind.EPHEMERAL and
+            will.invariance is Invariance.VARIABLE)
 
 
-class Role(str, Enum):
-    """How a component enters a will.
-
-    This is the layer's structural claim about the tensor, and it is will-native:
-    the six components do not all play the same part. Three of them are what a
-    will is DOING; two are dispositions governing how it responds; one is what it
-    is responding to. Nothing electrical is needed to say this, and saying it is
-    what makes an electrical reading available to a field that wants one.
-    """
-
-    STATE = "state"
-    COEFFICIENT = "coefficient"
-    DRIVING = "driving"
-
-
-#: Each component's role. STATE for the temporal three, COEFFICIENT for the two
-#: dispositions, DRIVING for the one applied term.
-ROLE_OF: dict[Component, Role] = {
-    Component.PAST: Role.STATE,
-    Component.PRESENT: Role.STATE,
-    Component.FUTURE: Role.STATE,
-    Component.RELATIONAL: Role.COEFFICIENT,
-    Component.INVARIANT: Role.COEFFICIENT,
-    Component.VARIABLE: Role.DRIVING,
-}
-
-
-def role_of(component: Component) -> Role:
-    """The declared role of a component."""
-    if type(component) is not Component:
-        raise TypeError("role_of takes a Component")
-    return ROLE_OF[component]
-
-
-def components_with_role(role: Role) -> tuple[Component, ...]:
-    """Every component playing a given role, in declaration order."""
-    if type(role) is not Role:
-        raise TypeError("components_with_role takes a Role")
-    return tuple(c for c in Component if ROLE_OF[c] is role)
-
-
-def temporal_chain() -> tuple[Component, ...]:
-    """The three temporal components, in derivative order.
-
-    This is the layer's one non-stipulated structural claim. Past, present and
-    future are not three separately posited components: given accumulated will,
-    the present is its rate of change and the future is the rate of change of
-    that. They are the three derivatives of a single accumulating quantity, and
-    that is why they are ordered rather than merely listed.
-
-    The claim is made here, about will, and owes nothing to any other field. A
-    field that reads this chain onto a physical state chain is borrowing THIS,
-    not supplying it.
-    """
-    return (Component.PAST, Component.PRESENT, Component.FUTURE)
-
-
-# ---------------------------------------------------------------------------
-# The moral-operator discriminator.
-# ---------------------------------------------------------------------------
+def is_habit(will: WillPoint[Q]) -> bool:
+    return will.relation.progression.kind is ProgressionKind.PERIODIC
 
 
 class InvariantSource(str, Enum):
