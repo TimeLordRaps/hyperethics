@@ -42,7 +42,7 @@
     "src/hyperethics/interchange.py": "76fc96dd1d3f1a747d80606aa8cd66150cc91810add0a02ef6d6f4e4a457dbd3",
     "src/hyperethics/joint_access.py": "6666a51499d23c6e9422b5e2bc683f458291046c3962b2472eb254fd892afdd1",
     "src/hyperethics/joint_conduct.py": "a74cdef9edd4dcc3204d46b65476f43202b3403df7be14d81b11ecdb3a52f411",
-    "src/hyperethics/law_bridge.py": "0d0a495bc5f1c8f1bfd9c8c9bee8a5bb416be971209ed95574605651ccfe2337",
+    "src/hyperethics/law_bridge.py": "297f8f86a97a8f8c812321bf9d8f7d8929b86957eb4faf02b9551ed08e5116eb",
     "src/hyperethics/laws.py": "962af1b3852d0944c122d8f33a22c393da7b8e3f3e920b04a5ec7c6c1448a4a1",
     "src/hyperethics/legacy_will.py": "7ee4dc067723bd9e74ee1f0aa57ca0d6a2581351de7ceeee24d1a72e7bbfe629",
     "src/hyperethics/legacy_will_dynamics.py": "dd5a0ba46d10e94b6960cf9e5de3101a840301f1990ddb6ca335814934872eaa",
@@ -100,7 +100,7 @@
     "tests/test_capture.py": "3aad508eb4de0f9ab62764595e29a785a993345be2a5d757fdcd1c6edbe0f7cf",
     "tests/test_causal_evidence_protocol.py": "6219f995f9835f268147ebb89979b7b00295115e2ad903d00800a29075bd8761",
     "tests/test_causal_identification_proof_audit.py": "9f58b6cbf7e37ad77305fa5be9a2fc257964dd4dabf53ff42fa9a2b49f2486f6",
-    "tests/test_collective_agency.py": "2d3ac5b20830ce8e83caef33acedcd2999a2994ced657e350d92d450d6cfdf08",
+    "tests/test_collective_agency.py": "8eedd934a2cd5276986badef21bff4bd9357794c24a6cb088fba75b863f6c34a",
     "tests/test_collective_agency_proof_audit.py": "43dc89d33231fa223c6ba3c76b53686ee1911cfd8bf508ab1c683a962fea07ef",
     "tests/test_collective_consent.py": "aefde016b01999ab9614c0fe3c9c9ef3e51fe2cb1a7ef7c3e5b3a00ab58f60a8",
     "tests/test_collective_consent_proof_audit.py": "bb78a9429e1dd9254490a478298550060fec2d458d850d9d4e18f0e87d571b7f",
@@ -178,7 +178,7 @@
     "lean4/lakefile.toml": "a597e1bf194aea2a2dc9ebc283f2f2c4a4f99a97df81d2640c65aef85bd369f4",
     "lean4/lean-toolchain": "6faf6530819a0bc6d6092a2d9b974ea8e8adfec955d0e51e02e1f82734264d14",
     "lean4/Audit.lean": "5d9a171dd4c97001813239f43850ef3a79aec475674e50b6f536a423235a0cd3",
-    "lean4/Hyperethics.lean": "d9bd2130001e420c51db9ba64f203febe3a6e102afe29f3399b6c8dfe997381c",
+    "lean4/Hyperethics.lean": "64ae1a74efbd25e43beb64f48b6b7bf18e5d7b08bbf258f2db5df4bbdab48585",
     "lean4/audit.py": "7c27858c23a9bcb722daccb59766cc28f8480086ae1ea721c0416e7acc1bd35a",
     "lean4/Hyperethics/AlternativeEvidence.lean": "c175ce41a6a1770146ae06133c299d9cfe59874e09e99115b13cfe007467b3e8",
     "lean4/Hyperethics/AlternativeNecessity.lean": "78ce1c431f7d0f1c48f597c48a742edd86162c83282ce67e2dd0dd14541cfed7",
@@ -208,5 +208,5 @@
     "lean4/Hyperethics/SpaceTransition.lean": "ce4956e0884489e2d0eeafcaa3a5e92f4f297a252ffffbcc147846fb744a5961",
     "lean4/Hyperethics/WillCarrier.lean": "4d18e0346d5e87d92ccd071f654f100565fc4b35bbc2cd498225089f2696c914"
   },
-  "manifest_sha256": "04de80b4b2b393cb08ea74c95609ffabb064c9568d021eb3af0d17685b159a79"
+  "manifest_sha256": "2f499d663e01d0be0606b5eddf41c2c6691eb0d30f5f81352dc37e06ec783ce2"
 }

@@ -32,7 +32,8 @@ collective-consent results; 37 original logical axioms, none added, no sorry.
 The native model counterexamples are structural results, not a proof of
 real-world consent or a Python refinement theorem.
 
-Manifest SHA-256: 04de80b4b2b393cb08ea74c95609ffabb064c9568d021eb3af0d17685b159a79.
+Manifest SHA-256: 2f499d663e01d0be0606b5eddf41c2c6691eb0d30f5f81352dc37e06ec783ce2.
+The first recording hashed three files with a stray Windows line ending; this digest is of the committed bytes.
 ## 2026-12-25: collective moral agency and Hyperlaw seam
 
 The collective agency FRAME stores per-agent reasons, positions, attribution,
