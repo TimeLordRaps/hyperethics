@@ -308,8 +308,8 @@ def test_love_is_a_difference_between_a_state_and_the_one_after_it():
                     assert L.change_made(world, agent, patient) == L.contribution(world, agent, patient)
 
 
-def test_the_rhythm_components_are_the_six_components_of_a_will():
-    from hyperethics.will import Component
+def test_the_rhythm_components_are_the_six_components_of_a_legacy_will():
+    from hyperethics.legacy_will import Component
 
     assert L.WILL_COMPONENTS == tuple(component.value for component in Component)
     assert set(L.MOVED_BY_LOVE) < set(L.WILL_COMPONENTS)

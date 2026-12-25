@@ -1,5 +1,10 @@
 # Architecture and research ancestry
 
+**Will migration note (2026-12-22):** the original six-slot role division and
+electrical-reading references below describe the historical design or dated
+evidence. They do not supply the current three-axis L2, a conversion to it, or
+a current validation result. See the root README and migration guide.
+
 Status: implemented L0 ground, L1 will and L2 governance, plus a proposed layer
 stack. Date: 2026-09-20 for L0 and L1, 2026-10-11 for L2. This is not a proof of the
 research program, and no part of the stack above L2 is implemented.

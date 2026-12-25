@@ -1,5 +1,10 @@
 # Local validation receipt
 
+**Will migration note (2026-12-22):** the original six-slot role division and
+electrical-reading references below describe the historical design or dated
+evidence. They do not supply the current three-axis L2, a conversion to it, or
+a current validation result. See the root README and migration guide.
+
 Read each entry as a dated claim about its recorded source, inputs and checks.
 The `.benchmarks/` paths below name ignored local logs; those logs are not
 tracked or included in the source archive, so a public reader cannot open them
@@ -10,6 +15,71 @@ code bytes, not the truth of an ethical interpretation. Start with the
 [layer map](README.md#start-here) and
 [Lean audit limits](lean4/README.md#what-exit-zero-does-not-mean) before
 carrying a dated result to the current checkout.
+
+## 2026-12-25: native L4 collective consent projection
+
+The new `collective_consent` projection consumes a valid native L4/L3/L1 model
+and binds explicit agent/giver/grantee/provision identities to a collective
+proposition and native system. Actual modeled consent, rescission, sufficient
+information, convergence, meta-consent, authored frame, responsibility, and
+standing remain separate. A simultaneous gift and rescission is reported as
+unresolved chronology. The confinement review retains both the independent
+law finding and native projection without inferring authorization.
+
+Local full Python suite: 2,056 passed (74 new tests, including 61 dependency
+inventory controls). Lean audit: 393 theorems, including 15 new finite native
+collective-consent results; 37 original logical axioms, none added, no sorry.
+The native model counterexamples are structural results, not a proof of
+real-world consent or a Python refinement theorem.
+
+Manifest SHA-256: 2f499d663e01d0be0606b5eddf41c2c6691eb0d30f5f81352dc37e06ec783ce2.
+The first recording hashed three files with a stray Windows line ending; this digest is of the committed bytes.
+## 2026-12-25: collective moral agency and Hyperlaw seam
+
+The collective agency FRAME stores per-agent reasons, positions, attribution,
+commitments and explicit rosters; patienthood is optional metadata, not a
+precondition. The law bridge checks independent enactment/authority/scope
+findings and delegates modeled amendment qualification to the existing native
+governance gate. Neither agreement nor case assessment grants actual authority.
+The proof audit adds thirteen structural theorems (378 total; no new logical
+axioms or admitted proofs). The finite model is not a Python refinement or a
+proof of moral value, rights, authentic consent or enforceable law.
+
+Source-manifest coverage follows the existing broader build_manifest inventory
+(specs, scripts, Python and Lean sources and tests). The legacy regeneration
+entry point now delegates to it; the canonical digest algorithm is unchanged.
+This is a new receipt, not a rewrite of historical receipts. The source archive
+also explicitly includes test helpers, including randomsys.py.
+
+Manifest SHA-256: dade7302e534fac4bbe3ae959db13c82cdd5377565be920f1bd02fe7d8b75049.
+Local full Python suite: 1,982 passed (Python 3.11); 89 are new focused tests.
+Source distribution guard: 237 reproduction files checked.
+## 2026-12-22: three-axis will synchronization and compassion FRAME
+
+Local review candidate based on `9785d0b` (merged PR #3 included).
+The source declaration, Python point API, default reports, and existing Lean
+model agree on Time × Relation(Q) × Invariance. Removed the active six-slot
+role axiom and primitive; historical transitions moved to explicitly named
+legacy modules without changing their recorded digest semantics. No automatic
+conversion is supplied. Consent vocabulary guards now follow the current axes.
+The [compassion framework](docs/compassion_geometry.md) is a separate FRAME
+assessment of finite joint prospective plans, not an inference from coordinates.
+
+Full Python suite: **1892 passed, zero failures** (23.50 seconds, command
+`python -B -m pytest -q -o addopts='' -p no:cacheprovider`).
+Initial declaration-census failure exposed the expected removal of Role and
+ax-role-division; the census now explicitly accounts for both retired declarations.
+The focused migration/geometry/consent/audit run passed 246 tests before that
+census update. Source and changed-test lint checks passed.
+Pinned Lean 4.14.0 normal audit (`cd lean4; python -u audit.py --timeout 180`)
+passed: 27 source files, 365 theorems, 271 definitions/abbreviations,
+144 declared assumptions, 43 open obligations, no admitted proofs.
+Nine conditional compassion theorems rest on no Hyperethics axioms. Existing
+will proofs are unchanged; no empirical, moral, or Python refinement proof
+is implied. The selected-source manifest binds 150 files, digest
+`5b8f5ed8d0025540bd6feaeed66798ac41d621700bd2e2b8b868d89ccdc6ee3d`.
+All checks ran locally; no source distribution or release was built.
+
 
 ## 2026-09-27: checkpoint 115 contact/agency counterexample
 

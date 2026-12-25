@@ -255,3 +255,29 @@ That the new ordering is correct. It is Tyler's declaration, and the sources
 record it as one. The argument in §3 shows the old ordering contradicted the
 dependency structure the files already had; it does not show the new ordering is
 the only coherent one, and no layer of this package argues that it is.
+
+## Will schema v3: Time × Relation × Invariance
+
+PR #3 adopted the three-axis Lean `Point` on 2026-12-13. The corresponding
+source and Python surfaces now agree at the concrete point-model level. The
+abstract WillCarrier and L1/L2 will-of seam remain opaque; no equivalence
+of that carrier with the concrete Point is claimed. Use `hyperethics.will.WillPoint`
+with typed `TimeAxis`, `Relation(Progression, qualities)`, and `Invariance`.
+A natural-number frequency is permitted only for periodic progression;
+no time unit is assumed. Qualities are generic; frozen Python records do not
+freeze mutable Q values or establish evidential identity or a stable digest. The obsolete six-slot constructor, role mapping,
+and owner/operational interfaces are not exported from `hyperethics.will`
+or the package root.
+
+Historical evidence readers must import `hyperethics.legacy_will` and
+`hyperethics.legacy_will_dynamics` explicitly. The previous six-coordinate
+schema and effect receipts are preserved there as historical definitions; they
+are not a conversion to the new point model. Existing records require an
+explicitly assessed correspondence to the new typed fields, not a silent
+mapping or a derivative-law assumption. Consent remains an independent L4
+predicate; an arbitrary relation quality does not authorize action.
+
+The separately open historical love-operator PR #2 at 36268f5 still relies
+on six-component value rhythms (checked 2026-12-22). Its prospective bridge
+requires a separate migration and review before merging; this branch does not
+modify that PR.

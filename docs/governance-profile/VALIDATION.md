@@ -1,5 +1,10 @@
 # Local validation receipt
 
+**Will migration note (2026-12-22):** the original six-slot role division and
+electrical-reading references below describe the historical design or dated
+evidence. They do not supply the current three-axis L2, a conversion to it, or
+a current validation result. See the root README and migration guide.
+
 ## Certified-intellidynamics supplement (2026-10-18)
 
 On branch `codex/certified-intellidynamics`, CPython 3.12.8 on Windows,

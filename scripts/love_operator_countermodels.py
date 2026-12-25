@@ -439,7 +439,9 @@ def change_made(world: World, agent: str, patient: str) -> F:
     return after(world, agent, patient).weight[patient] - world.weight[patient]
 
 
-# The six components of a will, cited by name from hyperethics.will.Component.
+# The six components of the legacy will, cited by name from
+# hyperethics.legacy_will.Component. The current L2 will has three axes
+# (hyperethics.will); nothing here translates between the two.
 WILL_COMPONENTS = ("past", "present", "future", "relational", "invariant", "variable")
 # USER-DECLARED (2026-12-04): love impacts "the present, and variational will,
 # seemingly with no effect on invariant will".

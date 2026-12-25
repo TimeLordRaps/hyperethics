@@ -21,3 +21,8 @@ import Hyperethics.SpaceTransition
 import Hyperethics.CausalIdentification
 import Hyperethics.AlternativeNecessity
 import Hyperethics.AlternativeEvidence
+import Hyperethics.KnowledgeCascade
+
+import Hyperethics.Compassion
+import Hyperethics.CollectiveAgency
+import Hyperethics.CollectiveConsent

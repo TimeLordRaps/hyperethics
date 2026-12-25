@@ -161,7 +161,7 @@ convenience suggests.
 | `Hyperethics/WillCarrier.lean` | the `Will` carrier alone: 1 axiom, zero theorems | nothing |
 | `Hyperethics/L1Entity.lean` | the abstract L1 theory: 4 logical axioms, 8 derives | `L0Creation`, `WillCarrier` |
 | `Hyperethics/EntityModels.lean` | the L1 separations and independence | **nothing** |
-| `Hyperethics/L2Will.lean` | the will tensor, roles, and the discriminator | **nothing** |
+| `Hyperethics/L2Will.lean` | will as time × relation × invariance, and the discriminator: 12 results, no hyperethics axiom | **nothing** |
 | `Hyperethics/Seam.lean` | the seam from an L1 entity to an L2 will: 1 axiom, zero theorems | `L1Entity` |
 | `Hyperethics/L3Consciousness.lean` | the abstract L3 theory: 15 logical axioms, 23 derives | `Seam` |
 | `Hyperethics/MindModels.lean` | the L3 separations and independence | `EntityModels` |
@@ -173,6 +173,7 @@ convenience suggests.
 | `Hyperethics/CausalIdentification.lean` | nine finite, axiom-free Boolean causal-identification, mediation and outcome-separation results | core only |
 | `Hyperethics/AlternativeNecessity.lean` | four axiom-free conditional witness, incomplete-search, and burden-scope results | core only |
 | `Hyperethics/AlternativeEvidence.lean` | four axiom-free four-state candidate support/aggregate translation results | `AlternativeNecessity` |
+| `Hyperethics/KnowledgeCascade.lean` | knowing and believing, ideas, decisions and knowledge cascades: 34 results, no hyperethics axiom | `L2Will` |
 | `Hyperethics/OpenObligations.lean` | 40 open obligations, as inert data | nothing |
 | `Audit.lean` | `#print axioms` for inventoried results, plus republished counts | `Hyperethics` |
 | `audit.py` | the driver that reads those reports and checks them | stdlib only |
@@ -266,6 +267,152 @@ structure instead of by restraint. The fact is re-established one layer up:
 `willRepresentationOf`, and the audit checks **the import line itself**, because
 if it were ever dropped the unused check would go quiet without any test failing.
 
+## Knowledge cascades and will
+
+`Hyperethics/KnowledgeCascade.lean` translates the working note *Knowledge
+cascades and will in hyperethics* (Tyler Roost, 2026-12-12). The note is not yet
+a `.hm` declaration, so the module declares **no axiom**: each of its 34 results
+is checked by the audit to rest on Lean's own logical axioms and nothing of
+hyperethics. The audit inventories them under the report kind
+`knowledge_cascade`, and `tests/test_knowledge_cascade_proof_audit.py` checks that
+inventory.
+
+The note's model of will is no longer here. On 2026-12-13 Tyler directed that it
+**replace** L2's six-component will vector, so it now lives in
+`Hyperethics/L2Will.lean` as `Will.Point`, with its eight results under the
+report kind `will`. The audit now inventories that kind in full
+(`check_will_dependencies`), and `tests/test_will_proof_audit.py` checks it.
+
+### Tyler's statements
+
+These are recorded as stated; the module's docstrings mark them USER-DECLARED.
+
+- Any claim is tracked for whether it is true and whether it is held; first-person
+  access ("you can see from your own frame that the claim is true") separates
+  knowing from believing correctly.
+- The four named cases and their rows: known (true, held, seen), true but unknown
+  belief (true, held, not seen), unheld truth, false belief.
+- You can know something is not true and believe it anyway, with knowledge
+  reasoned from the outcome and belief anchored in direct experience, neither
+  overriding the other (the two-trees example).
+- Ideas sit on a worth axis, not a truth axis; holding an idea is holding a belief
+  about its worth.
+- Decisions draw on knowledge, beliefs and ideas, weighted by values, preferences,
+  goals and will.
+- Will is time (past, present, future) × relation (ephemeral, indefinite or
+  periodic, with qualities such as coherence and resonance) × invariance, and
+  each will is a point in that space. The vow, mood and habit illustrations.
+- (2026-12-13) This replaces L2's original six-component will vector rather than
+  sitting beside it: "I think we replace the original will 6 vector with our
+  spectrum dimensions".
+- A knowledge cascade passes from knowledge to belief to ideas to decisions, and
+  in a hyperfield between layers.
+
+### Modelling choices
+
+Each of these is a place the model may not match what Tyler meant.
+
+1. **Access is all-or-nothing, factive, and inside belief.** `Stance.Admissible`
+   requires a seen claim to be true and held. The note leaves partial access open.
+2. **A fifth row, `unheldFalsehood`.** The note's table names four rows; the
+   admissible space has five, so the false-and-unheld row is added and named
+   here. Tyler's own fifth case is *not* this row: it relates a claim, its
+   negation and two channels (`KnowsFalseBelievesAnyway`).
+3. **Exactly two channels, experience and reasoning.** The note names these two
+   sources; it does not say there are no others.
+4. **In the tree example, "passed through" is false.** Knowledge is factive, so a
+   model in which reasoning *knows* the passage was impossible must make it false.
+   This settles nothing about what happened.
+5. **Neutral identifiers for evaluative words.** The audit's
+   `nd-good-from-immanence` guard bars "good", "value" and "prefer" in names, so
+   good/bad is `Worth.worthy`/`Worth.unworthy` and values, preferences and goals
+   share one field, `weights`.
+6. **Relation qualities are a type parameter**, a frequency is a natural number,
+   and invariance is two-valued. The note leaves the qualities open and does not
+   say whether invariance is graded.
+7. **How the replacement reads the old components.** Past, present and future
+   are taken to be the time axis's three positions, invariant and variable the
+   invariance axis's two, and `relational` the relation axis. Tyler said to
+   replace the vector; this correspondence is the translation's reading of what
+   carried over, and it is what the next subsection's "no home" list rests on.
+8. **The cascade only adds.** It is the closure of new knowledge under a link
+   relation; retraction is not modelled, and `retractionNeedsNonMonotoneStages`
+   shows where it would enter. Monotonicity downstream is a stated condition
+   (`Pipeline.StagesMonotone`), not a claim.
+
+### The six components replaced
+
+Until 2026-12-13 `L2Will` enumerated six will components (past, present,
+future, relational, invariant, variable) and gave each a role: state,
+coefficient or driving, divided 3/2/1. It now states will as time × relation ×
+invariance and nothing else.
+
+| Retired | Now |
+|---|---|
+| `Will.Component`, `components` | `Will.Point Q`, a point in `TimeAxis × Relation Q × Invariance` |
+| `temporalChain : List Component` | `temporalChain : List TimeAxis`, proved to list each time position once (`temporalChainIsTheTimeAxis`) |
+| `relational`, one component with no structure | the relation axis: a progression (ephemeral, indefinite, periodic with a frequency) and qualities |
+| `invariant`, `variable` | the two ends of the invariance axis |
+| `Role`, `roleOf`, `componentsWithRole` and four role results | nothing |
+| `KnowledgeCascade`'s bridge (`axisOf`, `axesCutAcrossRoles` and two more) | nothing: there is one model now, so nothing to bridge |
+
+What has no home in the new axes:
+
+- **The role division.** The old coefficient pair, `relational` and
+  `invariant`, now lies on two different axes, and the invariance axis holds
+  both a coefficient (`invariant`) and the driving term (`variable`). No role is
+  a function of an axis, so the translation no longer states the division.
+  `OpenObligations` records `GC-4` as not statable here.
+- **The three-two-one shape** that the electrical reading in
+  `metamathethicology.will_electrophysics` reads onto a driven second-order
+  system. Nothing here supplies it now.
+- **`relational` as one undivided component.** The relation axis is finer: two
+  wills can share a relation's progression and differ in its qualities.
+
+The discriminator (`InvariantSource`, `isTrueMoralOperator` and its four
+results) is unchanged: it reads where an invariant will comes from, which no
+coordinate of a point records. PR #3 initially changed Lean only; `L2_will.hm` and `hyperethics.will`
+now agree on the three axes. Historical role computations are available solely
+via the explicit legacy modules, without automatic conversion.
+
+### Conjecture
+
+The note marks one link as Claude's proposal, not Tyler's: that a will's
+invariance sets how far a cascade can move it. It is the definition
+`InvariantWillsHold`, a property an update rule may or may not have. The two
+results that use it take it as a named hypothesis; `conjectureIsNotForced` and
+`conjectureAllowsMovingVariableWills` show it is a real constraint that still
+leaves variable wills free to move.
+
+### What is proved
+
+- The five cases partition the admissible stances, one stance per case
+  (`rowsAreAdmissible`, `classifyRecoversRow`, `admissibleStanceIsItsRow`), and
+  known holds exactly when true, held and seen (`knownIffAllThree`).
+- A single consistent channel cannot know a claim is false and hold it
+  (`oneChannelCannotKnowFalseAndBelieve`); the tree example satisfies the fifth
+  case with both channels admissible and consistent; so the fifth case is
+  consistent **only** across separate channels
+  (`fifthCaseIsConsistentOnlyAcrossChannels`). Its believed claim is false, so it
+  refines the false-belief row (`fifthCaseBeliefIsAFalseBelief`).
+- Idea consistency is belief consistency with flipped worth in place of negation,
+  and a consistent rating says exactly what is held (`ratingFaithful`); the
+  consistency hypothesis is needed (`ratingNeedsConsistency`).
+- In `L2Will`: will is exactly its three coordinates (`willIsTheProduct`), and
+  no axis is a function of the other two (`invarianceIsNotFixedByTimeAndRelation`
+  and its two siblings). A vow and a mood differ on all three axes; a habit is
+  neither and spans both ends of invariance.
+- The step-indexed cascade is sound and complete for reachability
+  (`cascadeSound`, `cascadeComplete`) and monotone in steps and in what is
+  learned. A cascade that reaches a layer none of its seed lies on has used a
+  link between layers (`crossingLayersNeedsACrossLink`), and such cascades exist
+  (`cascadesCanCrossLayers`). With monotone stages a longer cascade never drops a
+  rated idea (`longerCascadeKeepsRatedIdeas`).
+
+What is not here: decisions are any function of their inputs, because the note
+leaves open how values, preferences and goals meet will's three axes, and no
+result says what a hyperfield's layers are beyond a labelling of claims.
+
 ## The three things the audit is actually asking
 
 **1. Do the derives rest on what the source says they do?** `L0_creation.hm`
@@ -314,10 +461,12 @@ that found `axTomViaLanguage` in either crossing would have found the translatio
 smuggling the route into the class, and it fails rather than reporting it.
 
 **2. Are the finite results free of the axioms they are about?** Sixty-nine L0
-results, nineteen L1 results, eight L2 results and fifty L3 results. All report
+results, nineteen L1 results, twelve L2 results and fifty L3 results. All report
 Lean's own logical axioms and no hyperethics axiom. (This said twenty L0
 structures, nineteen L1 structures and twenty-five L3 structures until
-2026-09-23. The audit counts results, not structures. Thirty-three of the L0
+2026-09-23. The L2 figure was eight until 2026-12-13, when the six-component
+tensor and its four role results gave way to will as time × relation ×
+invariance and its eight results. The audit counts results, not structures. Thirty-three of the L0
 results are `OneRealm`'s, added that day, and the L3 figure was stale before
 then: `VALIDATION.md` records thirty-seven L3 results at the fourth declaration
 and fifty since the fifth. Sixteen more L0 results are `OperationModels`',
@@ -475,7 +624,8 @@ mirroring what `tests/test_will.py`, `tests/test_entity.py` and
   them and no derive resting on the fifth axiom, until Tyler corrected it later
   that day.)
 - No borrowed electrical term: `induct`, `ohm`, `henry`, `farad`, `volt`,
-  `capacit`, `resist`. The electrical reading of the will tensor lives in
+  `capacit`, `resist`. The electrical reading of the six-component will tensor
+  lives in
   `metamathethicology.will_electrophysics`, and a borrowing hides in names long
   after it has been removed from imports.
 

@@ -10,10 +10,11 @@ one commit. It must name that commit on a line of the form
 the head under review. A description that says how many files the head tracks,
 as `tracked inventory is N files`, must give the number the head's tree holds.
 
-The tree is read from the platform, never checked out: this runs from the base
-branch under `pull_request_target`, holding a token, so nothing from the pull
-request is executed or even written to disk. The description is data too; it
-reaches this script as a file, never spliced into a command.
+The tree is read from the platform, never checked out: this runs from the default
+branch, woken under `workflow_run` once the pull request's notification finishes,
+holding a token, so nothing from the pull request is executed or even written to
+disk. The description is data too; it is read again from the API and reaches this
+script as a file, never spliced into a command.
 
 This is verifier's `describes-head` distilled to the invariant every repository
 shares. verifier's own version also holds the description to its domain ranges

@@ -5,7 +5,7 @@
 -- Imports: L0_creation.hm (ground, immanence, the self-containment operant),
 --          L1_entity.hm (norm-entity, and ONLY as the domain of the seam --
 --          see opaque will-of in Section I). NO OTHER DECLARATION IN THIS FILE
---          NAMES AN L1 TERM -- the tensor, the roles and the discriminator are
+--          NAMES AN L1 TERM -- the axes and the discriminator are
 --          stated without one -- which is why the dependency is a single line.
 --          Prose below discusses norm-entity in three further places; the
 --          distinction between using a term and discussing it is the same one
@@ -66,13 +66,13 @@
 -- about history rather than about structure, and no structure here can bear
 -- it. NOTHING IN THIS LAYER DEPENDS ON IT.
 --
--- Status: FORM (tensor, roles, discriminator, one conclusive refutation;
+-- Status: FORM (axes, discriminator, one conclusive refutation;
 --         Section IV: the archetype architect, three conclusive refutations
 --         and three open obligations);
 --         FRAME residuals documented, NOT discharged:
 --           - that an ENTITY has a will at all (the seam, opaque will-of,
 --             narrowed to entities on 2026-09-21 and discharged by nothing),
---           - that the six components divide 3/2/1 as declared,
+--           - the retired role division has no home; temporal rate semantics remain open,
 --           - what counts as being INFLUENCED by another realm's existence,
 --             and how much influence defeats independent discovery (Section IV,
 --             opaque norm-influenced-by),
@@ -83,16 +83,21 @@
 
 
 -- =============================================================================
--- SECTION I: THE WILL TENSOR
--- Six declared components. USER-DECLARED decomposition.
+-- SECTION I: WILL AS TIME × RELATION × INVARIANCE
+-- USER-DECLARED 2026-12-12; adopted in PR #3 on 2026-12-13.
 -- =============================================================================
 
 primitive Will :: Type
-    -- A will is a tensor with six components:
-    --   past, present, future, relational, invariant, variable.
-    -- 'relational' is social relation to other agents.
-    -- The decomposition is declared, not derived. No argument is offered here
-    -- that six is the right number or that these six are independent.
+    -- A point in Time × Relation(Q) × Invariance.
+    -- Time: past | present | future.
+    -- Relation: progression (ephemeral | indefinite | periodic(frequency))
+    -- and qualities Q, including possible coherence and resonance.
+    -- MODELLING: frequency is a natural number in an unstated unit; qualities
+    -- are generic. Invariance is invariant | variable (two-valued model).
+    -- The concrete product, constructors, and projections are checked in
+    -- Hyperethics.Will.Point and hyperethics.will.WillPoint. This declaration
+    -- supplies no derivative law, numeric state vector, or empirical grounding.
+    -- The former six-slot schema and role division are historical only.
 
 opaque will-of :: (x :: Realm) -> norm-entity(x) -> Will
     -- will-of(x, h): the will borne by entity x.
@@ -121,35 +126,16 @@ opaque will-of :: (x :: Realm) -> norm-entity(x) -> Will
 
 
 -- =============================================================================
--- SECTION II: ROLES
--- What the six components DO, stated in will-native terms.
+-- SECTION II: TEMPORAL ORDER AND ILLUSTRATIONS
 -- =============================================================================
 
-primitive Role :: Type
-    -- state | coefficient | driving.
-
-axiom ax-role-division:
-    -- The six components do not all play the same part.
-    --   state:       past, present, future   -- what a will is doing
-    --   coefficient: relational, invariant   -- how it responds
-    --   driving:     variable                -- what it responds to
-    -- DECLARED, not derived. No argument is given that this is the only
-    -- possible division, and GC-4 records that as undischarged.
-    -- This is the structural claim that MAKES a reading onto a driven
-    -- second-order system available to a field that wants one. It is stated
-    -- here, about will, and is not established by any such reading.
-
 derive d-temporal-chain:
-    -- The three state components are ORDERED, not merely listed.
-    -- step 1: past is accumulated will.
-    -- step 2: present is the rate at which the past is accumulating.
-    -- step 3: future is the rate at which the present is changing.
-    -- CONCLUSION: past, present and future are the three derivatives of a
-    -- single accumulating quantity. They are not three separate posits.
-    -- Status: FORM. This is the layer's one non-stipulated structural claim,
-    -- and it owes nothing to any other field. A field that reads this chain
-    -- onto a physical state chain is BORROWING this, not supplying it.
-
+    -- The time positions are ordered past, present, future, each exactly once.
+    -- Lean: temporalChainIsTheTimeAxis. The old derivative interpretation
+    -- does not follow from this enumeration and remains open.
+    -- Vow: past, indefinite, invariant; mood: present, ephemeral, variable;
+    -- habit: periodic, either invariance (no fixed time). These are regions
+    -- of the product, not claims identifying real minds.
 
 -- =============================================================================
 -- SECTION III: THE MORAL-OPERATOR DISCRIMINATOR
@@ -471,7 +457,7 @@ non-derive nd-influence-is-not-measured:
     -- realm's existence, or how much influence defeats independence.
     -- It does not. norm-influenced-by is opaque, and an opaque predicate has
     -- no threshold. This is the same debt the package records elsewhere --
-    -- L0's semantic close of the opaque predicates, L2's role division, L3's
+    -- L0's semantic close of the opaque predicates, L2's retired role division, L3's
     -- convergence criterion -- and it is recorded here rather than paid.
     -- WHAT FOLLOWS: the discriminator reads a carried fact and nothing more. A
     -- structure in which nothing is influenced satisfies every axiom, and one
@@ -603,13 +589,12 @@ graduation:
     --       every realm to the entities, which makes the map say LESS. It did
     --       not supply a warrant for the map, and norm-entity is opaque, so
     --       the assumption changed address and not status.
-    -- GC-4: that the six components divide 3/2/1 as ax-role-division declares.
-    --       NOT DISCHARGED. Declared structure, not derived, and no argument
-    --       is offered that it is the only possible division.
+    -- GC-4: retired role division. NOT STATABLE HERE. The three axes do not
+    --       inherit the historical roles; no conversion or derivative model supplied.
     -- GC-5: L0's GC-5 and GC-6 -- the normative force of norm-inhabits, and
     --       the Universal Consistency Self-Maintenance Paradox.
     --       INHERITED, STILL OPEN. This layer does not touch them, and adding
-    --       a will tensor does not make a descriptive structure normative.
+    --       a will point does not make a descriptive structure normative.
     -- GC-6: Section IV -- that the archetype-architect distinction is stated
     --       as a distinction rather than as a ranking. DISCHARGED --
     --       nd-archetype-nature-is-not-evaluative and

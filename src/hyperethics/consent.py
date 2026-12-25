@@ -130,6 +130,10 @@ from dataclasses import dataclass, replace
 
 from . import consciousness
 from .ground import NotAModel, Status, Verdict, _name
+from .will import Axis as _Axis
+from .will import Invariance as _Invariance
+from .will import ProgressionKind as _ProgressionKind
+from .will import TimeAxis as _TimeAxis
 
 #: Whether a provision reaches a capacity.
 #:
@@ -1749,7 +1753,7 @@ def _public_tokens() -> frozenset[str]:
 #: `_public_tokens` skips these names. See its docstring for what happens when
 #: it does not.
 SCANNER_NAMES = frozenset(
-    {"ORDER_TOKENS", "DEONTIC_TOKENS", "LEGAL_TOKENS", "WILL_COMPONENTS",
+    {"ORDER_TOKENS", "DEONTIC_TOKENS", "LEGAL_TOKENS", "WILL_COORDINATE_NAMES",
      "SCANNER_NAMES"}
 )
 
@@ -1787,12 +1791,10 @@ LEGAL_TOKENS = frozenset(
      "court", "liability", "consenting"}
 )
 
-#: L2's six will components, by their own names.
-#:
-#: Named here so that `consent_is_in_the_will_tensor` checks the real thing
-#: rather than a remembered list; `hyperethics.will.Component` is the source.
-WILL_COMPONENTS = frozenset(
-    {"past", "present", "future", "relational", "invariant", "variable"}
+#: Current L2 vocabulary. Lexical absence is a mechanical boundary check,
+#: not proof that arbitrary relation qualities cannot describe consent.
+WILL_COORDINATE_NAMES = frozenset(
+    c.value for typ in (_Axis, _TimeAxis, _ProgressionKind, _Invariance) for c in typ
 )
 
 
@@ -1910,31 +1912,14 @@ def legal_consent(model: ConsentModel) -> Verdict:
     )
 
 
-def consent_is_in_the_will_tensor(model: ConsentModel) -> Verdict:
-    """Consent is one of L2's six will components. NOT an L4 theorem.
-
-    No component of L2's tensor is named here. L2's relational component --
-    "social relation to other agents" -- is the nearest candidate and is not it:
-    a relation to others is the setting in which consent happens and not the
-    state itself, and the tensor's components are components of ONE will while
-    consent takes two.
-
-    WHY IDENTIFYING THEM WOULD HAVE BEEN WORSE THAN LEAVING THEM APART. L2
-    declares a decomposition and offers no argument that six is the right number.
-    A layer above that identified one of the six with its own subject matter
-    would have supplied that missing argument by assertion, from above, in the
-    one direction this package refuses.
-
-    WHAT IS TRUE INSTEAD, and it is a PLACEMENT and not a result: consent is an
-    act of will between minds, so it sits above L2 and above L3's bridge, which
-    is why this is L4 and not an extension of either.
-    """
-    found = tuple(sorted(_public_tokens() & WILL_COMPONENTS))
+def consent_is_a_will_coordinate(model: ConsentModel) -> Verdict:
+    """Consent is not a declared L2 coordinate; no function from a point is supplied."""
+    found = tuple(sorted(_public_tokens() & WILL_COORDINATE_NAMES))
     if found:
-        return Verdict("nd-consent-is-in-the-will-tensor", Status.HOLDS_IN_MODEL)
+        return Verdict("nd-consent-is-a-will-coordinate", Status.HOLDS_IN_MODEL)
     return Verdict(
-        "nd-consent-is-in-the-will-tensor", Status.FAILS_IN_MODEL, (model.name,),
-        "no component of L2's will tensor is named anywhere in this layer",
+        "nd-consent-is-a-will-coordinate", Status.FAILS_IN_MODEL, (model.name,),
+        "no current L2 coordinate vocabulary is named in this layer",
     )
 
 
@@ -1967,7 +1952,7 @@ NON_DERIVES = (
     consent_is_good,
     legal_consent,
     rungs_are_a_hierarchy,
-    consent_is_in_the_will_tensor,
+    consent_is_a_will_coordinate,
 )
 
 

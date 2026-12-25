@@ -1,107 +1,91 @@
-"""L2 will: the tensor, its roles, and the moral-operator test.
-
-These tests check the will foundation only. The electrical reading of the tensor
-lives in `metamathethicology.will_electrophysics` and is tested there; the tests
-at the end of this module check that it has genuinely left, because a foundation
-that quietly kept a copy would be the drift this split exists to prevent.
-"""
-
-from __future__ import annotations
+"""Current L2 point contract; obsolete six slots are rejected."""
+import itertools
+from dataclasses import fields
 
 import pytest
 
+import hyperethics
+import hyperethics.will as will
 from hyperethics.will import (
     ELECTROPHYSICS_LIVES_IN,
     PROFILES,
-    ROLE_OF,
-    WILL_CONCORDANCE,
-    Component,
+    Axis,
+    Invariance,
     InvariantSource,
-    NativeComponent,
-    NativeWill,
-    Role,
+    Progression,
+    ProgressionKind,
+    Relation,
+    TimeAxis,
+    WillPoint,
     WillProfile,
-    components_with_role,
+    axes,
+    invariances,
+    is_habit,
+    is_lifelong_vow,
+    is_passing_mood,
     is_true_moral_operator,
-    operational_component,
-    operational_view,
-    role_of,
     self_representation_does_not_entail_self_sourcing,
     temporal_chain,
 )
 
-# --- the tensor -------------------------------------------------------------
+
+def test_product_roundtrips_every_finite_fixture():
+    assert axes() == tuple(Axis)
+    assert [a.value for a in axes()] == ["time", "relation", "invariance"]
+    assert temporal_chain() == tuple(TimeAxis)
+    assert not hasattr(hyperethics, "will_dynamics")
+    assert invariances() == tuple(Invariance)
+    assert [f.name for f in fields(WillPoint)] == ["time", "relation", "invariance"]
+    progressions = (Progression.ephemeral(), Progression.indefinite(), Progression.periodic(0),
+                    Progression.periodic(3))
+    for t, p, i in itertools.product(TimeAxis, progressions, Invariance):
+        coordinates = (t, Relation(p, ("coherence", "resonance")), i)
+        point = WillPoint.of_triple(coordinates)
+        assert point.to_triple() == coordinates
+        assert WillPoint.of_triple(point.to_triple()) == point
 
 
-def test_the_tensor_has_exactly_the_six_declared_components():
-    assert [c.value for c in Component] == [
-        "past", "present", "future", "relational", "invariant", "variable",
-    ]
+@pytest.mark.parametrize("n", [-1, 1.0, True, None, "1"])
+def test_periodic_frequency_is_natural(n):
+    with pytest.raises(ValueError):
+        Progression.periodic(n)
 
 
-def test_every_component_has_exactly_one_role():
-    assert set(ROLE_OF) == set(Component)
-    assert all(type(role) is Role for role in ROLE_OF.values())
+def test_axes_independent_and_regions():
+    q = "same"
+    vow = WillPoint(TimeAxis.PAST, Relation(Progression.indefinite(), q), Invariance.INVARIANT)
+    mood = WillPoint(TimeAxis.PRESENT, Relation(Progression.ephemeral(), q), Invariance.VARIABLE)
+    assert is_lifelong_vow(vow) and not is_passing_mood(vow)
+    assert is_passing_mood(mood) and not is_lifelong_vow(mood)
+    for t, i in itertools.product(TimeAxis, Invariance):
+        h = WillPoint(t, Relation(Progression.periodic(4), q), i)
+        assert is_habit(h) and not is_lifelong_vow(h) and not is_passing_mood(h)
 
 
-def test_the_roles_divide_the_tensor_three_two_one():
-    """Three states, two dispositions, one driving term."""
-    assert components_with_role(Role.STATE) == (
-        Component.PAST, Component.PRESENT, Component.FUTURE,
-    )
-    assert components_with_role(Role.COEFFICIENT) == (
-        Component.RELATIONAL, Component.INVARIANT,
-    )
-    assert components_with_role(Role.DRIVING) == (Component.VARIABLE,)
+def test_old_shape_not_active():
+    from hyperethics import legacy_will
+    for name in ("Component", "NativeComponent", "NativeWill", "Role", "ROLE_OF",
+                 "WILL_CONCORDANCE", "role_of", "components_with_role", "operational_view"):
+        assert not hasattr(will, name) and not hasattr(hyperethics, name)
+    legacy = legacy_will.NativeWill("P", "N", "F", "I", "V", "R")
+    with pytest.raises(ValueError):
+        WillPoint.of_triple(("P", "N", "F", "I", "V", "R"))
+    with pytest.raises(ValueError):
+        WillPoint.of_triple(legacy)
+    with pytest.raises(TypeError):
+        WillPoint(legacy_will.Component.PAST, Relation(Progression.ephemeral(), None),
+                  Invariance.VARIABLE)
+    with pytest.raises(TypeError):
+        WillPoint(TimeAxis.PAST, legacy, Invariance.VARIABLE)
+    with pytest.raises(TypeError):
+        WillPoint(TimeAxis.PAST, Relation(Progression.ephemeral(), None), "variable")
 
 
-def test_every_role_is_occupied():
-    for role in Role:
-        assert components_with_role(role)
-
-
-def test_role_lookup_rejects_a_non_component():
-    with pytest.raises(TypeError, match="Component"):
-        role_of("past")
-
-
-def test_components_with_role_rejects_a_non_role():
-    with pytest.raises(TypeError, match="Role"):
-        components_with_role("state")
-
-
-def test_the_temporal_components_are_ordered_not_merely_listed():
-    """The layer's one non-stipulated structural claim."""
-    assert temporal_chain() == (Component.PAST, Component.PRESENT, Component.FUTURE)
-    assert all(role_of(c) is Role.STATE for c in temporal_chain())
-
-
-def test_the_temporal_chain_is_exactly_the_states():
-    assert temporal_chain() == components_with_role(Role.STATE)
-
-
-def test_owner_form_and_operational_tensor_remain_distinct_and_total():
-    assert NativeComponent is not Component
-    assert {item.native for item in WILL_CONCORDANCE} == set(NativeComponent)
-    assert {item.operational for item in WILL_CONCORDANCE} == set(Component)
-    assert all(item.status == "ADOPTED_INTERFACE" for item in WILL_CONCORDANCE)
-
-
-def test_native_six_will_has_the_declared_owner_order_and_typed_view():
-    will = NativeWill("P", "N", "F", "I", "V", "R")
-    assert [will.component(item) for item in NativeComponent] == ["P", "N", "F", "I", "V", "R"]
-    view = operational_view(will)
-    assert view[Component.PAST] == "P"
-    assert view[Component.PRESENT] == "N"
-    assert view[Component.FUTURE] == "F"
-    assert view[Component.INVARIANT] == "I"
-    assert view[Component.VARIABLE] == "V"
-    assert view[Component.RELATIONAL] == "R"
-
-
-def test_concordance_refuses_untyped_lookup():
-    with pytest.raises(TypeError, match="NativeComponent"):
-        operational_component("evidential_past")
+def test_nonperiodic_frequency_rejected():
+    with pytest.raises(ValueError):
+        Progression(ProgressionKind.INDEFINITE, 1)
+    with pytest.raises(TypeError):
+        Progression("periodic", 1)
 
 
 # --- the moral-operator discriminator ---------------------------------------

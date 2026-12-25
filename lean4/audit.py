@@ -1033,9 +1033,13 @@ def parse_axiom_report(output: str) -> tuple[dict[str, tuple[str, set[str]]], li
 
 def _check_structural_dependencies(
     deps: dict[str, tuple[str, set[str]]], module: str, report_kind: str,
+    namespace: str | None = None,
 ) -> None:
-    """One inventory/assumption policy for separately classified structural proofs."""
-    prefix = f"Hyperethics.{module}."
+    """One inventory/assumption policy for separately classified structural proofs.
+
+    ``namespace`` is the Lean namespace when it differs from the module name, as
+    ``Hyperethics.Will`` does from ``L2Will``."""
+    prefix = f"Hyperethics.{namespace or module}."
     source = (ROOT / f"Hyperethics/{module}.lean").read_text(encoding="utf-8")
     expected = {prefix + name for name in re.findall(r"(?m)^theorem (\w+)", source)}
     actual = {name for name, (kind, _) in deps.items()
@@ -1061,6 +1065,35 @@ def check_alternative_dependencies(deps: dict[str, tuple[str, set[str]]]) -> Non
 def check_alternative_evidence_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     """Four-state candidate translation, not evidence authenticity or moral truth."""
     _check_structural_dependencies(deps, "AlternativeEvidence", "alternative_evidence")
+
+
+def check_knowledge_cascade_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Knowing/believing, idea and cascade results, without theory axioms."""
+    _check_structural_dependencies(deps, "KnowledgeCascade", "knowledge_cascade")
+
+
+def check_will_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Every L2 will theorem is reported, and none rests on a theory axiom.
+
+    Added 2026-12-13 when the six-component tensor was replaced by time x
+    relation x invariance: a layer whose definitions change is where a theorem
+    can drop out of the report unnoticed."""
+    _check_structural_dependencies(deps, "L2Will", "will", namespace="Will")
+
+
+def check_compassion_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Conditional geometry, not moral truth or empirical correspondence."""
+    _check_structural_dependencies(deps, "Compassion", "compassion")
+
+
+def check_collective_agency_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Conditional structural composition, not moral or legal validity."""
+    _check_structural_dependencies(deps, "CollectiveAgency", "collective_agency")
+
+
+def check_collective_consent_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
+    """Finite native L4 projection, not real-world consent or authority."""
+    _check_structural_dependencies(deps, "CollectiveConsent", "collective_consent")
 
 
 def check_measure_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
@@ -1089,7 +1122,12 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     check_formation_dependencies(deps)
     check_alternative_dependencies(deps)
     check_alternative_evidence_dependencies(deps)
+    check_knowledge_cascade_dependencies(deps)
+    check_will_dependencies(deps)
     check_measure_dependencies(deps)
+    check_compassion_dependencies(deps)
+    check_collective_agency_dependencies(deps)
+    check_collective_consent_dependencies(deps)
     check_transition_dependencies(deps)
     check_causal_dependencies(deps)
     check_consent_model_dependencies(deps)
@@ -1186,6 +1224,12 @@ def check_dependencies(deps: dict[str, tuple[str, set[str]]]) -> None:
     say(f"  {len(formation)} proposed formation-order results rest on no hyperethics axiom")
     measures = [n for n, (k, _) in deps.items() if k == "measure"]
     say(f"  {len(measures)} finite-measure numerator results rest on no hyperethics axiom")
+    compassion = [n for n, (k, _) in deps.items() if k == "compassion"]
+    say(f"  {len(compassion)} conditional compassion geometry results rest on no hyperethics axiom")
+    collective = [n for n, (k, _) in deps.items() if k == "collective_agency"]
+    say(f"  {len(collective)} collective agency results rest on no hyperethics axiom")
+    collective_consent = [n for n, (k, _) in deps.items() if k == "collective_consent"]
+    say(f"  {len(collective_consent)} collective consent results rest on no hyperethics axiom")
     transitions = [n for n, (k, _) in deps.items() if k == "transition"]
     say(f"  {len(transitions)} proposed space-transition results rest on no hyperethics axiom")
     causal = [n for n, (k, _) in deps.items() if k == "causal"]

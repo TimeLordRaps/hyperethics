@@ -566,9 +566,15 @@ entity then receives its 2 again, and the elder is still a sink (−9/28).
 
 ## Value-rhythms made of will
 
+**Note, 2026-12-25.** This section predates the three-axis will (Time x
+Relation x Invariance, `src/hyperethics/will.py`). Its rhythms are built on the
+retired six-component schema and have not been restated on the three axes. No
+translation between the two is assumed. [OPEN] Restating value-rhythms on the
+current will.
+
 Declared on 2026-12-04: "value-rhythms are composed of will components so maybe
 we need to define how values and will relate to one another." A will here has
-six components, declared earlier and stated in `src/hyperethics/will.py`: past,
+the six components declared earlier, kept in `src/hyperethics/legacy_will.py`: past,
 present, future, relational, invariant and variable. So a **value-rhythm** is
 now a phase for each of the six, and the resonance of two rhythms is the mean
 of their agreement over the six. With all six at one phase this is the single

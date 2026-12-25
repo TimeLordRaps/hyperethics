@@ -70,7 +70,8 @@ DECLARED = {
         # claim's former status and three are open obligations with no
         # witness. The census counts DECLARATIONS, not verdicts, so the
         # split between them is recorded in the source and not here.
-        "primitive": 4, "opaque": 5, "axiom": 1, "derive": 5, "non-derive": 10,
+        # 2026-12-22 source migration: retired Role and ax-role-division.
+        "primitive": 3, "opaque": 5, "derive": 5, "non-derive": 10,
     },
     "L3_consciousness.hm": {
         "primitive": 6, "opaque": 18, "constant": 4, "axiom": 15,

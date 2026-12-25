@@ -1,8 +1,11 @@
 /-
 Hyperethics.L2Will
-Layer 2: Will. The tensor, its roles, and the moral-operator discriminator.
+Layer 2: Will. Will as time × relation × invariance, and the moral-operator
+discriminator.
 
-Source: `L2_will.hm`, Sections I-IV.
+Source: `L2_will.hm`, Section III, and Tyler Roost's note *Knowledge cascades
+and will in hyperethics* (2026-12-12) for the shape of a will, which replaced
+the six-component tensor of `L2_will.hm` Sections I-II on 2026-12-13.
 
 THIS MODULE DECLARES NO AXIOM AND IMPORTS NEITHER `Hyperethics.L0Creation` NOR
 `Hyperethics.FiniteModel`, and that fact is itself a result worth stating
@@ -32,6 +35,11 @@ formed from them -- is therefore NOT here. It lives in
 `metamathethicology.will_electrophysics`, whose `Rule` refuses to construct a
 cross-domain inference without a named bridge.
 
+That reading was built on the six-component tensor this module no longer
+states. Its three-two-one shape -- three states, two coefficients, one driving
+term -- has no counterpart on the three axes below, so nothing here should be
+read as supplying or preserving it.
+
 The vocabulary below is correspondingly will-native, and the audit holds it to
 that: it fails if any declaration name in this translation contains `induct`,
 `ohm`, `henry`, `farad`, `volt`, `capacit`, or `resist`, which is the same check
@@ -47,122 +55,202 @@ namespace Hyperethics
 namespace Will
 
 -- ===========================================================================
--- Section I: THE WILL TENSOR
--- Six declared components. USER-DECLARED decomposition.
+-- Section I: WILL AS TIME × RELATION × INVARIANCE
+-- USER-DECLARED (Tyler Roost, 2026-12-12; adopted for this layer 2026-12-13).
 -- ===========================================================================
 
-/-- The six declared components of the will tensor.
+/-
+WHAT THIS SECTION REPLACED. Until 2026-12-13 this section enumerated six
+components -- past, present, future, relational, invariant, variable -- and
+Section II gave each a role (state, coefficient, driving). On 2026-12-13 Tyler
+directed that the six-component vector be REPLACED by the spectrum dimensions of
+his note *Knowledge cascades and will in hyperethics*: "will is time × relation ×
+invariance, and each will is a point in that space."
 
-USER-DECLARED (Tyler Roost): will splits into past, present, future, relational
-(social relation to other agents), invariant, and variable.
+The replacement is not a renaming. Five of the six old components become
+positions on two of the new axes (past, present and future on time; invariant
+and variable on invariance), and `relational` becomes an axis with structure of
+its own. The role division has no home in the new space, and the translation no
+longer states it: the old coefficient pair (relational, invariant) now lies on
+two different axes, and the invariance axis holds both a coefficient (invariant)
+and the driving term (variable), so no role can be read off an axis.
+`Hyperethics.OpenObligations` records this under GC-4.
 
-The decomposition is DECLARED, not derived. No argument is offered here that six
-is the right number or that these six are independent, and defining the type with
-six constructors does not supply one -- it records the declaration in a form Lean
-can compute with.
+`L2_will.hm` and `hyperethics.will` now use the three-axis model too.
+Historical six-slot data remains explicitly isolated in `hyperethics.legacy_will`.
+-/
 
-`«variable»` carries the source's own name for the sixth component. Lean reserves
-`variable` as a command keyword, so the name is escaped rather than changed: a
-package that renamed `SELF_INDUCED` to `SELF_SOURCED` to keep its vocabulary
-honest should not quietly rename a component to appease a parser. -/
-inductive Component where
+/-- USER-DECLARED: "Time: past, present and future." -/
+inductive TimeAxis where
   | past
   | present
   | future
-  | relational
+deriving DecidableEq, Repr
+
+/-- USER-DECLARED: "A relation can progress indefinitely, ephemerally, or with
+some frequency."
+
+MODELLING: a frequency is a natural number in an unstated unit. -/
+inductive Progression where
+  | ephemeral
+  | indefinite
+  | periodic (frequency : Nat)
+deriving DecidableEq, Repr
+
+/-- USER-DECLARED: "how a will relates to its object over time ... and it has
+qualities such as coherence and resonance."
+
+MODELLING: the qualities are a type parameter `Q`. The note leaves open which
+qualities belong here beyond frequency, coherence and resonance, so no structure
+is imposed on them. -/
+structure Relation (Q : Type) where
+  progression : Progression
+  qualities : Q
+
+/-- USER-DECLARED: "Invariance: whether a will holds steady or varies."
+
+MODELLING: two-valued. The note does not say whether invariance is graded.
+
+`«variable»` keeps the source's own name. Lean reserves `variable` as a command
+keyword, so the name is escaped rather than changed: a package that renamed
+`SELF_INDUCED` to `SELF_SOURCED` to keep its vocabulary honest should not quietly
+rename a coordinate to appease a parser. -/
+inductive Invariance where
   | invariant
   | «variable»
 deriving DecidableEq, Repr
 
-/-- The six components in declaration order. -/
-def components : List Component :=
-  [.past, .present, .future, .relational, .invariant, .«variable»]
+/-- USER-DECLARED: "will is time × relation × invariance, and each will is a
+point in that space." -/
+structure Point (Q : Type) where
+  time : TimeAxis
+  relation : Relation Q
+  invariance : Invariance
 
--- ===========================================================================
--- Section II: ROLES
--- ===========================================================================
+/-- The point's three coordinates. -/
+def Point.toTriple {Q : Type} (w : Point Q) : TimeAxis × Relation Q × Invariance :=
+  (w.time, w.relation, w.invariance)
 
-/-- How a component enters a will: what a will is doing, how it responds, or
-what it responds to.
+/-- The point at three coordinates. -/
+def Point.ofTriple {Q : Type} (t : TimeAxis × Relation Q × Invariance) : Point Q :=
+  ⟨t.1, t.2.1, t.2.2⟩
 
-The source declares `Role :: Type` as a primitive and then enumerates its
-inhabitants in the same breath -- "state | coefficient | driving". The
-translation therefore DEFINES the type rather than assuming it, which assumes
-strictly less: an enumerated primitive is not an opaque one. -/
-inductive Role where
-  | state
-  | coefficient
-  | driving
+/-- The three axes, as names. -/
+inductive Axis where
+  | time
+  | relation
+  | invariance
 deriving DecidableEq, Repr
 
-/-- `ax-role-division`: the declared role of each component.
+/-- The three axes in the order Tyler states them. -/
+def axes : List Axis := [.time, .relation, .invariance]
 
-  state:       past, present, future   -- what a will is doing
-  coefficient: relational, invariant   -- how it responds
-  driving:     variable                -- what it responds to
+/-- The positions on the invariance axis. -/
+def invariances : List Invariance := [.invariant, .«variable»]
 
-DECLARED, NOT DERIVED, and writing it as a Lean function does not change that.
-What the theorems below establish is that the declared division is COHERENT and
-EXHAUSTIVE -- every component gets exactly one role, every role is occupied, and
-the counts are three, two and one. What they do not and cannot establish is that
-this is the RIGHT division or the ONLY possible one. GC-4 records that gap, and
-defining a total function is stipulating the division, not arguing for it. -/
-def roleOf : Component → Role
-  | .past => .state
-  | .present => .state
-  | .future => .state
-  | .relational => .coefficient
-  | .invariant => .coefficient
-  | .«variable» => .driving
+/-- The time axis, in order: past, present, future.
 
-/-- Every component playing a given role, in declaration order. -/
-def componentsWithRole (r : Role) : List Component :=
-  components.filter (fun c => roleOf c == r)
+`d-temporal-chain`, the ORDER half, now stated on the time axis rather than on
+three of six components. That the present is the rate at which the past
+accumulates and the future the rate at which the present changes is a claim
+about what the positions MEAN, and nothing here makes a will a quantity that has
+a rate. The claim is recorded unproved as
+`Hyperethics.OpenObligations` entry `d-temporal-chain`. -/
+def temporalChain : List TimeAxis := [.past, .present, .future]
 
-/-- The three roles in declaration order. -/
-def roles : List Role := [.state, .coefficient, .driving]
+/-- A will is exactly its three coordinates: nothing more, nothing fewer. -/
+theorem willIsTheProduct (Q : Type) :
+    (∀ w : Point Q, Point.ofTriple w.toTriple = w) ∧
+      (∀ t : TimeAxis × Relation Q × Invariance, (Point.ofTriple t).toTriple = t) :=
+  ⟨fun ⟨_, _, _⟩ => rfl, fun ⟨_, _, _⟩ => rfl⟩
 
-/-- Every component has exactly one role. Immediate from `roleOf` being a
-function, and stated so that the audit has a name to report: the claim is part of
-what "the division is coherent" means, and a claim nobody states is a claim
-nobody checks. -/
-theorem everyComponentHasOneRole (c : Component) :
-    ∀ r₁ r₂ : Role, roleOf c = r₁ → roleOf c = r₂ → r₁ = r₂ :=
-  fun _ _ h₁ h₂ => h₁.symm.trans h₂
+/-- The temporal chain lists every position on the time axis, each once. -/
+theorem temporalChainIsTheTimeAxis :
+    (∀ t : TimeAxis, t ∈ temporalChain) ∧ temporalChain.length = 3 ∧
+      temporalChain.eraseDups = temporalChain := by
+  refine ⟨fun t => ?_, by decide, by decide⟩
+  cases t <;> decide
 
-/-- Every role is occupied. A division leaving a role empty would be a different
-division wearing this one's name. -/
-theorem everyRoleIsOccupied : ∀ r : Role, (componentsWithRole r) ≠ [] := by
-  intro r; cases r <;> decide
+/-- The three axes do not collapse: invariance is not a function of time and
+relation. Tyler stated three axes; this is the check that the model keeps three.
 
-/-- The division is three states, two coefficients, one driving term.
+The hypothesis `q` matters: with no qualities at all there are no points, and
+every function would vacuously fit. -/
+theorem invarianceIsNotFixedByTimeAndRelation {Q : Type} (q : Q) :
+    ¬ ∃ f : TimeAxis → Relation Q → Invariance,
+      ∀ w : Point Q, w.invariance = f w.time w.relation := by
+  intro ⟨f, hf⟩
+  have h1 := hf ⟨.present, ⟨.ephemeral, q⟩, .invariant⟩
+  have h2 := hf ⟨.present, ⟨.ephemeral, q⟩, .«variable»⟩
+  have h : Invariance.invariant = Invariance.«variable» := h1.trans h2.symm
+  exact absurd h (by decide)
 
-This is the shape claim the source makes: three states, two dispositions and one
-driving term. It is stated about will, and any field that reads it onto a driven
-second-order system is BORROWING it, not supplying it. -/
-theorem divisionIsThreeTwoOne :
-    (componentsWithRole .state).length = 3 ∧
-    (componentsWithRole .coefficient).length = 2 ∧
-    (componentsWithRole .driving).length = 1 := by decide
+/-- Nor is time a function of relation and invariance. -/
+theorem timeIsNotFixedByRelationAndInvariance {Q : Type} (q : Q) :
+    ¬ ∃ f : Relation Q → Invariance → TimeAxis,
+      ∀ w : Point Q, w.time = f w.relation w.invariance := by
+  intro ⟨f, hf⟩
+  have h1 := hf ⟨.past, ⟨.indefinite, q⟩, .invariant⟩
+  have h2 := hf ⟨.future, ⟨.indefinite, q⟩, .invariant⟩
+  have h : TimeAxis.past = TimeAxis.future := h1.trans h2.symm
+  exact absurd h (by decide)
 
-/-- The three temporal components, in derivative order.
+/-- Nor is a relation's progression a function of time and invariance. -/
+theorem progressionIsNotFixedByTimeAndInvariance {Q : Type} (q : Q) :
+    ¬ ∃ f : TimeAxis → Invariance → Progression,
+      ∀ w : Point Q, w.relation.progression = f w.time w.invariance := by
+  intro ⟨f, hf⟩
+  have h1 := hf ⟨.present, ⟨.ephemeral, q⟩, .«variable»⟩
+  have h2 := hf ⟨.present, ⟨.indefinite, q⟩, .«variable»⟩
+  have h : Progression.ephemeral = Progression.indefinite := h1.trans h2.symm
+  exact absurd h (by decide)
 
-`d-temporal-chain`, the ORDER half. Past, present and future are ORDERED, not
-merely listed, and this is the order.
+-- ===========================================================================
+-- Section II: THE ILLUSTRATIONS
+-- Vow, mood and habit, as regions of the space. USER-DECLARED.
+-- ===========================================================================
 
-THE OTHER HALF IS NOT PROVED HERE AND IS NOT PROVABLE HERE. That the present is
-the rate at which the past accumulates and the future the rate at which the
-present changes -- that the three are the derivatives of a single accumulating
-quantity rather than three separate posits -- is a claim about what the
-components MEAN. Lean can check that the list is this list. It cannot check a
-reading of the terms, because nothing in this file makes a will a quantity that
-has a rate. The claim is recorded unproved as
-`Hyperethics.OpenObligations.temporalChainIsDerivativeOrderClaim`, and the audit
-counts it there. -/
-def temporalChain : List Component := [.past, .present, .future]
+/-- USER-DECLARED illustration: "A lifelong vow: anchored in the past,
+indefinite, invariant." Read as a region of the space, not a single point,
+because the illustration fixes no qualities. -/
+def IsLifelongVow {Q : Type} (w : Point Q) : Prop :=
+  w.time = .past ∧ w.relation.progression = .indefinite ∧ w.invariance = .invariant
 
-/-- The temporal chain is exactly the state components, in declaration order. -/
-theorem temporalChainIsTheStates : componentsWithRole .state = temporalChain := by decide
+/-- USER-DECLARED illustration: "A passing mood: present, ephemeral, variable." -/
+def IsPassingMood {Q : Type} (w : Point Q) : Prop :=
+  w.time = .present ∧ w.relation.progression = .ephemeral ∧ w.invariance = .«variable»
+
+/-- USER-DECLARED illustration: "A habit: periodic, either steady or drifting."
+The illustration fixes no time, so neither does the region. -/
+def IsHabit {Q : Type} (w : Point Q) : Prop :=
+  ∃ f, w.relation.progression = .periodic f
+
+/-- A vow and a mood differ on every one of the three axes. -/
+theorem vowAndMoodDifferOnEveryAxis {Q : Type} (v m : Point Q)
+    (hv : IsLifelongVow v) (hm : IsPassingMood m) :
+    v.time ≠ m.time ∧ v.relation.progression ≠ m.relation.progression ∧
+      v.invariance ≠ m.invariance := by
+  obtain ⟨vt, vp, vi⟩ := hv
+  obtain ⟨mt, mp, mi⟩ := hm
+  rw [vt, vp, vi, mt, mp, mi]
+  decide
+
+/-- A habit is neither a vow nor a mood: it differs from both on the relation
+axis. -/
+theorem habitIsNeitherVowNorMood {Q : Type} (w : Point Q) (h : IsHabit w) :
+    ¬ IsLifelongVow w ∧ ¬ IsPassingMood w := by
+  obtain ⟨f, hf⟩ := h
+  refine ⟨fun ⟨_, hp, _⟩ => ?_, fun ⟨_, hp, _⟩ => ?_⟩
+  · rw [hf] at hp; exact Progression.noConfusion hp
+  · rw [hf] at hp; exact Progression.noConfusion hp
+
+/-- "Either steady or drifting": the habit region meets both ends of the
+invariance axis. -/
+theorem habitSpansInvariance {Q : Type} (q : Q) (f : Nat) :
+    ∃ s d : Point Q, IsHabit s ∧ IsHabit d ∧
+      s.invariance = .invariant ∧ d.invariance = .«variable» :=
+  ⟨⟨.present, ⟨.periodic f, q⟩, .invariant⟩, ⟨.present, ⟨.periodic f, q⟩, .«variable»⟩,
+    ⟨f, rfl⟩, ⟨f, rfl⟩, rfl, rfl⟩
 
 -- ===========================================================================
 -- Section III: THE MORAL-OPERATOR DISCRIMINATOR
@@ -180,7 +268,11 @@ a predicate over conduct.
 VOCABULARY NOTE: an earlier draft of the source wrote self-induced and
 externally-induced, borrowing self- and mutual inductance to name the
 distinction. The electrical reading is real and is stated in the combination
-field. It is not needed to state the distinction, so it is not used here. -/
+field. It is not needed to state the distinction, so it is not used here.
+
+Since 2026-12-13 "invariant will" names the invariant end of the invariance axis
+of Section I. The discriminator below is unchanged by that: it reads where such
+a will comes from, which no coordinate of a `Point` records. -/
 inductive InvariantSource where
   | selfSourced
   | externallySourced
